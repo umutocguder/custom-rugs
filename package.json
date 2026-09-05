@@ -1,0 +1,11 @@
+{
+  "name": "custom-rugs",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Custom printed rugs and kilims e-commerce platform",
+  "author": "11hopem (11 Hopem Software Ltd. Şti.) <umutocgdr@gmail.com>",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'"
+  }
+}
