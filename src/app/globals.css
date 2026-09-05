@@ -1,0 +1,23 @@
+/**
+ * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Contact: umutocgdr@gmail.com
+ *
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under proprietary software license terms.
+ * Any unauthorized reproduction, transfer, or distribution is strictly prohibited.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf8f5;
+  --foreground: #1c1917;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
