@@ -66,4 +66,17 @@
   - `tests/structured_logger.test.js`
   - `tests/catalog_validation.test.js`
 - **Current Status**: Verified with 8/8 automated unit tests and successful production build (`next build` 15/15 static/dynamic pages).
-- **Next Steps**: Ready for Vercel deployment and Supabase project linking.
+- **Next Steps**: Project deployed to production with clean domain and GitHub CI/CD active.
+
+### [2026-09-05 13:00] Vercel Production Deployment & GitHub CI/CD Hookup
+- **Task & Goal**: Deploy platform to Vercel with clean domain `custom-rugs.vercel.app` and establish automated GitHub CI/CD per mandatory guidelines.
+- **Decisions & Actions**:
+  - Configured `vercel.json` and linked project to `umutocgdrs-projects/custom-rugs`.
+  - Connected repository `umutocguder/custom-rugs` to trigger automatic preview and production deployments upon push.
+  - Successfully deployed to production and assigned clean domain [https://custom-rugs.vercel.app](https://custom-rugs.vercel.app) (HTTP 200 OK verified).
+- **Affected Files**:
+  - `vercel.json`
+  - `README.md`
+  - `WORKLOG.md`
+  - `.gitignore`
+- **Current Status**: Live in production at [https://custom-rugs.vercel.app](https://custom-rugs.vercel.app).
