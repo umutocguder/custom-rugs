@@ -20,16 +20,22 @@ import {
   Printer,
   ShieldCheck,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react';
 import { getLocalOrders } from '@/lib/supabase/mockStore';
 import type { Order, OrderStatus } from '@/types';
 
-const STAGES: Array<{ status: OrderStatus; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { status: 'paid', label: 'Sipariş Alındı', icon: CheckCircle2 },
-  { status: 'preparing_print', label: 'Baskı Hazırlığı', icon: Clock },
-  { status: 'in_production', label: 'Baskıda / Üretimde', icon: Printer },
-  { status: 'shipped', label: 'Kargoya Verildi', icon: Truck },
-  { status: 'delivered', label: 'Teslim Edildi', icon: PackageCheck },
+const STAGES: Array<{
+  status: OrderStatus;
+  label: string;
+  desc: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { status: 'paid', label: 'Sipariş Alındı', desc: 'Ödeme onaylandı', icon: CheckCircle2 },
+  { status: 'preparing_print', label: 'Baskı Hazırlığı', desc: '300 DPI dosya hazırlandı', icon: Clock },
+  { status: 'in_production', label: 'Baskıda / Üretimde', desc: 'Tekstil & UV makinesinde', icon: Printer },
+  { status: 'shipped', label: 'Kargoya Verildi', desc: 'Kurye takipte', icon: Truck },
+  { status: 'delivered', label: 'Teslim Edildi', desc: 'Adrese ulaştı', icon: PackageCheck },
 ];
 
 function getStageIndex(status: OrderStatus): number {
@@ -61,6 +67,13 @@ function TrackingContent() {
   useEffect(() => {
     if (initialQuery) {
       handleSearch(initialQuery);
+    } else {
+      // Auto-load the first available order for pleasant out-of-the-box demo
+      const orders = getLocalOrders();
+      if (orders.length > 0) {
+        setCurrentOrder(orders[0]);
+        setQuery(orders[0].orderNumber);
+      }
     }
   }, [initialQuery]);
 
@@ -80,15 +93,15 @@ function TrackingContent() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-900">
-          <PackageCheck className="h-6 w-6" />
+      <div className="text-center max-w-2xl mx-auto">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-amber-100 text-amber-900 shadow-sm mb-3">
+          <PackageCheck className="h-7 w-7" />
         </div>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-stone-900 font-serif">
+        <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 font-serif sm:text-4xl">
           Canlı Sipariş & Üretim Takibi
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-stone-500">
-          Özel baskılı siparişinizin anlık üretim ve kargo aşamasını buradan takip edin.
+        <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed font-sans">
+          Kişiye özel baskılı siparişinizin atölyemizdeki hazırlık, dijital baskı ve kargo aşamalarını anlık olarak buradan takip edebilirsiniz.
         </p>
 
         {/* Search Bar */}
@@ -106,73 +119,100 @@ function TrackingContent() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Sipariş No (Örn: CR-89210) veya E-Posta"
-              className="w-full rounded-2xl border border-stone-300 py-2.5 pl-10 pr-4 text-xs font-medium focus:border-amber-800 focus:outline-none focus:ring-1 focus:ring-amber-800"
+              className="w-full rounded-2xl border border-stone-300 py-3 pl-10 pr-4 text-xs font-semibold focus:border-amber-800 focus:outline-none focus:ring-1 focus:ring-amber-800 transition shadow-xs"
             />
           </div>
           <button
             type="submit"
-            className="rounded-2xl bg-stone-900 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-stone-800"
+            className="rounded-2xl bg-stone-900 px-6 py-3 text-xs font-bold text-white transition hover:bg-stone-800 shadow-md"
           >
             Sorgula
           </button>
         </form>
+
+        {/* Demo Order Pills for Instant Testing */}
+        <div className="mt-3 flex items-center justify-center gap-2 text-xs text-stone-500">
+          <span>Örnek Siparişler:</span>
+          {['CR-89210', 'CR-89211'].map((num) => (
+            <button
+              key={num}
+              type="button"
+              onClick={() => {
+                setQuery(num);
+                handleSearch(num);
+              }}
+              className="font-mono text-xs font-bold text-amber-900 underline hover:text-amber-700"
+            >
+              {num}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Result Section */}
+      {/* Result Card */}
       <div className="mt-10">
         {currentOrder ? (
-          <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-stone-100 pb-4">
+          <div className="rounded-[36px] border border-stone-200/90 bg-white p-6 sm:p-10 shadow-lg">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-stone-100 pb-5">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">
-                  Sipariş Detayı
+                <span className="text-[10px] font-bold uppercase tracking-widest text-amber-800">
+                  Sipariş Bilgisi
                 </span>
-                <h2 className="text-xl font-bold text-stone-900">
-                  {currentOrder.orderNumber}
-                </h2>
-                <p className="text-xs text-stone-500">
-                  Sipariş Tarihi: {new Date(currentOrder.createdAt).toLocaleDateString('tr-TR')}
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <h2 className="text-2xl font-black text-stone-900 font-serif">
+                    {currentOrder.orderNumber}
+                  </h2>
+                  <span className="text-xs text-stone-400">
+                    ({new Date(currentOrder.createdAt).toLocaleDateString('tr-TR')})
+                  </span>
+                </div>
+                <p className="text-xs text-stone-600 mt-1">
+                  Alıcı: <strong>{currentOrder.customerName}</strong> • {currentOrder.customerEmail}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
                   Ödeme Onaylandı
                 </span>
-                {currentOrder.trackingNumber && (
-                  <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
+                {currentOrder.trackingNumber ? (
+                  <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-900">
                     {currentOrder.shippingCarrier}: {currentOrder.trackingNumber}
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
+                    Üretim Aşaması
                   </span>
                 )}
               </div>
             </div>
 
             {/* STAGE TRACKER BAR */}
-            <div className="mt-8">
+            <div className="mt-10">
               <div className="relative">
                 {/* Connecting Line */}
-                <div className="absolute left-6 right-6 top-5 hidden sm:block h-0.5 bg-stone-200" />
+                <div className="absolute left-6 right-6 top-5 hidden sm:block h-1 bg-stone-100 rounded-full" />
                 <div
-                  className="absolute left-6 top-5 hidden sm:block h-0.5 bg-amber-700 transition-all duration-500"
+                  className="absolute left-6 top-5 hidden sm:block h-1 bg-amber-700 rounded-full transition-all duration-700"
                   style={{
                     width: `${(currentStageIndex / (STAGES.length - 1)) * 100}%`,
                   }}
                 />
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-5 relative z-10">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-5 relative z-10">
                   {STAGES.map((stage, idx) => {
                     const isDone = idx <= currentStageIndex;
                     const isCurrent = idx === currentStageIndex;
                     const Icon = stage.icon;
 
                     return (
-                      <div key={stage.status} className="flex flex-row items-center gap-3 sm:flex-col sm:text-center">
+                      <div key={stage.status} className="flex flex-row items-center gap-3.5 sm:flex-col sm:text-center">
                         <div
-                          className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition ${
+                          className={`flex h-11 w-11 items-center justify-center rounded-2xl border-2 transition-all duration-300 ${
                             isDone
                               ? 'border-amber-700 bg-amber-700 text-white shadow-md'
-                              : 'border-stone-300 bg-white text-stone-400'
-                          } ${isCurrent ? 'ring-4 ring-amber-200' : ''}`}
+                              : 'border-stone-200 bg-white text-stone-400'
+                          } ${isCurrent ? 'ring-4 ring-amber-300/60 scale-105' : ''}`}
                         >
                           <Icon className="h-5 w-5" />
                         </div>
@@ -184,9 +224,10 @@ function TrackingContent() {
                           >
                             {stage.label}
                           </p>
+                          <p className="text-[10px] text-stone-500 mt-0.5">{stage.desc}</p>
                           {isCurrent && (
-                            <span className="inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
-                              Şu anki aşama
+                            <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-950">
+                              Güncel Aşama
                             </span>
                           )}
                         </div>
@@ -198,36 +239,36 @@ function TrackingContent() {
             </div>
 
             {/* Ordered Custom Items */}
-            <div className="mt-10 border-t border-stone-100 pt-6">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-800">
-                Sipariş Edilen Özel Tasarımlar
+            <div className="mt-12 border-t border-stone-100 pt-6">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-stone-800">
+                Sipariş Edilen Tasarımlar & Ürünler
               </h3>
-              <div className="mt-4 space-y-4">
+              <div className="mt-4 space-y-3.5">
                 {currentOrder.items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center gap-4 rounded-2xl border border-stone-100 bg-stone-50/50 p-3.5"
+                    className="flex items-center gap-4 rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4"
                   >
                     <img
                       src={item.design.imageUrl}
                       alt={item.productName}
-                      className="h-16 w-16 rounded-xl object-cover border border-stone-200"
+                      className="h-16 w-16 rounded-xl object-cover border border-stone-300 shadow-xs"
                     />
                     <div className="flex-1 text-xs">
-                      <h4 className="font-bold text-stone-900">{item.productName}</h4>
-                      <p className="text-stone-500 mt-0.5">
+                      <h4 className="font-bold text-stone-900 font-serif">{item.productName}</h4>
+                      <p className="text-stone-600 mt-0.5">
                         {item.selectedDimension.label} • {item.selectedMaterial.name}
                         {item.selectedEdgeFinish && ` (${item.selectedEdgeFinish.name})`}
                       </p>
                       {item.design.customText && (
-                        <p className="italic text-stone-600">
-                          Baskı Metni: &quot;{item.design.customText}&quot;
+                        <p className="italic text-stone-700 text-[11px]">
+                          Özel Yazı: &quot;{item.design.customText}&quot;
                         </p>
                       )}
                     </div>
                     <div className="text-right text-xs">
-                      <div className="font-bold text-stone-900">{item.totalPrice} TL</div>
-                      <div className="text-stone-400 text-[11px]">{item.quantity} Adet</div>
+                      <div className="font-extrabold text-stone-900 font-serif">{item.totalPrice} TL</div>
+                      <div className="text-stone-500 text-[11px]">{item.quantity} Adet</div>
                     </div>
                   </div>
                 ))}
@@ -235,11 +276,11 @@ function TrackingContent() {
             </div>
           </div>
         ) : hasSearched ? (
-          <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm">
-            <AlertCircle className="mx-auto h-8 w-8 text-amber-600" />
-            <h3 className="mt-3 text-sm font-bold text-stone-900">Sipariş Bulunamadı</h3>
+          <div className="rounded-3xl border border-stone-200 bg-white p-12 text-center shadow-sm">
+            <AlertCircle className="mx-auto h-10 w-10 text-amber-600 mb-2" />
+            <h3 className="text-base font-bold text-stone-900 font-serif">Sipariş Bulunamadı</h3>
             <p className="mt-1 text-xs text-stone-500">
-              Lütfen sipariş numaranızı (Örn: CR-89210) veya sipariş sırasında verdiğiniz e-posta adresini kontrol edin.
+              Lütfen sipariş numaranızı (Örn: CR-89210) veya verdiğiniz e-posta adresini kontrol edin.
             </p>
           </div>
         ) : null}

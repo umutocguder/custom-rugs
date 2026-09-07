@@ -11,7 +11,7 @@
 
 import React from 'react';
 import type { EdgeFinishOption, MaterialOption, Product, ProductDimensionOption } from '@/types';
-import { Layers, Scissors, Maximize2, Check } from 'lucide-react';
+import { Layers, Scissors, Maximize2, Check, Sparkles } from 'lucide-react';
 
 interface MaterialSelectorProps {
   product: Product;
@@ -33,15 +33,15 @@ export default function MaterialSelector({
   onSelectEdgeFinish,
 }: MaterialSelectorProps) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* 1. DIMENSIONS */}
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-1.5">
-          <Maximize2 className="h-4 w-4 text-stone-600" />
-          Ebat ve Boyut Seçimi
+      <div className="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-sm">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-stone-900 flex items-center gap-2">
+          <Maximize2 className="h-4 w-4 text-amber-700" />
+          <span>Ebat ve Ölçü Seçimi</span>
         </h3>
 
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {product.dimensions.map((dim) => {
             const isSelected = selectedDimension.label === dim.label;
             const price = Math.round(product.basePrice * dim.priceMultiplier);
@@ -50,19 +50,24 @@ export default function MaterialSelector({
                 key={dim.label}
                 type="button"
                 onClick={() => onSelectDimension(dim)}
-                className={`relative flex flex-col items-start rounded-xl border p-3 text-left transition ${
+                className={`relative flex flex-col items-start rounded-2xl border p-4 text-left transition-all ${
                   isSelected
-                    ? 'border-amber-800 bg-amber-50/50 ring-1 ring-amber-800'
-                    : 'border-stone-200 hover:border-stone-300 bg-stone-50/30'
+                    ? 'border-amber-800 bg-amber-50/70 shadow-sm ring-1 ring-amber-800 scale-101'
+                    : 'border-stone-200 hover:border-stone-300 bg-stone-50/40 hover:bg-stone-50'
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
                   <span className="text-xs font-bold text-stone-900">{dim.label}</span>
-                  {isSelected && <Check className="h-3.5 w-3.5 text-amber-800" />}
+                  {isSelected && (
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-800 text-white">
+                      <Check className="h-3 w-3" />
+                    </div>
+                  )}
                 </div>
-                <span className="mt-1 text-[11px] font-semibold text-stone-600">
-                  {price} TL
-                </span>
+                <div className="mt-2 flex items-baseline gap-1.5">
+                  <span className="text-sm font-extrabold text-stone-900">{price} TL</span>
+                  <span className="text-[10px] text-stone-500">taban fiyat</span>
+                </div>
               </button>
             );
           })}
@@ -70,13 +75,13 @@ export default function MaterialSelector({
       </div>
 
       {/* 2. MATERIAL SPECIFICATION */}
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-1.5">
-          <Layers className="h-4 w-4 text-stone-600" />
-          Doku ve Malzeme Tipi
+      <div className="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-sm">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-stone-900 flex items-center gap-2">
+          <Layers className="h-4 w-4 text-amber-700" />
+          <span>Kumaş Dokusu & Malzeme Tercihi</span>
         </h3>
 
-        <div className="mt-3 space-y-2">
+        <div className="mt-4 space-y-2.5">
           {product.materials.map((mat) => {
             const isSelected = selectedMaterial.id === mat.id;
             return (
@@ -84,39 +89,47 @@ export default function MaterialSelector({
                 key={mat.id}
                 type="button"
                 onClick={() => onSelectMaterial(mat)}
-                className={`relative flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
+                className={`relative flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all ${
                   isSelected
-                    ? 'border-amber-800 bg-amber-50/50 ring-1 ring-amber-800'
-                    : 'border-stone-200 hover:border-stone-300'
+                    ? 'border-amber-800 bg-amber-50/70 shadow-sm ring-1 ring-amber-800'
+                    : 'border-stone-200 hover:border-stone-300 hover:bg-stone-50'
                 }`}
               >
-                <div>
+                <div className="pr-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-stone-900">{mat.name}</span>
-                    {mat.extraCost > 0 && (
-                      <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700">
+                    {mat.extraCost > 0 ? (
+                      <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-bold text-stone-800">
                         +{mat.extraCost} TL
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                        Standart
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-[11px] text-stone-500">{mat.description}</p>
+                  <p className="mt-1 text-[11px] text-stone-500 leading-relaxed">{mat.description}</p>
                 </div>
-                {isSelected && <Check className="h-4 w-4 text-amber-800 flex-shrink-0" />}
+                {isSelected && (
+                  <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-amber-800 text-white">
+                    <Check className="h-3 w-3" />
+                  </div>
+                )}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 3. EDGE FINISH (IF APPLICABLE) */}
+      {/* 3. EDGE FINISH */}
       {product.edgeFinishes && product.edgeFinishes.length > 0 && onSelectEdgeFinish && (
-        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-1.5">
-            <Scissors className="h-4 w-4 text-stone-600" />
-            Kenar ve Saçak Tercihi
+        <div className="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-sm">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-stone-900 flex items-center gap-2">
+            <Scissors className="h-4 w-4 text-amber-700" />
+            <span>Kenar Dikişi & Saçak Tercihi</span>
           </h3>
 
-          <div className="mt-3 space-y-2">
+          <div className="mt-4 space-y-2.5">
             {product.edgeFinishes.map((edge) => {
               const isSelected = selectedEdgeFinish?.id === edge.id;
               return (
@@ -124,22 +137,26 @@ export default function MaterialSelector({
                   key={edge.id}
                   type="button"
                   onClick={() => onSelectEdgeFinish(edge)}
-                  className={`relative flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
+                  className={`relative flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all ${
                     isSelected
-                      ? 'border-amber-800 bg-amber-50/50 ring-1 ring-amber-800'
-                      : 'border-stone-200 hover:border-stone-300'
+                      ? 'border-amber-800 bg-amber-50/70 shadow-sm ring-1 ring-amber-800'
+                      : 'border-stone-200 hover:border-stone-300 hover:bg-stone-50'
                   }`}
                 >
                   <span className="text-xs font-bold text-stone-900">{edge.name}</span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     {edge.extraCost > 0 ? (
-                      <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700">
+                      <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-bold text-stone-800">
                         +{edge.extraCost} TL
                       </span>
                     ) : (
-                      <span className="text-[10px] font-medium text-emerald-700">Ücretsiz</span>
+                      <span className="text-[11px] font-bold text-emerald-700">Dahil</span>
                     )}
-                    {isSelected && <Check className="h-4 w-4 text-amber-800" />}
+                    {isSelected && (
+                      <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-amber-800 text-white">
+                        <Check className="h-3 w-3" />
+                      </div>
+                    )}
                   </div>
                 </button>
               );

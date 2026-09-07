@@ -48,9 +48,12 @@ export interface Product {
   slug: string;
   category: ProductCategory;
   description: string;
+  tagline?: string;
   basePrice: number;
   currency: string;
   mockupTemplateUrl: string;
+  thumbnailUrl: string;
+  lifestyleImageUrl: string;
   printWidthCm: number;
   printHeightCm: number;
   minDpi: number;
