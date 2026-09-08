@@ -138,3 +138,25 @@
   - `src/app/checkout/page.tsx`
   - `src/app/account/page.tsx`
 - **Current Status**: Deployed and ready for production verification.
+
+### [2026-09-08 11:45] 1:1 ASANAT.net Authentic Visual Identity, Official Logo, Banners & Product Catalog
+- **Task & Goal**: Replicate colors and logos 1:1 from `asanat.net` per user request ("renk ve logoları düzgünce çalsana sitenin aynısını istiyorum birebir").
+- **Key Implementations**:
+  - **Authentic Brand Colors**: Extracted from `asanat.net` stylesheet tokens (`accounting-style.css` and `anasayfablok.css`): Crimson Red (`#d91015`), Deep Maroon hover (`#b3120f`), Midnight Navy (`#001138`), and WhatsApp Green (`#4dc247`). Defined global variables in `src/app/globals.css` with `.promo-btn` utility.
+  - **Official Assets (Zero Cross-Origin Lag)**: Downloaded and preserved all authentic high-resolution images in `public/images/asanat/`:
+    - Official Logo: `logo.png`
+    - 4 Hero Carousel Banners: `slider1.png`, `slider2.png`, `slider3.jpg`, `slider4.png`
+    - 3 Service Process Icons: `process1.png` (Sipariş), `process2.png` (Üretim), `process3.png` (Teslimat)
+    - 6 Real Halı Tablo Products: `product1.png` to `product6.png`
+    - 6 Workshop Gallery Photos: `gallery1.jpg` to `gallery6.jpg`
+  - **Components Updated**:
+    - `Navbar.tsx`: Official logo, phone badge (`#d91015`), social icons (FB, IG, YT, WA), and crimson red `.promo-btn` ("Özel Tasarım Stüdyosu").
+    - `Footer.tsx`: Official logo card, 6 authentic gallery photos, and contact info.
+    - `page.tsx`: 4 slider banners with crimson/green CTAs, circular process cards, real client testimonials (Hilal Yılmaz & Talha Korkmaz), and authentic Halı Tablo catalog showcase.
+    - `mockData.ts` & `productStore.ts`: Populated with authentic Halı Tablo items (Tezhip Bordürlü Hilye-i Şerif, Fatiha Suresi, vb.), bumped cache key to `asanat_custom_products_v2`.
+    - `studio/page.tsx`, `RoomCompositor.tsx`, `PriceSummaryBar.tsx`, `WhatsAppOrderModal.tsx`: Aligned with crimson red and WhatsApp green button colors.
+  - **Verification & Deployment**:
+    - Automated unit tests: 8/8 passing (`npm test`).
+    - Next.js 15 production build: 15/15 static/dynamic routes compiled in 1628ms (`next build`).
+    - Pushed to `main` (`0ca5e5f`), automatically built and deployed live on Vercel: `● Ready` at `https://custom-rugs.vercel.app`.
+
