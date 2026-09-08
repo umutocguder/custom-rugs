@@ -34,27 +34,35 @@ import type { Product, ProductCategory } from '@/types';
 const HERO_SLIDES = [
   {
     title: 'Özel Tasarım Halı ve Halı Tablolar',
-    subtitle: 'Eviniz ve iş yeriniz için üstün dijital baskı ve jakarlı dokuma teknolojisiyle üretilen eşsiz parçalar.',
+    subtitle: 'ASANAT Konya tesislerimizde üstün jakarlı dokuma ve süblimasyon teknolojisiyle üretilen eşsiz parçalar.',
     category: 'carpet_art',
     buttonText: 'Hemen Kendin Tasarla',
     link: '/studio?product=carpet_art',
-    bgImage: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1600&q=85',
+    bgImage: '/images/asanat/slider1.png',
   },
   {
-    title: 'Kişiye ve Araca Özel Paspas Çözümleri',
+    title: 'Kişiye ve Araca Özel Lüks Paspas Çözümleri',
     subtitle: 'Lüks kadife otomotiv halısı ve elmas dikişli deri seçenekleriyle aracınıza birebir uyumlu kalıp.',
     category: 'car_mat',
     buttonText: 'Paspasını Özelleştir',
     link: '/studio?product=car_mat',
-    bgImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=85',
+    bgImage: '/images/asanat/slider2.png',
   },
   {
-    title: 'Müze Kalitesinde Kanvas & Halı Sanatı',
-    subtitle: 'UV dayanımlı pigmentler, 380g pamuklu tuval ve masif çam şase ile solmayan sanat tabloları.',
-    category: 'canvas',
-    buttonText: 'Tablonu Tasarla',
-    link: '/studio?product=canvas',
-    bgImage: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=85',
+    title: 'Geleneksel Sanat ile Modern Dokuma Halı Tablo',
+    subtitle: 'Altın yaldızlı tezhip paspartu, hat sanatı ve solmayan çevre dostu pigmentler ile makam ve salon zarafeti.',
+    category: 'carpet_art',
+    buttonText: 'Koleksiyonu İncele',
+    link: '/studio?product=carpet_art',
+    bgImage: '/images/asanat/slider3.jpg',
+  },
+  {
+    title: 'Kurumsal Baskı ve Özel Proje Üretimi',
+    subtitle: 'Okul panoları, kurumsal fuar halıları, seccade ve protokol yürüyüş yolluklarında toptan ve perakende çözümler.',
+    category: 'rug',
+    buttonText: 'Stüdyoyu Başlat',
+    link: '/studio',
+    bgImage: '/images/asanat/slider4.png',
   },
 ];
 
@@ -137,7 +145,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3 pt-4">
                   <Link
                     href={slide.link}
-                    className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3.5 text-xs font-black uppercase tracking-wider text-stone-950 shadow-xl transition hover:from-amber-400 hover:to-amber-500 hover:scale-105 active:scale-95"
+                    className="flex items-center gap-2 rounded-2xl bg-[#d91015] hover:bg-[#b3120f] px-6 py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-xl transition hover:scale-105 active:scale-95"
                   >
                     <Palette className="h-4 w-4" />
                     <span>{slide.buttonText}</span>
@@ -147,7 +155,7 @@ export default function HomePage() {
                     href="https://api.whatsapp.com/send?phone=905323638001"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-2xl bg-white/10 px-5 py-3.5 text-xs font-bold text-white backdrop-blur-md hover:bg-white/20 transition border border-white/20"
+                    className="flex items-center gap-2 rounded-2xl bg-[#4dc247] hover:bg-[#3cb036] px-5 py-3.5 text-xs font-bold text-white shadow-md transition"
                   >
                     <MessageCircle className="h-4 w-4 fill-white" />
                     <span>WhatsApp Bilgi Al</span>
@@ -184,7 +192,7 @@ export default function HomePage() {
               type="button"
               onClick={() => setCurrentSlide(i)}
               className={`h-2 rounded-full transition-all ${
-                i === currentSlide ? 'w-8 bg-amber-400' : 'w-2 bg-white/50'
+                i === currentSlide ? 'w-8 bg-[#d91015]' : 'w-2 bg-white/50'
               }`}
             />
           ))}
@@ -196,8 +204,12 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {/* Card 1: Sipariş Süreci */}
           <div className="group rounded-3xl border border-stone-200 bg-white p-7 shadow-lg transition hover:-translate-y-1 hover:shadow-xl text-center flex flex-col items-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#001138] text-amber-300 shadow-md transition group-hover:scale-110">
-              <Clock className="h-8 w-8" />
+            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-red-50 border-2 border-[#d91015] p-4 shadow-sm transition group-hover:scale-105">
+              <img
+                src="/images/asanat/process1.png"
+                alt="Sipariş Süreci"
+                className="h-10 w-10 object-contain"
+              />
             </div>
             <h3 className="text-lg font-black text-[#001138] font-serif">Sipariş Süreci</h3>
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
@@ -207,8 +219,12 @@ export default function HomePage() {
 
           {/* Card 2: Üretim Süreci */}
           <div className="group rounded-3xl border border-stone-200 bg-white p-7 shadow-lg transition hover:-translate-y-1 hover:shadow-xl text-center flex flex-col items-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#001138] text-amber-300 shadow-md transition group-hover:scale-110">
-              <Sparkles className="h-8 w-8" />
+            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-red-50 border-2 border-[#d91015] p-4 shadow-sm transition group-hover:scale-105">
+              <img
+                src="/images/asanat/process2.png"
+                alt="Üretim Süreci"
+                className="h-10 w-10 object-contain"
+              />
             </div>
             <h3 className="text-lg font-black text-[#001138] font-serif">Üretim Süreci</h3>
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
@@ -218,8 +234,12 @@ export default function HomePage() {
 
           {/* Card 3: Teslimat Süreci */}
           <div className="group rounded-3xl border border-stone-200 bg-white p-7 shadow-lg transition hover:-translate-y-1 hover:shadow-xl text-center flex flex-col items-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#001138] text-amber-300 shadow-md transition group-hover:scale-110">
-              <Truck className="h-8 w-8" />
+            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-red-50 border-2 border-[#d91015] p-4 shadow-sm transition group-hover:scale-105">
+              <img
+                src="/images/asanat/process3.png"
+                alt="Teslimat Süreci"
+                className="h-10 w-10 object-contain"
+              />
             </div>
             <h3 className="text-lg font-black text-[#001138] font-serif">Teslimat Süreci</h3>
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
@@ -233,12 +253,12 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#001138] via-[#091836] to-stone-900 p-8 sm:p-12 text-white shadow-2xl">
           {/* Background Decorative Rings */}
-          <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
-          <div className="pointer-events-none absolute -left-20 -bottom-20 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-red-600/10 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -bottom-20 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
 
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-500/30">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#d91015]/20 px-3.5 py-1 text-xs font-bold text-red-300 border border-[#d91015]/40">
                 <Camera className="h-3.5 w-3.5" />
                 <span>YENİ: Telefon Fotoğrafınızla Mekânda Gör</span>
               </div>
@@ -252,7 +272,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/studio"
-                  className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3.5 text-xs font-black uppercase tracking-wider text-stone-950 shadow-xl transition hover:from-amber-400 hover:to-amber-500 active:scale-95"
+                  className="flex items-center gap-2 rounded-2xl bg-[#d91015] hover:bg-[#b3120f] px-6 py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-xl transition hover:scale-105 active:scale-95"
                 >
                   <Palette className="h-4 w-4" />
                   <span>Stüdyoyu Başlat (Kendin Tasarla)</span>
@@ -283,8 +303,8 @@ export default function HomePage() {
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                  <div className="rounded-2xl bg-white/90 p-4 text-center text-stone-900 shadow-xl backdrop-blur-md max-w-[260px]">
-                    <Sparkles className="mx-auto h-6 w-6 text-amber-700 mb-1" />
+                  <div className="rounded-2xl bg-white/95 p-4 text-center text-stone-900 shadow-xl backdrop-blur-md max-w-[260px]">
+                    <Sparkles className="mx-auto h-6 w-6 text-[#d91015] mb-1" />
                     <span className="block text-xs font-black">Odanıza Yerleştirin</span>
                     <span className="block text-[11px] text-stone-600">
                       Sürükleyin, döndürün ve mekân uyumunu onaylayın.
@@ -301,7 +321,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row pb-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#d91015]">
               Ürün Gruplarımız
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-stone-900 font-serif">
@@ -327,8 +347,8 @@ export default function HomePage() {
                 onClick={() => setSelectedFilter(tab.id as 'all' | ProductCategory)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   selectedFilter === tab.id
-                    ? 'bg-[#001138] text-white shadow-xs'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                    ? 'bg-[#d91015] text-white shadow-xs'
+                    : 'text-stone-600 hover:bg-red-50 hover:text-[#d91015]'
                 }`}
               >
                 {tab.label}
@@ -352,7 +372,7 @@ export default function HomePage() {
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 {product.isFeatured && (
-                  <span className="absolute left-3 top-3 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-stone-950 shadow-md">
+                  <span className="absolute left-3 top-3 rounded-full bg-[#d91015] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-md">
                     Öne Çıkan
                   </span>
                 )}
@@ -364,7 +384,7 @@ export default function HomePage() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
                     {product.category}
                   </span>
-                  <h3 className="mt-1 text-sm font-bold text-stone-900 line-clamp-1 group-hover:text-amber-900 transition">
+                  <h3 className="mt-1 text-sm font-bold text-stone-900 line-clamp-1 group-hover:text-[#d91015] transition">
                     {product.name}
                   </h3>
                   <p className="mt-1 text-xs text-stone-500 line-clamp-2 leading-relaxed">
@@ -385,9 +405,9 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     <Link
                       href={`/studio?id=${product.id}&product=${product.category}`}
-                      className="flex items-center gap-1 rounded-xl bg-[#001138] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#091836] transition"
+                      className="flex items-center gap-1 rounded-xl bg-[#001138] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#d91015] transition"
                     >
-                      <Palette className="h-3.5 w-3.5 text-amber-300" />
+                      <Palette className="h-3.5 w-3.5 text-white" />
                       <span>Tasarla</span>
                     </Link>
                   </div>
@@ -398,10 +418,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. ASANAT NEWS & UPDATES ("Haberler") */}
+      {/* 5. ASANAT TESTIMONIALS ("Müşterilerimiz Ne Diyor?") */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="text-center pb-8">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#d91015]">
+            Yorumlar
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-black text-stone-900 font-serif">
+            Müşterilerimiz Ne Diyor?
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {/* Review 1 */}
+          <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md">
+            <div className="flex items-start gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-red-50 text-[#d91015] font-black text-base border-2 border-[#d91015] shadow-xs">
+                HY
+              </div>
+              <div className="space-y-1 flex-1">
+                <h4 className="text-base font-bold text-stone-900">Hilal Yılmaz</h4>
+                <p className="text-xs font-bold text-[#d91015]">İç Mimar | AK Design Studio</p>
+                <p className="pt-2 text-xs sm:text-sm text-stone-600 leading-relaxed italic">
+                  &ldquo;Özel ölçülerde hazırlanan dekoratif halı tablo çalışması projelerimize çok şık bir görünüm kazandırdı. Tasarım ekibinin ilgisi ve çözüm odaklı yaklaşımı bizi fazlasıyla memnun etti.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Review 2 */}
+          <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm transition hover:shadow-md">
+            <div className="flex items-start gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-red-50 text-[#d91015] font-black text-base border-2 border-[#d91015] shadow-xs">
+                TK
+              </div>
+              <div className="space-y-1 flex-1">
+                <h4 className="text-base font-bold text-stone-900">Talha Korkmaz</h4>
+                <p className="text-xs font-bold text-[#d91015]">Satın Alma Müdürü | ABC Mobilya Sanayi A.Ş.</p>
+                <p className="pt-2 text-xs sm:text-sm text-stone-600 leading-relaxed italic">
+                  &ldquo;Kurumsal fuar halısı siparişimiz tam istediğimiz kalite ve sürede teslim edildi. Baskı kalitesi oldukça başarılıydı. Sürecin her aşamasında profesyonel destek aldık. ASANAT ekibine teşekkür ederiz.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. ASANAT NEWS & UPDATES ("Haberler") */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
         <div className="text-center pb-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#d91015]">
             Bizden Haberler
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-stone-900 font-serif">
@@ -421,7 +487,7 @@ export default function HomePage() {
                   alt={news.title}
                   className="h-full w-full object-cover transition duration-300 hover:scale-105"
                 />
-                <span className="absolute bottom-3 left-3 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                <span className="absolute bottom-3 left-3 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
                   {news.date}
                 </span>
               </div>
@@ -433,7 +499,7 @@ export default function HomePage() {
                     href="https://api.whatsapp.com/send?phone=905323638001"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-amber-900 hover:text-amber-700"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#d91015] hover:text-[#b3120f]"
                   >
                     <span>Bilgi Al</span>
                     <ArrowRight className="h-3 w-3" />
@@ -445,15 +511,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. WHATSAPP INSTANT CONSULTATION BANNER */}
+      {/* 7. WHATSAPP INSTANT CONSULTATION BANNER */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl bg-emerald-600 p-8 text-white shadow-xl">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl bg-[#001138] p-8 text-white shadow-xl border-2 border-[#d91015]">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="text-xl sm:text-2xl font-black">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#d91015] px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-white mb-1">
+              Özel Üretim Hattı
+            </div>
+            <h3 className="text-xl sm:text-2xl font-black font-serif">
               Özel Ölçü veya Toplu Sipariş Talebiniz mi Var?
             </h3>
-            <p className="text-xs sm:text-sm text-emerald-100">
-              Müşteri temsilcimiz WhatsApp üzerinden anında ölçü, kumaş ve fiyat teklifi sunmaktadır.
+            <p className="text-xs sm:text-sm text-stone-300">
+              Müşteri temsilcimiz WhatsApp üzerinden anında özel ölçü, kumaş numunesi ve toptan fiyat teklifi sunmaktadır.
             </p>
           </div>
 
@@ -461,9 +530,9 @@ export default function HomePage() {
             href="https://api.whatsapp.com/send?phone=905323638001"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-xs font-black uppercase tracking-wider text-emerald-950 shadow-lg transition hover:bg-emerald-50 active:scale-95"
+            className="flex shrink-0 items-center gap-2 rounded-2xl bg-[#4dc247] px-6 py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:bg-[#3cb036] active:scale-95"
           >
-            <MessageCircle className="h-4 w-4 fill-emerald-800 text-emerald-800" />
+            <MessageCircle className="h-4 w-4 fill-white" />
             <span>WhatsApp ile İletişime Geç</span>
           </a>
         </div>

@@ -669,10 +669,10 @@ export default function RoomCompositor({
       </div>
 
       {/* 3. BOTTOM ACTIONS: DOWNLOAD MOCKUP & ORDER WITH ROOM PHOTO */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-amber-50/80 p-4 border border-amber-200">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-red-50/60 p-4 border border-red-200">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#001138] text-white">
-            <Sparkles className="h-5 w-5 text-amber-300" />
+            <Sparkles className="h-5 w-5 text-[#d91015]" />
           </div>
           <div>
             <h4 className="text-xs sm:text-sm font-bold text-stone-900">
@@ -687,7 +687,7 @@ export default function RoomCompositor({
         <button
           type="button"
           onClick={onOpenWhatsAppOrder}
-          className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-emerald-700 active:scale-95"
+          className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#4dc247] px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-[#3cb036] active:scale-95"
         >
           <MessageCircle className="h-4 w-4 fill-white" />
           <span>Bu Görünümle WhatsApp Siparişi Ver</span>

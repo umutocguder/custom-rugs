@@ -251,7 +251,7 @@ export default function WhatsAppOrderModal({
               {/* Submit Button */}
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-700 active:scale-95"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#4dc247] py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#3cb036] active:scale-95"
               >
                 <MessageCircle className="h-4 w-4 fill-white" />
                 <span>WhatsApp ile Siparişi Başlat</span>
@@ -259,7 +259,7 @@ export default function WhatsAppOrderModal({
             </form>
           ) : (
             <div className="py-4 text-center space-y-4">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[#4dc247]">
                 <CheckCircle2 className="h-8 w-8" />
               </div>
               <div>
@@ -276,7 +276,7 @@ export default function WhatsAppOrderModal({
                   href={lastWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#4dc247] py-2.5 text-xs font-bold text-white hover:bg-[#3cb036] transition"
                 >
                   <ExternalLink className="h-4 w-4" />
                   <span>WhatsApp'ı Tekrar Aç</span>

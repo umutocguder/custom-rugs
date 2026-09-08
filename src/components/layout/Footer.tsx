@@ -22,12 +22,12 @@ import {
 
 export default function Footer() {
   const galleryThumbnails = [
-    'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=300&q=80',
-    'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=300&q=80',
-    'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80',
-    'https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=300&q=80',
-    'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=300&q=80',
-    'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80',
+    '/images/asanat/gallery1.jpg',
+    '/images/asanat/gallery2.jpg',
+    '/images/asanat/gallery3.jpg',
+    '/images/asanat/gallery4.jpg',
+    '/images/asanat/gallery5.jpg',
+    '/images/asanat/gallery6.jpg',
   ];
 
   return (
@@ -37,8 +37,8 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
-                <Truck className="h-6 w-6" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white">
+                <Truck className="h-6 w-6 text-[#d91015]" />
               </div>
               <div>
                 <h4 className="text-sm font-bold tracking-tight">Hızlı & Sigortalı Teslimat</h4>
@@ -47,8 +47,8 @@ export default function Footer() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
-                <Sparkles className="h-6 w-6" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white">
+                <Sparkles className="h-6 w-6 text-[#d91015]" />
               </div>
               <div>
                 <h4 className="text-sm font-bold tracking-tight">300 DPI Ultra Net Baskı</h4>
@@ -57,8 +57,8 @@ export default function Footer() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
-                <ShieldCheck className="h-6 w-6" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white">
+                <ShieldCheck className="h-6 w-6 text-[#d91015]" />
               </div>
               <div>
                 <h4 className="text-sm font-bold tracking-tight">Üretici Garantisi</h4>
@@ -74,17 +74,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: ASANAT Brand & Contacts (4 cols) */}
           <div className="space-y-4 lg:col-span-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500 text-stone-950 font-black shadow-md">
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <div>
-                <span className="block text-2xl font-black tracking-tight text-white font-serif">
-                  ASANAT
-                </span>
-                <span className="block text-[9px] font-bold tracking-[0.2em] text-amber-300 uppercase">
-                  A SANAT TABLO & HALI
-                </span>
+            <div className="flex items-center">
+              <div className="rounded-xl bg-white p-2 shadow-sm inline-block">
+                <img
+                  src="/images/asanat/logo.png"
+                  alt="A SANAT TABLO"
+                  className="h-10 w-auto object-contain"
+                />
               </div>
             </div>
 
@@ -219,7 +215,7 @@ export default function Footer() {
                 href="https://api.whatsapp.com/send?phone=905323638001"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow hover:bg-emerald-700 transition"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#4dc247] px-3.5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#3cb036] transition"
               >
                 <MessageCircle className="h-4 w-4 fill-white" />
                 <span>WhatsApp Sipariş Hattı</span>

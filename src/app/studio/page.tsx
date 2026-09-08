@@ -115,8 +115,8 @@ function StudioContent() {
       {/* 1. PRODUCT CATEGORY SELECTOR HEADER */}
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 mb-2">
-            <Sparkles className="h-3.5 w-3.5 text-amber-700" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#d91015]/30 bg-red-50 px-3 py-1 text-xs font-semibold text-[#d91015] mb-2">
+            <Sparkles className="h-3.5 w-3.5 text-[#d91015]" />
             <span>ASANAT Canlı Kişiselleştirme & Mekânda Gör Stüdyosu</span>
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 font-serif sm:text-4xl">
@@ -147,7 +147,7 @@ function StudioContent() {
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
                   isActive
                     ? 'bg-[#001138] text-white shadow-md'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                    : 'text-stone-600 hover:bg-red-50 hover:text-[#d91015]'
                 }`}
               >
                 <span>{item.icon}</span>
@@ -178,8 +178,8 @@ function StudioContent() {
             onClick={() => setViewMode('room')}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
               viewMode === 'room'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200'
+                ? 'bg-[#d91015] text-white shadow-sm'
+                : 'bg-red-50 text-[#d91015] hover:bg-red-100 border border-red-200'
             }`}
           >
             <Camera className="h-4 w-4" />
@@ -190,7 +190,7 @@ function StudioContent() {
         <button
           type="button"
           onClick={() => setIsWhatsAppModalOpen(true)}
-          className="hidden sm:flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+          className="hidden sm:flex items-center gap-2 rounded-xl bg-[#4dc247] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#3cb036] transition"
         >
           <MessageCircle className="h-3.5 w-3.5 fill-white" />
           <span>WhatsApp Siparişi</span>

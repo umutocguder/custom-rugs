@@ -11,7 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import type { Product } from '@/types';
 import { PRODUCTS as DEFAULT_PRODUCTS } from '@/lib/mockData';
 
-const STORAGE_KEY = 'asanat_custom_products_v1';
+const STORAGE_KEY = 'asanat_custom_products_v2';
 const UPDATE_EVENT_NAME = 'asanat_products_changed';
 
 export function getStoredProducts(): Product[] {

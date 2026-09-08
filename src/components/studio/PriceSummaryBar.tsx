@@ -63,11 +63,11 @@ export default function PriceSummaryBar({
               onClick={onToggleRoomView}
               className={`flex items-center justify-center gap-1.5 rounded-2xl px-4 py-3.5 text-xs font-bold transition shadow-sm ${
                 isRoomViewActive
-                  ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                  ? 'bg-red-50 text-[#d91015] border border-red-300'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
             >
-              <Camera className="h-4 w-4 text-amber-700" />
+              <Camera className="h-4 w-4 text-[#d91015]" />
               <span>{isRoomViewActive ? 'Stüdyoya Dön' : '📸 Mekânda Gör'}</span>
             </button>
           )}
@@ -75,7 +75,7 @@ export default function PriceSummaryBar({
           <button
             type="button"
             onClick={onOpenWhatsAppOrder}
-            className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-xs font-bold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg active:scale-95"
+            className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-2xl bg-[#4dc247] px-6 py-3.5 text-xs font-bold text-white shadow-md transition-all hover:bg-[#3cb036] hover:shadow-lg active:scale-95"
           >
             <MessageCircle className="h-4 w-4 fill-white" />
             <span>WhatsApp ile Sipariş Ver</span>
