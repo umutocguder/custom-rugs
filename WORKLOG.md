@@ -160,3 +160,17 @@
     - Next.js 15 production build: 15/15 static/dynamic routes compiled in 1628ms (`next build`).
     - Pushed to `main` (`0ca5e5f`), automatically built and deployed live on Vercel: `● Ready` at `https://custom-rugs.vercel.app`.
 
+### [2026-09-08 12:15] Visual Parity & Photo Alignment Fix between Studio and Room Compositor
+- **Task & Goal**: Fix user-reported photo shift / misalignment ("Fotoğrafı ekledikten sonra gösterirken tasarladığım ürün ile odamda gör kısmında gördüğüm ürün aynı olmuyor fotoğraf kayıyor onu düzeltsene").
+- **Root Cause & Fixes**:
+  1. **Transform Order Alignment**: CSS transforms evaluate right-to-left. `RoomCompositor.tsx` was evaluating `scale(zoom) rotate(rotate) translate(x, y)` which rotated and scaled the translation vector, causing severe coordinate drift. Fixed to match `ProductPreviewCanvas.tsx` order: `translate(x, y) scale(zoom) rotate(rotate)`.
+  2. **Geometric Aspect Ratio Parity**: Studio products were portrait (Rug: 340x430, Canvas: 320x420), but RoomCompositor was hardcoded to landscape (Rug: 320x210, Canvas: 280x200), inverting the photo crop. Realigned all 5 product categories to matching aspect ratios scaled by a consistent `0.75x` factor.
+  3. **Rendering Primitive Consistency (`img` + `object-cover`)**: Replaced `div` with `backgroundImage: cover` in `RoomCompositor.tsx` and `max-h-none max-w-none` in `ProductPreviewCanvas.tsx` with centered `h-full w-full object-cover select-none pointer-events-none` `<img>` elements, guaranteeing identical cropping and scale behavior.
+  4. **Proportional Coordinate Projection (`SCALE_RATIO = 0.75`)**: Replaced arbitrary hardcoded divisors (`/4`, `/5`) with exact `scaledX = Math.round(x * 0.75)` and `scaledY = Math.round(y * 0.75)`.
+  5. **Text & Texture Parity**: Aligned custom text typography, drop-shadows, and overlay textures across all mockups.
+- **Automated Tests**:
+  - Added `tests/transformParity.test.js` asserting geometric aspect ratio equality (<0.5% tolerance), 0.75x scale ratio consistency, and transform order equivalence.
+  - All 11 unit tests passing (`npm test`).
+- **Production Build**:
+  - `next build` 15/15 routes static/dynamic compiled with 0 errors.
+- **Current Status**: Verified, pushed to GitHub, and deployed live to `https://custom-rugs.vercel.app`.

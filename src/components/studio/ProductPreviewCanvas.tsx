@@ -247,7 +247,7 @@ export default function ProductPreviewCanvas({
                     src={design.imageUrl}
                     alt="Custom Rug Print"
                     style={imageTransformStyle}
-                    className="max-h-none max-w-none select-none pointer-events-none"
+                    className="h-full w-full object-cover select-none pointer-events-none"
                     draggable={false}
                   />
                 </div>
@@ -342,7 +342,7 @@ export default function ProductPreviewCanvas({
                       src={design.imageUrl}
                       alt="Custom Mug Print"
                       style={imageTransformStyle}
-                      className="max-h-none max-w-none select-none pointer-events-none"
+                      className="h-full w-full object-cover select-none pointer-events-none"
                       draggable={false}
                     />
                   </div>
@@ -420,7 +420,7 @@ export default function ProductPreviewCanvas({
                       src={design.imageUrl}
                       alt="Custom Doormat Print"
                       style={imageTransformStyle}
-                      className="max-h-none max-w-none select-none pointer-events-none"
+                      className="h-full w-full object-cover select-none pointer-events-none"
                       draggable={false}
                     />
                   </div>
@@ -491,7 +491,7 @@ export default function ProductPreviewCanvas({
                     src={design.imageUrl}
                     alt="Canvas Art Print"
                     style={imageTransformStyle}
-                    className="max-h-none max-w-none select-none pointer-events-none"
+                    className="h-full w-full object-cover select-none pointer-events-none"
                     draggable={false}
                   />
                 </div>
@@ -557,7 +557,7 @@ export default function ProductPreviewCanvas({
                     src={design.imageUrl}
                     alt="Pillow Print"
                     style={imageTransformStyle}
-                    className="max-h-none max-w-none select-none pointer-events-none"
+                    className="h-full w-full object-cover select-none pointer-events-none"
                     draggable={false}
                   />
                 </div>

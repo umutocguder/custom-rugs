@@ -9,4 +9,5 @@ build/
 *.log
 .vercel/
 .vercel
+*.tsbuildinfo
 .env*

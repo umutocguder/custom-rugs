@@ -159,89 +159,74 @@ export default function RoomCompositor({
     const isMug = product.category === 'mug';
     const isRug = product.category === 'rug' || product.category === 'kilim';
     const isCanvas = product.category === 'canvas' || product.category === 'carpet_art';
-    const isDoormat = product.category === 'doormat' || product.category === 'car_mat';
     const isPillow = product.category === 'pillow';
+
+    // Exact geometric scale ratio between room compositor cutouts and studio canvas
+    const SCALE_RATIO = 0.75;
+    const scaledX = Math.round(design.transform.x * SCALE_RATIO);
+    const scaledY = Math.round(design.transform.y * SCALE_RATIO);
+
+    // CSS transform order matches ProductPreviewCanvas exactly: translate -> scale -> rotate
+    const roomImageTransformStyle: React.CSSProperties = {
+      transform: `translate(${scaledX}px, ${scaledY}px) scale(${design.transform.zoom}) rotate(${design.transform.rotate}deg)`,
+      transformOrigin: 'center center',
+      filter: getFilterStyle(),
+    };
 
     if (isMug) {
       return (
         <div
           className="relative select-none"
           style={{
-            width: '200px',
-            height: '240px',
             filter: getShadowStyle(),
           }}
         >
-          {/* Ceramic Handle on Left */}
-          <div
-            className="absolute top-10 -left-6 h-28 w-14 rounded-l-full border-[14px] border-[#ECE7E1] bg-transparent"
-            style={{
-              boxShadow: 'inset 2px 2px 5px rgba(0,0,0,0.2), -3px 5px 8px rgba(0,0,0,0.25)',
-            }}
-          />
+          <div className="relative flex items-center">
+            {/* Ceramic Mug Body (scaled from 230x310) */}
+            <div className="relative h-[232px] w-[172px] overflow-hidden rounded-[21px] border-[3px] border-[#F0EBE5] bg-white shadow-[0_15px_30px_-8px_rgba(0,0,0,0.25)]">
+              {/* Top Rim Ellipse */}
+              <div className="absolute -top-2 left-0 right-0 h-6 rounded-[100%] border border-stone-200 bg-[#E8E2DA] shadow-inner z-20">
+                <div className="mx-auto mt-0.5 h-3.5 w-[86%] rounded-[100%] bg-[#3D2C22]/85 shadow-inner" />
+              </div>
 
-          {/* Ceramic Cup Body */}
-          <div
-            className="relative h-full w-full overflow-hidden rounded-b-[40px] rounded-t-[10px] border border-[#d8d0c5] bg-[#F7F4EF]"
-            style={{
-              boxShadow: 'inset 0 -12px 20px rgba(0,0,0,0.15), inset 0 6px 12px rgba(255,255,255,0.8)',
-            }}
-          >
-            {/* Top Rim Oval */}
-            <div
-              className="absolute -top-3 left-0 right-0 h-8 rounded-full border-2 border-[#ded7cd] bg-gradient-to-b from-[#fbf9f6] to-[#e7dfd5]"
-              style={{
-                boxShadow: 'inset 0 3px 6px rgba(0,0,0,0.2)',
-              }}
-            />
-
-            {/* Cylinder Wrap Printed Graphic */}
-            <div
-              className="absolute inset-x-2 bottom-3 top-7 overflow-hidden rounded-b-[30px]"
-              style={{
-                background: '#ffffff',
-              }}
-            >
+              {/* Wrapped Image */}
               {design.imageUrl && (
-                <div
-                  className="h-full w-full bg-cover bg-center"
-                  style={{
-                    backgroundImage: `url(${design.imageUrl})`,
-                    filter: getFilterStyle(),
-                    transform: `scale(${design.transform.zoom}) rotate(${design.transform.rotate}deg) translate(${design.transform.x / 5}px, ${design.transform.y / 5}px)`,
-                  }}
-                />
+                <div className="absolute inset-0 flex items-center justify-center overflow-hidden pt-3">
+                  <img
+                    src={design.imageUrl}
+                    alt={product.name}
+                    style={roomImageTransformStyle}
+                    className="h-full w-full object-cover select-none pointer-events-none"
+                    draggable={false}
+                  />
+                </div>
               )}
 
-              {/* Cylindrical Specular Glaze Reflection */}
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(90deg, rgba(0,0,0,0.3) 0%, rgba(255,255,255,0.6) 20%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.25) 85%, rgba(0,0,0,0.45) 100%)',
-                  mixBlendMode: 'overlay',
-                }}
-              />
+              {/* Realistic Ceramic Specular Reflections */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/30 z-10" />
+              <div className="pointer-events-none absolute left-3 top-0 bottom-0 w-4 bg-gradient-to-r from-white/60 to-transparent blur-[1px] z-10" />
+              <div className="pointer-events-none absolute right-3 top-0 bottom-0 w-6 bg-black/15 z-10" />
 
-              {/* Dedicated Text Overlay */}
+              {/* Text Overlay */}
               {design.customText && (
-                <div className="absolute inset-x-2 bottom-4 text-center">
-                  <span
-                    className="inline-block rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider"
-                    style={{
-                      color: design.textColor || '#1c1917',
-                      backgroundColor: 'rgba(255,255,255,0.85)',
-                      textShadow: '0 1px 2px rgba(0,0,0,0.2)',
-                    }}
-                  >
+                <div
+                  className="pointer-events-none absolute bottom-7 left-0 right-0 text-center px-3 z-10"
+                  style={{
+                    color: design.textColor || '#FFFFFF',
+                    textShadow: '0 2px 6px rgba(0,0,0,0.85)',
+                  }}
+                >
+                  <p className="text-xs font-bold tracking-wide drop-shadow-md">
                     {design.customText}
-                  </span>
+                  </p>
                 </div>
               )}
             </div>
 
-            {/* Base Bevel */}
-            <div className="absolute inset-x-4 bottom-0 h-2 rounded-b-xl bg-[#d5ccc1] opacity-70" />
+            {/* Ergonomic Ceramic Handle on Right */}
+            <div className="relative -ml-2 h-[135px] w-[56px] rounded-r-[38px] border-[16px] border-[#F0EBE5] shadow-[4px_8px_15px_rgba(0,0,0,0.18)] -z-0">
+              <div className="absolute inset-0 rounded-r-[26px] border-r-2 border-t-2 border-white/60" />
+            </div>
           </div>
         </div>
       );
@@ -251,72 +236,80 @@ export default function RoomCompositor({
       const hasFringes = selectedEdgeFinish?.id === 'edge-fringe';
       return (
         <div
-          className="relative select-none"
+          className="relative select-none flex flex-col items-center"
           style={{
-            width: '320px',
-            height: '210px',
             filter: getShadowStyle(),
           }}
         >
           {/* Top Fringe */}
           {hasFringes && (
-            <div className="flex h-3 w-full justify-between overflow-hidden px-1 opacity-90">
-              {Array.from({ length: 40 }).map((_, i) => (
-                <div key={i} className="h-full w-[2px] rounded-full bg-[#E5DCCB]" />
+            <div className="flex h-3.5 w-[262px] justify-between overflow-hidden opacity-90 transition-all">
+              {Array.from({ length: 48 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="h-full w-[2px] bg-[#EBE5DA] shadow-[0_1px_1px_rgba(0,0,0,0.15)] origin-top"
+                  style={{ transform: `rotate(${(i % 5 - 2) * 3}deg)` }}
+                />
               ))}
             </div>
           )}
 
-          {/* Rug Body */}
+          {/* Main Rug Body (scaled 0.75x from 340x430) */}
           <div
-            className="relative h-full w-full overflow-hidden rounded-md border-2 border-[#cfc4b2] bg-[#f5f1e8]"
-            style={{
-              boxShadow: 'inset 0 0 10px rgba(0,0,0,0.15)',
-            }}
+            className={`relative h-[323px] w-[255px] overflow-hidden rounded-md bg-[#2B2724] shadow-[0_20px_40px_-10px_rgba(43,39,36,0.45)] ${
+              hasFringes ? 'border-y border-stone-400/80' : 'border-3 border-[#5E4838]'
+            }`}
           >
             {design.imageUrl && (
-              <div
-                className="h-full w-full bg-cover bg-center"
-                style={{
-                  backgroundImage: `url(${design.imageUrl})`,
-                  filter: getFilterStyle(),
-                  transform: `scale(${design.transform.zoom}) rotate(${design.transform.rotate}deg) translate(${design.transform.x / 4}px, ${design.transform.y / 4}px)`,
-                }}
-              />
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src={design.imageUrl}
+                  alt={product.name}
+                  style={roomImageTransformStyle}
+                  className="h-full w-full object-cover select-none pointer-events-none"
+                  draggable={false}
+                />
+              </div>
             )}
 
-            {/* Woven Grain Texture */}
+            {/* Realistic Woven Texture Grain Overlay */}
             <div
-              className="pointer-events-none absolute inset-0 opacity-25"
+              className="pointer-events-none absolute inset-0 opacity-30 mix-blend-multiply"
               style={{
-                backgroundImage:
-                  'repeating-linear-gradient(45deg, #000 0, #000 1px, transparent 0, transparent 4px)',
-                mixBlendMode: 'multiply',
+                backgroundImage: `radial-gradient(#1a1a1a 0.75px, transparent 0.75px), radial-gradient(#1a1a1a 0.75px, #fbf7ee 0.75px)`,
+                backgroundSize: '4px 4px',
+                backgroundPosition: '0 0, 2px 2px',
               }}
             />
 
-            {/* Custom Dedication */}
+            {/* Ambient Shadow Vignette */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/10" />
+
+            {/* Text Overlay */}
             {design.customText && (
-              <div className="absolute inset-x-4 bottom-3 text-center">
-                <span
-                  className="inline-block rounded-lg px-2.5 py-1 text-xs font-bold tracking-wide"
-                  style={{
-                    color: design.textColor || '#000',
-                    backgroundColor: 'rgba(255,255,255,0.9)',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
-                  }}
-                >
+              <div
+                className="pointer-events-none absolute bottom-6 left-0 right-0 text-center px-3"
+                style={{
+                  color: design.textColor || '#FFFFFF',
+                  textShadow: '0 2px 8px rgba(0,0,0,0.85)',
+                }}
+              >
+                <p className="text-sm font-bold tracking-wide font-serif drop-shadow-md">
                   {design.customText}
-                </span>
+                </p>
               </div>
             )}
           </div>
 
           {/* Bottom Fringe */}
           {hasFringes && (
-            <div className="flex h-3 w-full justify-between overflow-hidden px-1 opacity-90">
-              {Array.from({ length: 40 }).map((_, i) => (
-                <div key={i} className="h-full w-[2px] rounded-full bg-[#E5DCCB]" />
+            <div className="flex h-3.5 w-[262px] justify-between overflow-hidden opacity-90 transition-all">
+              {Array.from({ length: 48 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="h-full w-[2px] bg-[#EBE5DA] shadow-[0_1px_1px_rgba(0,0,0,0.15)] origin-bottom"
+                  style={{ transform: `rotate(${(i % 5 - 2) * -3}deg)` }}
+                />
               ))}
             </div>
           )}
@@ -325,50 +318,54 @@ export default function RoomCompositor({
     }
 
     if (isCanvas) {
+      const isCarpetArt = product.category === 'carpet_art';
       return (
         <div
           className="relative select-none"
           style={{
-            width: '280px',
-            height: '200px',
             filter: getShadowStyle(),
           }}
         >
-          {/* Framed Canvas */}
-          <div className="relative h-full w-full overflow-hidden rounded-sm border-[8px] border-[#291b12] bg-[#fbf9f6] shadow-xl">
+          {/* Framed Canvas (scaled 0.75x from 320x420) */}
+          <div className="relative h-[315px] w-[240px] overflow-hidden rounded-sm bg-white shadow-[14px_18px_35px_rgba(0,0,0,0.22)] border-r-6 border-b-6 border-[#3A332C]/30">
             {/* Gilt Inner Rim for Halı Tablo */}
-            <div className="absolute inset-0 border-4 border-[#c99a45] z-10 pointer-events-none" />
-
-            {design.imageUrl && (
-              <div
-                className="h-full w-full bg-cover bg-center"
-                style={{
-                  backgroundImage: `url(${design.imageUrl})`,
-                  filter: getFilterStyle(),
-                  transform: `scale(${design.transform.zoom}) rotate(${design.transform.rotate}deg) translate(${design.transform.x / 4}px, ${design.transform.y / 4}px)`,
-                }}
-              />
+            {isCarpetArt && (
+              <div className="absolute inset-0 border-3 border-[#c99a45] z-10 pointer-events-none" />
             )}
 
-            {/* Spot Light Overlay */}
+            {design.imageUrl && (
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src={design.imageUrl}
+                  alt={product.name}
+                  style={roomImageTransformStyle}
+                  className="h-full w-full object-cover select-none pointer-events-none"
+                  draggable={false}
+                />
+              </div>
+            )}
+
+            {/* Canvas Texture Overlay */}
             <div
-              className="pointer-events-none absolute inset-0 opacity-30"
+              className="pointer-events-none absolute inset-0 opacity-25 mix-blend-overlay"
               style={{
-                background: 'radial-gradient(circle at 50% 30%, rgba(255,255,255,0.7) 0%, transparent 70%)',
+                backgroundImage: `radial-gradient(#222 1px, transparent 1px)`,
+                backgroundSize: '3px 3px',
               }}
             />
 
+            {/* Text Overlay */}
             {design.customText && (
-              <div className="absolute inset-x-2 bottom-3 text-center z-20">
-                <span
-                  className="inline-block rounded px-2 py-0.5 text-xs font-bold"
-                  style={{
-                    color: design.textColor || '#fff',
-                    backgroundColor: 'rgba(0,0,0,0.75)',
-                  }}
-                >
+              <div
+                className="pointer-events-none absolute bottom-6 left-0 right-0 text-center px-3 z-10"
+                style={{
+                  color: design.textColor || '#FFFFFF',
+                  textShadow: '0 2px 6px rgba(0,0,0,0.85)',
+                }}
+              >
+                <p className="text-xs font-bold tracking-wide font-serif">
                   {design.customText}
-                </span>
+                </p>
               </div>
             )}
           </div>
@@ -381,21 +378,21 @@ export default function RoomCompositor({
         <div
           className="relative select-none"
           style={{
-            width: '240px',
-            height: '240px',
             filter: getShadowStyle(),
           }}
         >
-          <div className="relative h-full w-full overflow-hidden rounded-[38px] border-4 border-[#dcd4c8] bg-[#f8f5ee]">
+          {/* Plush Pillow Body (scaled 0.75x from 360x360) */}
+          <div className="relative h-[270px] w-[270px] overflow-hidden rounded-[39px] bg-white shadow-[0_20px_40px_-10px_rgba(0,0,0,0.3)] border-3 border-stone-200">
             {design.imageUrl && (
-              <div
-                className="h-full w-full bg-cover bg-center"
-                style={{
-                  backgroundImage: `url(${design.imageUrl})`,
-                  filter: getFilterStyle(),
-                  transform: `scale(${design.transform.zoom}) rotate(${design.transform.rotate}deg) translate(${design.transform.x / 4}px, ${design.transform.y / 4}px)`,
-                }}
-              />
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src={design.imageUrl}
+                  alt={product.name}
+                  style={roomImageTransformStyle}
+                  className="h-full w-full object-cover select-none pointer-events-none"
+                  draggable={false}
+                />
+              </div>
             )}
 
             {/* Pillow Cushion Creases & Specular Soft Light */}
@@ -408,17 +405,18 @@ export default function RoomCompositor({
               }}
             />
 
+            {/* Text Overlay */}
             {design.customText && (
-              <div className="absolute inset-x-2 bottom-5 text-center">
-                <span
-                  className="inline-block rounded-md px-2 py-1 text-xs font-bold"
-                  style={{
-                    color: design.textColor || '#000',
-                    backgroundColor: 'rgba(255,255,255,0.85)',
-                  }}
-                >
+              <div
+                className="pointer-events-none absolute bottom-6 left-0 right-0 text-center px-3 z-10"
+                style={{
+                  color: design.textColor || '#FFFFFF',
+                  textShadow: '0 2px 6px rgba(0,0,0,0.85)',
+                }}
+              >
+                <p className="text-xs font-bold tracking-wide font-serif">
                   {design.customText}
-                </span>
+                </p>
               </div>
             )}
           </div>
@@ -426,48 +424,50 @@ export default function RoomCompositor({
       );
     }
 
-    // Default: Doormat or Car Mat
+    // Default: Doormat or Car Mat (scaled 0.75x from 440x300)
     return (
       <div
         className="relative select-none"
         style={{
-          width: '300px',
-          height: '200px',
           filter: getShadowStyle(),
         }}
       >
-        <div className="relative h-full w-full overflow-hidden rounded-xl border-[10px] border-[#18181b] bg-[#e8dfce]">
+        <div className="relative h-[225px] w-[330px] overflow-hidden rounded-xl border-[12px] border-[#1C1A18] bg-[#C49E72] shadow-[0_16px_35px_rgba(0,0,0,0.35)]">
+          {/* Rubber Stud Pattern Around Rim */}
+          <div className="absolute inset-0 border border-stone-800 pointer-events-none z-20" />
+
           {design.imageUrl && (
-            <div
-              className="h-full w-full bg-cover bg-center"
-              style={{
-                backgroundImage: `url(${design.imageUrl})`,
-                filter: getFilterStyle(),
-                transform: `scale(${design.transform.zoom}) rotate(${design.transform.rotate}deg) translate(${design.transform.x / 4}px, ${design.transform.y / 4}px)`,
-              }}
-            />
+            <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+              <img
+                src={design.imageUrl}
+                alt={product.name}
+                style={roomImageTransformStyle}
+                className="h-full w-full object-cover select-none pointer-events-none"
+                draggable={false}
+              />
+            </div>
           )}
 
           {/* Coir Bristle Texture */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-20"
+            className="pointer-events-none absolute inset-0 opacity-35 mix-blend-multiply"
             style={{
-              backgroundImage: 'radial-gradient(#000 1px, transparent 1px)',
-              backgroundSize: '4px 4px',
+              backgroundImage: `repeating-linear-gradient(45deg, #2b1d12 0, #2b1d12 1.5px, transparent 0, transparent 4px)`,
             }}
           />
 
+          {/* Text Overlay */}
           {design.customText && (
-            <div className="absolute inset-x-2 bottom-3 text-center">
-              <span
-                className="inline-block rounded px-2 py-0.5 text-xs font-bold"
-                style={{
-                  color: design.textColor || '#111',
-                  backgroundColor: 'rgba(255,255,255,0.9)',
-                }}
-              >
+            <div
+              className="pointer-events-none absolute bottom-4 left-0 right-0 text-center px-3 z-10"
+              style={{
+                color: design.textColor || '#FFFFFF',
+                textShadow: '0 2px 6px rgba(0,0,0,0.9)',
+              }}
+            >
+              <p className="text-sm font-bold tracking-wide font-serif drop-shadow-md">
                 {design.customText}
-              </span>
+              </p>
             </div>
           )}
         </div>
