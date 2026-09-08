@@ -496,7 +496,7 @@ export default function RoomCompositor({
                 }}
                 className={`shrink-0 rounded-xl px-2.5 py-1 text-xs font-semibold transition ${
                   isSelected
-                    ? 'bg-[#001138] text-white shadow-xs'
+                    ? 'bg-[#d91015] text-white shadow-xs'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                 }`}
               >
@@ -671,8 +671,8 @@ export default function RoomCompositor({
       {/* 3. BOTTOM ACTIONS: DOWNLOAD MOCKUP & ORDER WITH ROOM PHOTO */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-red-50/60 p-4 border border-red-200">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#001138] text-white">
-            <Sparkles className="h-5 w-5 text-[#d91015]" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d91015] text-white">
+            <Sparkles className="h-5 w-5 text-white" />
           </div>
           <div>
             <h4 className="text-xs sm:text-sm font-bold text-stone-900">

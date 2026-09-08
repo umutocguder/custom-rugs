@@ -176,7 +176,7 @@ function TrackingContent() {
                   Ödeme Onaylandı
                 </span>
                 {currentOrder.trackingNumber ? (
-                  <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-900">
+                  <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-stone-800 border border-stone-200">
                     {currentOrder.shippingCarrier}: {currentOrder.trackingNumber}
                   </span>
                 ) : (

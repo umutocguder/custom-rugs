@@ -124,7 +124,7 @@ export default function HomePage() {
               style={{ backgroundImage: `url(${slide.bgImage})` }}
             />
             {/* Gradient Overlay for Readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#001138]/95 via-[#001138]/75 to-black/50" />
+            <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-900/75 to-black/60" />
 
             {/* Slide Content */}
             <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6 sm:px-12 text-white">
@@ -211,7 +211,7 @@ export default function HomePage() {
                 className="h-10 w-10 object-contain"
               />
             </div>
-            <h3 className="text-lg font-black text-[#001138] font-serif">Sipariş Süreci</h3>
+            <h3 className="text-lg font-black text-stone-900 font-serif">Sipariş Süreci</h3>
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
               ASANAT olarak sipariş sürecinin her aşamasında müşteri memnuniyetini ön planda tutuyoruz. Ürün seçiminizden teslimata kadar tüm süreç ekibimiz tarafından titizlikle takip edilir.
             </p>
@@ -226,7 +226,7 @@ export default function HomePage() {
                 className="h-10 w-10 object-contain"
               />
             </div>
-            <h3 className="text-lg font-black text-[#001138] font-serif">Üretim Süreci</h3>
+            <h3 className="text-lg font-black text-stone-900 font-serif">Üretim Süreci</h3>
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
               Konya tesislerimizde son teknoloji dijital süblimasyon ve jakarlı dokuma makineleri ile 300 DPI ultra netlikte, solmayan çevre dostu pigmentlerle üretim gerçekleştirilir.
             </p>
@@ -241,7 +241,7 @@ export default function HomePage() {
                 className="h-10 w-10 object-contain"
               />
             </div>
-            <h3 className="text-lg font-black text-[#001138] font-serif">Teslimat Süreci</h3>
+            <h3 className="text-lg font-black text-stone-900 font-serif">Teslimat Süreci</h3>
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
               Ürünleriniz özel silindirik koruyucu rulo veya dayanıklı çift kat mukavva ambalajlarında sigortalı kargo ile Türkiye'nin her yerine hasarsız şekilde ulaştırılır.
             </p>
@@ -251,10 +251,10 @@ export default function HomePage() {
 
       {/* 3. INTERACTIVE STUDIO TEASER / MEKÂNDA GÖR CALLOUT */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#001138] via-[#091836] to-stone-900 p-8 sm:p-12 text-white shadow-2xl">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 border border-stone-800 p-8 sm:p-12 text-white shadow-2xl">
           {/* Background Decorative Rings */}
-          <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-red-600/10 blur-3xl" />
-          <div className="pointer-events-none absolute -left-20 -bottom-20 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-red-600/15 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -bottom-20 h-96 w-96 rounded-full bg-amber-600/10 blur-3xl" />
 
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
@@ -405,7 +405,7 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     <Link
                       href={`/studio?id=${product.id}&product=${product.category}`}
-                      className="flex items-center gap-1 rounded-xl bg-[#001138] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#d91015] transition"
+                      className="flex items-center gap-1 rounded-xl bg-[#d91015] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#b3120f] transition"
                     >
                       <Palette className="h-3.5 w-3.5 text-white" />
                       <span>Tasarla</span>
@@ -513,7 +513,7 @@ export default function HomePage() {
 
       {/* 7. WHATSAPP INSTANT CONSULTATION BANNER */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl bg-[#001138] p-8 text-white shadow-xl border-2 border-[#d91015]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl bg-gradient-to-r from-stone-900 to-stone-950 p-8 text-white shadow-xl border-2 border-[#d91015]">
           <div className="space-y-1 text-center sm:text-left">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#d91015] px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-white mb-1">
               Özel Üretim Hattı

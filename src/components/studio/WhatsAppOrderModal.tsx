@@ -136,21 +136,21 @@ export default function WhatsAppOrderModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
       <div className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl transition-all">
-        {/* Header with ASANAT Navy */}
-        <div className="bg-[#001138] px-6 py-4 text-white flex items-center justify-between">
+        {/* Header with ASANAT Red */}
+        <div className="bg-[#d91015] px-6 py-4 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-md">
-              <MessageCircle className="h-5 w-5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-white shadow-md">
+              <MessageCircle className="h-5 w-5 fill-white" />
             </div>
             <div>
               <h3 className="text-base font-bold tracking-tight">WhatsApp ile Kolay Sipariş</h3>
-              <p className="text-[11px] text-stone-300">ASANAT Müşteri Temsilcisi: 0532 363 80 01</p>
+              <p className="text-[11px] text-white/80">ASANAT Müşteri Temsilcisi: 0532 363 80 01</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-stone-400 hover:bg-white/10 hover:text-white transition"
+            className="rounded-full p-1.5 text-white/70 hover:bg-white/20 hover:text-white transition"
           >
             <X className="h-5 w-5" />
           </button>
@@ -194,7 +194,7 @@ export default function WhatsAppOrderModal({
                   placeholder="Örn: Ahmet Yılmaz"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none focus:ring-1 focus:ring-[#d91015]"
                 />
               </div>
 
@@ -209,7 +209,7 @@ export default function WhatsAppOrderModal({
                   placeholder="Örn: 0532 123 45 67"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none focus:ring-1 focus:ring-[#d91015]"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export default function WhatsAppOrderModal({
                   placeholder="Örn: Selçuklu / Konya"
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none focus:ring-1 focus:ring-[#d91015]"
                 />
               </div>
 
@@ -237,7 +237,7 @@ export default function WhatsAppOrderModal({
                   placeholder="Baskı ile ilgili özel bir notunuz varsa yazabilirsiniz..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none focus:ring-1 focus:ring-[#d91015]"
                 />
               </div>
 

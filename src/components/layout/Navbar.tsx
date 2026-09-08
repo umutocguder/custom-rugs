@@ -149,16 +149,16 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* 2. ASANAT MAIN NAVIGATION BAR (Authentic Deep Navy #001138) */}
-      <div className="hidden bg-[#001138] md:block shadow-md">
+      {/* 2. ASANAT MAIN NAVIGATION BAR (Authentic Asanat Red #d91015) */}
+      <div className="hidden bg-[#d91015] md:block shadow-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-1 py-1">
             <Link
               href="/"
               className={`rounded-lg px-3.5 py-2 text-xs font-bold transition uppercase tracking-wider ${
                 pathname === '/'
-                  ? 'bg-white/15 text-white shadow-inner'
-                  : 'text-white/90 hover:bg-white/10 hover:text-white'
+                  ? 'bg-black/20 text-white shadow-inner'
+                  : 'text-white/95 hover:bg-black/15 hover:text-white'
               }`}
             >
               Ana Sayfa
@@ -172,10 +172,10 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-bold text-white/90 uppercase tracking-wider transition hover:bg-white/10 hover:text-white"
+                className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-bold text-white/95 uppercase tracking-wider transition hover:bg-black/15 hover:text-white"
               >
                 <span>Kurumsal</span>
-                <ChevronDown className="h-3.5 w-3.5 text-stone-300" />
+                <ChevronDown className="h-3.5 w-3.5 text-stone-200" />
               </button>
 
               {activeDropdown === 'kurumsal' && (
@@ -201,10 +201,10 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-bold text-white/90 uppercase tracking-wider transition hover:bg-white/10 hover:text-white"
+                className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-bold text-white/95 uppercase tracking-wider transition hover:bg-black/15 hover:text-white"
               >
                 <span>Ürünler</span>
-                <ChevronDown className="h-3.5 w-3.5 text-stone-300" />
+                <ChevronDown className="h-3.5 w-3.5 text-stone-200" />
               </button>
 
               {activeDropdown === 'urunler' && (
@@ -226,8 +226,8 @@ export default function Navbar() {
               href="/products"
               className={`rounded-lg px-3.5 py-2 text-xs font-bold transition uppercase tracking-wider ${
                 pathname === '/products'
-                  ? 'bg-white/15 text-white shadow-inner'
-                  : 'text-white/90 hover:bg-white/10 hover:text-white'
+                  ? 'bg-black/20 text-white shadow-inner'
+                  : 'text-white/95 hover:bg-black/15 hover:text-white'
               }`}
             >
               Katalog
@@ -237,8 +237,8 @@ export default function Navbar() {
               href="/tracking"
               className={`rounded-lg px-3.5 py-2 text-xs font-bold transition uppercase tracking-wider ${
                 pathname === '/tracking'
-                  ? 'bg-white/15 text-white shadow-inner'
-                  : 'text-white/90 hover:bg-white/10 hover:text-white'
+                  ? 'bg-black/20 text-white shadow-inner'
+                  : 'text-white/95 hover:bg-black/15 hover:text-white'
               }`}
             >
               Sipariş Takibi
@@ -246,26 +246,26 @@ export default function Navbar() {
 
             <Link
               href="/legal/terms"
-              className="rounded-lg px-3.5 py-2 text-xs font-bold text-white/90 uppercase tracking-wider transition hover:bg-white/10 hover:text-white"
+              className="rounded-lg px-3.5 py-2 text-xs font-bold text-white/95 uppercase tracking-wider transition hover:bg-black/15 hover:text-white"
             >
               İletişim
             </Link>
           </nav>
 
-          {/* Right Action Button: ASANAT Red .promo-btn */}
+          {/* Right Action Button: White button with Asanat Red text */}
           <div className="flex items-center gap-3">
             <Link
               href="/studio"
-              className="flex items-center gap-2 rounded-lg bg-[#d91015] hover:bg-[#b3120f] px-4 py-2 text-xs font-black uppercase tracking-wider text-white shadow-md transition active:scale-95"
+              className="flex items-center gap-2 rounded-lg bg-white hover:bg-stone-100 px-4 py-2 text-xs font-black uppercase tracking-wider text-[#d91015] shadow-md transition active:scale-95"
             >
-              <Palette className="h-3.5 w-3.5" />
+              <Palette className="h-3.5 w-3.5 text-[#d91015]" />
               <span>Özel Tasarım Stüdyosu</span>
             </Link>
 
             {/* Admin Management Panel Link */}
             <Link
               href="/admin"
-              className="flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 text-xs font-bold text-stone-200 hover:bg-white/20 hover:text-white transition"
+              className="flex items-center gap-1.5 rounded-lg bg-black/15 hover:bg-black/25 px-3 py-2 text-xs font-bold text-white transition"
             >
               <Wrench className="h-3.5 w-3.5" />
               <span>Yönetim</span>

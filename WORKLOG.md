@@ -174,3 +174,26 @@
 - **Production Build**:
   - `next build` 15/15 routes static/dynamic compiled with 0 errors.
 - **Current Status**: Verified, pushed to GitHub, and deployed live to `https://custom-rugs.vercel.app`.
+
+### [2026-09-08 18:15] Complete Removal of Blue Tone & Authentic ASANAT.net Color Palette Alignment
+- **Task & Goal**: Drop the navy blue (`#001138`) tone completely across the entire project per user request ("mavi bir ton benimsemişsin ya onu sal. asanat.net gibi yap aynı renk düzenini kullan") and align 100% with `asanat.net`'s real stylesheet tokens.
+- **Key Changes & Refactoring**:
+  - **Stylesheets & Tokens (`globals.css`)**: Removed `--asanat-navy: #001138;`, established `--asanat-red: #d91015`, `--asanat-darkred: #b3120f`, and neutral charcoal `--asanat-charcoal: #1e293b`.
+  - **Navbar (`Navbar.tsx`)**: Converted navbar container from navy blue to Asanat Crimson Red (`#d91015`), active/hover states to dark red (`#b3120f`), and converted "Özel Tasarım Stüdyosu" button to a clean white button with crimson red text.
+  - **Footer (`Footer.tsx`)**: Replaced flat dark navy background with authentic textured `asanat_alt_zemin_resm.png` (`/images/asanat/footer-bg.png`), dark gray typography (`#374151`), crimson red headings/contact icons, and authentic deep maroon copyright bar (`#b3120f`).
+  - **Hero & Sections (`page.tsx`)**: Replaced navy gradient overlay on carousel slides with neutral dark stone/charcoal (`from-stone-950/85 via-stone-900/60 to-transparent`), converted process card titles from blue to `text-stone-900`, updated studio teaser and consultation banners to neutral slate/charcoal with crimson red accents.
+  - **Interactive Components**:
+    - `FloatingContact.tsx`: Floating phone button updated from navy to `#d91015`.
+    - `studio/page.tsx`: Category selector pills, spinners, and view mode tabs converted to `#d91015`.
+    - `RoomCompositor.tsx`: Preset room buttons and action card icons converted to `#d91015`.
+    - `products/page.tsx`: Filter pills and "Bu Ürünü Canlı Tasarla" buttons converted to `#d91015`.
+    - `WhatsAppOrderModal.tsx`: Header bar and focus rings converted to `#d91015`.
+    - `admin/page.tsx`: Tab triggers, search inputs, category badges, modal header, inputs, and save buttons converted to `#d91015`.
+    - `account/page.tsx` & `checkout/page.tsx`: Icons and CTA buttons converted from `#001138` to `#d91015` (hover `#b3120f`).
+    - `tracking/page.tsx`: Replaced blue carrier badge with neutral stone badge.
+- **Verification & Deployment**:
+  - Automated unit tests: 11/11 passing (`npm test`).
+  - Next.js 15 production build: 15/15 static/dynamic routes compiled cleanly (`next build`).
+  - Zero `#001138` or unintended blue classes remaining in `src/`.
+- **Current Status**: Verified, committed, and ready for push to GitHub and Vercel.
+

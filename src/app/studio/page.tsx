@@ -105,7 +105,7 @@ function StudioContent() {
   if (!currentProduct || !selectedDimension || !selectedMaterial) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#001138] border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#d91015] border-t-transparent" />
       </div>
     );
   }
@@ -146,7 +146,7 @@ function StudioContent() {
                 onClick={() => handleSwitchCategory(item.id as ProductCategory)}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
                   isActive
-                    ? 'bg-[#001138] text-white shadow-md'
+                    ? 'bg-[#d91015] text-white shadow-md'
                     : 'text-stone-600 hover:bg-red-50 hover:text-[#d91015]'
                 }`}
               >
@@ -166,7 +166,7 @@ function StudioContent() {
             onClick={() => setViewMode('3d')}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
               viewMode === '3d'
-                ? 'bg-[#001138] text-white shadow-sm'
+                ? 'bg-[#d91015] text-white shadow-sm'
                 : 'text-stone-600 hover:bg-stone-100'
             }`}
           >
@@ -298,7 +298,7 @@ export default function StudioPage() {
       fallback={
         <div className="flex min-h-[60vh] items-center justify-center">
           <div className="flex flex-col items-center gap-3">
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#001138] border-t-transparent" />
+            <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#d91015] border-t-transparent" />
             <span className="text-xs font-semibold text-stone-500 font-sans">ASANAT Stüdyosu Yükleniyor...</span>
           </div>
         </div>

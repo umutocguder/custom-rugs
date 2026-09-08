@@ -191,7 +191,7 @@ export default function AdminPage() {
             onClick={() => setActiveTab('products')}
             className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
               activeTab === 'products'
-                ? 'bg-[#001138] text-white shadow-xs'
+                ? 'bg-[#d91015] text-white shadow-xs'
                 : 'text-stone-600 hover:bg-stone-100'
             }`}
           >
@@ -204,7 +204,7 @@ export default function AdminPage() {
             onClick={() => setActiveTab('orders')}
             className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
               activeTab === 'orders'
-                ? 'bg-[#001138] text-white shadow-xs'
+                ? 'bg-[#d91015] text-white shadow-xs'
                 : 'text-stone-600 hover:bg-stone-100'
             }`}
           >
@@ -226,7 +226,7 @@ export default function AdminPage() {
                 placeholder="Ürün adı veya kategori ara..."
                 value={productSearch}
                 onChange={(e) => setProductSearch(e.target.value)}
-                className="w-full rounded-2xl border border-stone-300 pl-10 pr-4 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+                className="w-full rounded-2xl border border-stone-300 pl-10 pr-4 py-2 text-xs focus:border-[#d91015] focus:outline-none focus:ring-1 focus:ring-[#d91015]"
               />
             </div>
 
@@ -280,7 +280,7 @@ export default function AdminPage() {
                         <div className="text-[11px] text-stone-500 truncate max-w-xs">{p.tagline}</div>
                       </td>
                       <td className="px-6 py-3.5">
-                        <span className="rounded-full bg-[#001138]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#001138] uppercase">
+                        <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold text-[#d91015] uppercase">
                           {p.category}
                         </span>
                       </td>
@@ -333,7 +333,7 @@ export default function AdminPage() {
                 placeholder="Müşteri adı veya sipariş no ara..."
                 value={orderSearch}
                 onChange={(e) => setOrderSearch(e.target.value)}
-                className="w-full rounded-2xl border border-stone-300 pl-10 pr-4 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+                className="w-full rounded-2xl border border-stone-300 pl-10 pr-4 py-2 text-xs focus:border-[#d91015] focus:outline-none focus:ring-1 focus:ring-[#d91015]"
               />
             </div>
             <span className="text-xs font-semibold text-stone-500">
@@ -445,7 +445,7 @@ export default function AdminPage() {
       {(isAddModalOpen || editingProduct) && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
           <div className="relative w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl">
-            <div className="bg-[#001138] px-6 py-4 text-white flex items-center justify-between">
+            <div className="bg-[#d91015] px-6 py-4 text-white flex items-center justify-between">
               <h3 className="text-base font-bold">
                 {editingProduct ? 'Ürünü Düzenle' : 'Yeni Ürün Ekle'}
               </h3>
@@ -455,7 +455,7 @@ export default function AdminPage() {
                   setIsAddModalOpen(false);
                   setEditingProduct(null);
                 }}
-                className="rounded-full p-1.5 text-stone-400 hover:bg-white/10 hover:text-white"
+                className="rounded-full p-1.5 text-white/70 hover:bg-white/20 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -472,7 +472,7 @@ export default function AdminPage() {
                   required
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none"
                 />
               </div>
 
@@ -482,7 +482,7 @@ export default function AdminPage() {
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value as ProductCategory)}
-                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none"
                   >
                     <option value="carpet_art">Halı Tablo</option>
                     <option value="rug">Salon Halısı</option>
@@ -503,7 +503,7 @@ export default function AdminPage() {
                     required
                     value={formBasePrice}
                     onChange={(e) => setFormBasePrice(Number(e.target.value))}
-                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none"
                   />
                 </div>
               </div>
@@ -514,7 +514,7 @@ export default function AdminPage() {
                   type="text"
                   value={formTagline}
                   onChange={(e) => setFormTagline(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none"
                 />
               </div>
 
@@ -524,7 +524,7 @@ export default function AdminPage() {
                   rows={3}
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none"
                 />
               </div>
 
@@ -535,7 +535,7 @@ export default function AdminPage() {
                   value={formThumbnail}
                   onChange={(e) => setFormThumbnail(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none"
                 />
               </div>
 
@@ -548,7 +548,7 @@ export default function AdminPage() {
                   value={formLifestyle}
                   onChange={(e) => setFormLifestyle(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#d91015] focus:outline-none"
                 />
               </div>
 
@@ -565,7 +565,7 @@ export default function AdminPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#001138] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#091836]"
+                  className="rounded-xl bg-[#d91015] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#b3120f]"
                 >
                   {editingProduct ? 'Değişiklikleri Kaydet' : 'Ürünü Kataloğa Ekle'}
                 </button>

@@ -31,38 +31,41 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-stone-300 bg-[#001138] text-white">
+    <footer
+      className="border-t border-stone-200 text-stone-700 bg-cover bg-center relative"
+      style={{ backgroundImage: "url('/images/asanat/footer-bg.png')" }}
+    >
       {/* Top 3 Trust Pillars */}
-      <div className="border-b border-white/10 py-8">
+      <div className="border-b border-stone-200/80 bg-white/85 backdrop-blur-xs py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50 border border-red-100 text-[#d91015]">
                 <Truck className="h-6 w-6 text-[#d91015]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold tracking-tight">Hızlı & Sigortalı Teslimat</h4>
-                <p className="text-xs text-stone-300">Özel koruyucu rulo ambalajında kapınıza teslim</p>
+                <h4 className="text-sm font-bold text-stone-900 tracking-tight">Hızlı & Sigortalı Teslimat</h4>
+                <p className="text-xs text-stone-600">Özel koruyucu rulo ambalajında kapınıza teslim</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50 border border-red-100 text-[#d91015]">
                 <Sparkles className="h-6 w-6 text-[#d91015]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold tracking-tight">300 DPI Ultra Net Baskı</h4>
-                <p className="text-xs text-stone-300">Solmayan tekstil pigmentleri & jakarlı dokuma</p>
+                <h4 className="text-sm font-bold text-stone-900 tracking-tight">300 DPI Ultra Net Baskı</h4>
+                <p className="text-xs text-stone-600">Solmayan tekstil pigmentleri & jakarlı dokuma</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50 border border-red-100 text-[#d91015]">
                 <ShieldCheck className="h-6 w-6 text-[#d91015]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold tracking-tight">Üretici Garantisi</h4>
-                <p className="text-xs text-stone-300">Konya tesislerimizde doğrudan imalat</p>
+                <h4 className="text-sm font-bold text-stone-900 tracking-tight">Üretici Garantisi</h4>
+                <p className="text-xs text-stone-600">Konya tesislerimizde doğrudan imalat</p>
               </div>
             </div>
           </div>
@@ -70,12 +73,12 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Widgets */}
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 bg-white/75 sm:bg-transparent">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: ASANAT Brand & Contacts (4 cols) */}
           <div className="space-y-4 lg:col-span-4">
             <div className="flex items-center">
-              <div className="rounded-xl bg-white p-2 shadow-sm inline-block">
+              <div className="rounded-xl bg-white p-2 shadow-sm border border-stone-200 inline-block">
                 <img
                   src="/images/asanat/logo.png"
                   alt="A SANAT TABLO"
@@ -84,21 +87,21 @@ export default function Footer() {
               </div>
             </div>
 
-            <p className="text-xs leading-relaxed text-stone-300">
+            <p className="text-xs leading-relaxed text-stone-600">
               ASANAT; halı tablolar, özel tasarım halılar, dijital baskılı ürünler, araç paspasları, okul panoları, fuar halıları, bez çantalar ve kurumsal tekstil çözümlerinde kaliteli üretim sunan Konya merkezli profesyonel üretici firmadır.
             </p>
 
-            <div className="space-y-2 pt-2 text-xs text-stone-300">
+            <div className="space-y-2 pt-2 text-xs text-stone-700">
               <div className="flex items-center gap-2.5">
-                <PhoneCall className="h-4 w-4 text-amber-400 shrink-0" />
-                <span>0332 352 90 01 • 0532 363 80 01</span>
+                <PhoneCall className="h-4 w-4 text-[#d91015] shrink-0" />
+                <span className="font-semibold">0332 352 90 01 • 0532 363 80 01</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-amber-400 shrink-0" />
+                <Mail className="h-4 w-4 text-[#d91015] shrink-0" />
                 <span>info@asanat.net</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-amber-400 shrink-0" />
+                <MapPin className="h-4 w-4 text-[#d91015] shrink-0" />
                 <span>Karatay / Konya, Türkiye</span>
               </div>
             </div>
@@ -106,42 +109,42 @@ export default function Footer() {
 
           {/* Column 2: Kurumsal Links (3 cols) */}
           <div className="space-y-3 lg:col-span-3">
-            <h3 className="text-xs font-black uppercase tracking-wider text-amber-400">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#d91015]">
               Kurumsal
             </h3>
-            <ul className="space-y-2 text-xs text-stone-300">
+            <ul className="space-y-2 text-xs text-stone-600 font-medium">
               <li>
-                <Link href="/legal/terms" className="hover:text-amber-300 transition">
+                <Link href="/legal/terms" className="hover:text-[#d91015] transition">
                   Hakkımızda
                 </Link>
               </li>
               <li>
-                <Link href="/legal/terms" className="hover:text-amber-300 transition">
+                <Link href="/legal/terms" className="hover:text-[#d91015] transition">
                   Misyon & Vizyon
                 </Link>
               </li>
               <li>
-                <Link href="/legal/sales-contract" className="hover:text-amber-300 transition">
+                <Link href="/legal/sales-contract" className="hover:text-[#d91015] transition">
                   Üretim ve Kalite Standartları
                 </Link>
               </li>
               <li>
-                <Link href="/tracking" className="hover:text-amber-300 transition">
+                <Link href="/tracking" className="hover:text-[#d91015] transition">
                   Sipariş ve Kargo Takibi
                 </Link>
               </li>
               <li>
-                <Link href="/legal/kvkk" className="hover:text-amber-300 transition">
+                <Link href="/legal/kvkk" className="hover:text-[#d91015] transition">
                   Kişisel Verilerin Korunması (KVKK)
                 </Link>
               </li>
               <li>
-                <Link href="/legal/privacy" className="hover:text-amber-300 transition">
+                <Link href="/legal/privacy" className="hover:text-[#d91015] transition">
                   Gizlilik ve Çerez Politikası
                 </Link>
               </li>
               <li>
-                <Link href="/legal/sales-contract" className="hover:text-amber-300 transition">
+                <Link href="/legal/sales-contract" className="hover:text-[#d91015] transition">
                   Mesafeli Satış Sözleşmesi
                 </Link>
               </li>
@@ -150,42 +153,42 @@ export default function Footer() {
 
           {/* Column 3: Ürün Grupları (2 cols) */}
           <div className="space-y-3 lg:col-span-2">
-            <h3 className="text-xs font-black uppercase tracking-wider text-amber-400">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#d91015]">
               Ürün Grupları
             </h3>
-            <ul className="space-y-2 text-xs text-stone-300">
+            <ul className="space-y-2 text-xs text-stone-600 font-medium">
               <li>
-                <Link href="/studio?product=carpet_art" className="hover:text-amber-300 transition">
+                <Link href="/studio?product=carpet_art" className="hover:text-[#d91015] transition">
                   Halı Tablo Modelleri
                 </Link>
               </li>
               <li>
-                <Link href="/studio?product=rug" className="hover:text-amber-300 transition">
+                <Link href="/studio?product=rug" className="hover:text-[#d91015] transition">
                   Özel Tasarım Halılar
                 </Link>
               </li>
               <li>
-                <Link href="/studio?product=car_mat" className="hover:text-amber-300 transition">
+                <Link href="/studio?product=car_mat" className="hover:text-[#d91015] transition">
                   Araç Paspası Modelleri
                 </Link>
               </li>
               <li>
-                <Link href="/studio?product=doormat" className="hover:text-amber-300 transition">
+                <Link href="/studio?product=doormat" className="hover:text-[#d91015] transition">
                   Kapı Giriş Paspasları
                 </Link>
               </li>
               <li>
-                <Link href="/studio?product=canvas" className="hover:text-amber-300 transition">
+                <Link href="/studio?product=canvas" className="hover:text-[#d91015] transition">
                   Kanvas Tablolar
                 </Link>
               </li>
               <li>
-                <Link href="/studio?product=mug" className="hover:text-amber-300 transition">
+                <Link href="/studio?product=mug" className="hover:text-[#d91015] transition">
                   Seramik Kupa Baskı
                 </Link>
               </li>
               <li>
-                <Link href="/studio?product=pillow" className="hover:text-amber-300 transition">
+                <Link href="/studio?product=pillow" className="hover:text-[#d91015] transition">
                   Dekoratif Kırlentler
                 </Link>
               </li>
@@ -194,17 +197,17 @@ export default function Footer() {
 
           {/* Column 4: Resimler / Üretim Galerisi (3 cols) */}
           <div className="space-y-3 lg:col-span-3">
-            <h3 className="text-xs font-black uppercase tracking-wider text-amber-400">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#d91015]">
               Üretim Galerisi
             </h3>
-            <p className="text-[11px] text-stone-300">
+            <p className="text-[11px] text-stone-600">
               Atölyemizden son çıkan özel tasarım ve dokuma örnekleri:
             </p>
             <div className="grid grid-cols-3 gap-2 pt-1">
               {galleryThumbnails.map((imgUrl, i) => (
                 <div
                   key={i}
-                  className="aspect-square overflow-hidden rounded-xl border border-white/10 bg-cover bg-center transition hover:scale-105 hover:border-amber-400 cursor-pointer"
+                  className="aspect-square overflow-hidden rounded-xl border border-stone-300 bg-cover bg-center transition hover:scale-105 hover:border-[#d91015] cursor-pointer shadow-xs"
                   style={{ backgroundImage: `url(${imgUrl})` }}
                 />
               ))}
@@ -225,13 +228,13 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Copyright Bar */}
-      <div className="border-t border-white/10 py-5">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-stone-400 sm:flex-row sm:px-6 lg:px-8">
-          <div>
+      {/* Bottom Copyright Bar (Authentic Deep Maroon #b3120f) */}
+      <div className="bg-[#b3120f] py-4 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs sm:flex-row sm:px-6 lg:px-8">
+          <div className="font-medium">
             © 2026 - ASANAT - Her Hakkı Saklıdır
           </div>
-          <div className="text-stone-400">
+          <div className="text-white/80">
             Created by 11hopem (11 Hopem Software Ltd. Şti.)
           </div>
         </div>

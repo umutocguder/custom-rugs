@@ -36,9 +36,9 @@ export default function CheckoutPage() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
           <Link
             href="/studio"
-            className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-[#001138] px-6 py-3.5 text-xs font-bold text-white shadow-md hover:bg-[#091836] transition"
+            className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-[#d91015] px-6 py-3.5 text-xs font-bold text-white shadow-md hover:bg-[#b3120f] transition"
           >
-            <Palette className="h-4 w-4 text-amber-300" />
+            <Palette className="h-4 w-4 text-white" />
             <span>Stüdyoda Ürün Tasarla</span>
             <ArrowRight className="h-4 w-4" />
           </Link>

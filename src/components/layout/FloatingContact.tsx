@@ -19,7 +19,7 @@ export default function FloatingContact() {
       <a
         href="tel:03323529001"
         title="Bizi Arayın: 0332 352 90 01"
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#001138] text-white shadow-xl transition-transform hover:scale-110 active:scale-95"
+        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#d91015] hover:bg-[#b3120f] text-white shadow-xl transition-transform hover:scale-110 active:scale-95"
       >
         <Phone className="h-5 w-5" />
         <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-lg bg-stone-900 px-2.5 py-1 text-[11px] font-bold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">

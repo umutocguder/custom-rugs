@@ -63,7 +63,7 @@ export default function ProductsPage() {
               onClick={() => setSelectedCat(cat.id as ProductCategory | 'all')}
               className={`flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold transition-all ${
                 selectedCat === cat.id
-                  ? 'bg-[#001138] text-white shadow-md'
+                  ? 'bg-[#d91015] text-white shadow-md'
                   : 'border border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
               }`}
             >
@@ -91,7 +91,7 @@ export default function ProductsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
 
-                <span className="absolute right-3.5 top-3.5 rounded-full bg-[#001138]/90 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-md uppercase tracking-wide">
+                <span className="absolute right-3.5 top-3.5 rounded-full bg-[#d91015]/90 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-md uppercase tracking-wide">
                   {prod.category}
                 </span>
 
@@ -160,9 +160,9 @@ export default function ProductsPage() {
 
               <Link
                 href={`/studio?id=${prod.id}&product=${prod.category}`}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-[#001138] py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#091836] active:scale-95"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-[#d91015] py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#b3120f] active:scale-95"
               >
-                <Palette className="h-4 w-4 text-amber-300" />
+                <Palette className="h-4 w-4 text-white" />
                 <span>Bu Ürünü Canlı Tasarla</span>
               </Link>
             </div>
