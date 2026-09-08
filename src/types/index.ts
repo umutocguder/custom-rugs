@@ -16,6 +16,8 @@ export type ProductCategory =
   | 'pillow'
   | 'carpet_art'
   | 'car_mat'
+  | 'school_mat'
+  | 'protocol_rug'
   | 'promo';
 
 export interface WhatsAppOrderRequest {

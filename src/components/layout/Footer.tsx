@@ -97,12 +97,16 @@ export default function Footer() {
                 <span className="font-semibold">0332 352 90 01 • 0532 363 80 01</span>
               </div>
               <div className="flex items-center gap-2.5">
+                <MessageCircle className="h-4 w-4 text-[#4dc247] shrink-0" />
+                <span className="font-semibold">WhatsApp: 0533 305 80 01</span>
+              </div>
+              <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-[#d91015] shrink-0" />
-                <span>info@asanat.net</span>
+                <span>bilgi@asanat.net</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 text-[#d91015] shrink-0" />
-                <span>Karatay / Konya, Türkiye</span>
+                <span>Akşemsettin Mah. Saray Cad. No:40/B Selçuklu / Konya</span>
               </div>
             </div>
           </div>
@@ -114,18 +118,23 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs text-stone-600 font-medium">
               <li>
-                <Link href="/legal/terms" className="hover:text-[#d91015] transition">
+                <Link href="/about" className="hover:text-[#d91015] transition">
                   Hakkımızda
                 </Link>
               </li>
               <li>
-                <Link href="/legal/terms" className="hover:text-[#d91015] transition">
+                <Link href="/about#misyon" className="hover:text-[#d91015] transition">
                   Misyon & Vizyon
                 </Link>
               </li>
               <li>
-                <Link href="/legal/sales-contract" className="hover:text-[#d91015] transition">
+                <Link href="/production" className="hover:text-[#d91015] transition">
                   Üretim ve Kalite Standartları
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#d91015] transition">
+                  İletişim & Atölye
                 </Link>
               </li>
               <li>

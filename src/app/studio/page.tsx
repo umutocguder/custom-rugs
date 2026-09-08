@@ -11,6 +11,7 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   Sparkles,
   Sliders,
@@ -55,7 +56,8 @@ function StudioContent() {
       const match = products.find((p) => p.category === productCategoryParam);
       if (match) return match;
     }
-    return products[0] || null;
+    const signatureArt = products.find((p) => p.category === 'carpet_art');
+    return signatureArt || products[0] || null;
   }, [products, productIdParam, productCategoryParam]);
 
   const [viewMode, setViewMode] = useState<'3d' | 'room'>('3d');
@@ -112,7 +114,20 @@ function StudioContent() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* 1. PRODUCT CATEGORY SELECTOR HEADER */}
+      {/* 1. BREADCRUMB */}
+      <nav className="flex items-center gap-2 text-xs font-semibold text-stone-500 mb-4">
+        <Link href="/" className="hover:text-[#d91015] transition">
+          Ana Sayfa
+        </Link>
+        <span className="text-stone-300">/</span>
+        <Link href="/products" className="hover:text-[#d91015] transition">
+          Ürünler
+        </Link>
+        <span className="text-stone-300">/</span>
+        <span className="text-stone-900 font-bold">Özel Tasarım Stüdyosu</span>
+      </nav>
+
+      {/* 2. PRODUCT CATEGORY SELECTOR HEADER */}
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#d91015]/30 bg-red-50 px-3 py-1 text-xs font-semibold text-[#d91015] mb-2">
@@ -130,8 +145,8 @@ function StudioContent() {
         {/* Product Switcher Pills */}
         <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-sm">
           {[
-            { id: 'rug', label: 'Salon Halısı & Kilim', icon: '🛋️' },
             { id: 'carpet_art', label: 'Halı Tablo', icon: '🖼️' },
+            { id: 'rug', label: 'Salon Halısı & Kilim', icon: '🛋️' },
             { id: 'car_mat', label: 'Araç Paspası', icon: '🚗' },
             { id: 'mug', label: 'Seramik Kupa', icon: '☕' },
             { id: 'doormat', label: 'Kapı Paspası', icon: '🚪' },

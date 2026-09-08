@@ -29,9 +29,10 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const kurumsalSubmenu = [
-    { href: '/legal/terms', label: 'Hakkımızda' },
-    { href: '/legal/terms', label: 'Misyon & Vizyon' },
-    { href: '/legal/sales-contract', label: 'Üretim Süreci' },
+    { href: '/about', label: 'Hakkımızda' },
+    { href: '/about#misyon', label: 'Misyon & Vizyon' },
+    { href: '/production', label: 'Üretim ve Kalite Standartları' },
+    { href: '/contact', label: 'İletişim & Atölye' },
     { href: '/tracking', label: 'Sipariş & Teslimat Süreci' },
     { href: '/legal/kvkk', label: 'Kişisel Verilerin Korunması (KVKK)' },
     { href: '/legal/privacy', label: 'Gizlilik ve Çerez Politikası' },
@@ -245,8 +246,12 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/legal/terms"
-              className="rounded-lg px-3.5 py-2 text-xs font-bold text-white/95 uppercase tracking-wider transition hover:bg-black/15 hover:text-white"
+              href="/contact"
+              className={`rounded-lg px-3.5 py-2 text-xs font-bold transition uppercase tracking-wider ${
+                pathname === '/contact'
+                  ? 'bg-black/20 text-white shadow-inner'
+                  : 'text-white/95 hover:bg-black/15 hover:text-white'
+              }`}
             >
               İletişim
             </Link>
@@ -323,6 +328,30 @@ export default function Navbar() {
                 ))}
               </div>
             </div>
+
+            <Link
+              href="/about"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl px-3 py-2 text-sm font-bold text-stone-900 hover:bg-stone-100"
+            >
+              Hakkımızda
+            </Link>
+
+            <Link
+              href="/production"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl px-3 py-2 text-sm font-bold text-stone-900 hover:bg-stone-100"
+            >
+              Üretim Standartları
+            </Link>
+
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl px-3 py-2 text-sm font-bold text-[#d91015] bg-red-50 hover:bg-red-100"
+            >
+              İletişim & Atölye
+            </Link>
 
             <Link
               href="/tracking"

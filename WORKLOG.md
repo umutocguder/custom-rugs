@@ -197,3 +197,34 @@
   - Zero `#001138` or unintended blue classes remaining in `src/`.
 - **Current Status**: Verified, committed, and ready for push to GitHub and Vercel.
 
+### [2026-09-08 18:35] Comprehensive ASANAT.net Inner Pages & Official Contact Overhaul
+- **Task & Goal**: Deeply research `asanat.net` official inner content, build dedicated Contact (`/contact` & `/iletisim`), About Us (`/about` & `/hakkimizda`), and Production Process (`/production` & `/uretim`) pages, eliminate all broken/placeholder legal links, and enhance the Product Catalog (`/products`) and Customizer Studio (`/studio`).
+- **Key Implementations**:
+  - **Official Contact Infrastructure (`/contact`, `/iletisim`)**:
+    - Created dedicated contact page with 4 official info cards extracted from `asanat.net`:
+      - Address: `Akşemsettin Mahallesi, Saray Caddesi No:40/B, 42060 Selçuklu / Konya`
+      - Phones: `0332 352 90 01` (Santral), `0532 363 80 01` (GSM/Sipariş), `0533 305 80 01` (WhatsApp)
+      - Email: `bilgi@asanat.net` & `asanatmarket@gmail.com`
+      - Hours: Weekdays 09:00 - 18:30, Saturday 09:00 - 14:00
+    - Interactive quote / message inquiry form with product selector and instant WhatsApp sync button.
+    - Responsive Google Maps iframe embedded for exact Selçuklu / Konya workshop coordinates.
+    - Corporate bank payment instructions & guaranteed invoice information banner.
+  - **Corporate Pages (`/about`, `/hakkimizda`, `/production`, `/uretim`)**:
+    - Built comprehensive About Us narrative highlighting ASANAT's 10+ years of manufacturing experience, mission & vision, 100% domestic production, and workshop photo gallery.
+    - Built 4-step Production Workflow detailing yarn selection, 300 DPI sublimation/jacquard technology, artisanal fringe & gold gilt framing, and protective tube shipping.
+    - Included technical specification quality matrix comparing Halı Tablo, Area Rugs, and Car Mats.
+  - **Product Catalog Enhancements (`/products`)**:
+    - Added real ASANAT product categories: Halı Tablo, Salon Halıları & Kilim, Araç Paspasları, Okul Oyun Halıları, Protokol & Fuar Halıları, Bez Çanta & Sümen.
+    - Integrated `?category=` search parameter support for seamless submenu filtering.
+    - Added an interactive "Hızlı İncele & Ürün Özellikleri" modal showing dimensions, fabric specs, care instructions, and quick CTAs.
+  - **Customizer Studio Refinements (`/studio`)**:
+    - Prioritized ASANAT's signature Halı Tablo (`carpet_art`) as the default studio model.
+    - Added breadcrumb navigation and workshop direct-manufacturing badge.
+  - **Global Navigation Consistency (`Navbar.tsx` & `Footer.tsx`)**:
+    - Connected all corporate dropdowns and footer links directly to `/about`, `/production`, `/contact`, and `/tracking`.
+- **Verification & Deployment**:
+  - Automated unit tests: 11/11 passing (`npm test`).
+  - Next.js 15 production build: 21/21 static routes compiled cleanly with 0 errors (`next build`).
+- **Current Status**: Verified and ready for Git commit and Vercel production deployment.
+
+
