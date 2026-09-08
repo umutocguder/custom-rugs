@@ -56,14 +56,21 @@ export default function ProductPreviewCanvas({
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (!onUpdateTransform) return;
+    if ((e.target as HTMLElement).closest('button, input, select, a')) return;
+    e.preventDefault();
     setIsDragging(true);
     setDragStart({ x: e.clientX, y: e.clientY });
     setInitialTransform({ x: design.transform.x, y: design.transform.y });
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      // Ignored
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDragging || !onUpdateTransform) return;
+    e.preventDefault();
     const deltaX = e.clientX - dragStart.x;
     const deltaY = e.clientY - dragStart.y;
     onUpdateTransform({
@@ -77,9 +84,9 @@ export default function ProductPreviewCanvas({
     if (!isDragging) return;
     setIsDragging(false);
     try {
-      (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
+      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
     } catch {
-      // Ignored if capture already lost
+      // Ignored
     }
   };
 
@@ -228,7 +235,8 @@ export default function ProductPreviewCanvas({
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
-              onPointerLeave={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              style={{ touchAction: 'none' }}
               className={`group relative h-[340px] w-[270px] sm:h-[430px] sm:w-[340px] overflow-hidden rounded-md bg-[#2B2724] shadow-[0_25px_50px_-12px_rgba(43,39,36,0.45)] transition-all ${
                 isDragging ? 'cursor-grabbing ring-2 ring-amber-600' : 'cursor-grab'
               } ${isFringed ? 'border-y border-stone-400/80' : 'border-4 border-[#5E4838]'}`}
@@ -316,7 +324,8 @@ export default function ProductPreviewCanvas({
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
-                onPointerLeave={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                style={{ touchAction: 'none' }}
                 className={`relative h-[310px] w-[230px] overflow-hidden rounded-[28px] border-4 border-[#F0EBE5] bg-white shadow-[0_20px_40px_-10px_rgba(0,0,0,0.25)] ${
                   isDragging ? 'cursor-grabbing ring-2 ring-amber-600' : 'cursor-grab'
                 }`}
@@ -386,8 +395,8 @@ export default function ProductPreviewCanvas({
           </div>
         )}
 
-        {/* 3. DOORMAT MOCKUP */}
-        {product.category === 'doormat' && (
+        {/* 3. DOORMAT & CAR MAT MOCKUP */}
+        {(product.category === 'doormat' || product.category === 'car_mat') && (
           <div className="relative flex flex-col items-center justify-center">
             {/* Entryway Threshold Setting */}
             <div className="relative h-[260px] w-[350px] sm:h-[300px] sm:w-[440px] overflow-hidden rounded-2xl border-[16px] border-[#1C1A18] bg-[#C49E72] shadow-[0_20px_45px_rgba(0,0,0,0.35)]">
@@ -399,7 +408,8 @@ export default function ProductPreviewCanvas({
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
-                onPointerLeave={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                style={{ touchAction: 'none' }}
                 className={`relative h-full w-full overflow-hidden ${
                   isDragging ? 'cursor-grabbing ring-2 ring-amber-600' : 'cursor-grab'
                 }`}
@@ -458,8 +468,8 @@ export default function ProductPreviewCanvas({
           </div>
         )}
 
-        {/* 4. CANVAS ART MOCKUP */}
-        {product.category === 'canvas' && (
+        {/* 4. CANVAS ART & CARPET ART MOCKUP */}
+        {(product.category === 'canvas' || product.category === 'carpet_art') && (
           <div className="relative flex flex-col items-center justify-center p-4">
             {/* Gallery Wall Spotlight Cone */}
             <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-60 w-80 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.7),transparent_70%)]" />
@@ -469,7 +479,8 @@ export default function ProductPreviewCanvas({
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
-              onPointerLeave={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              style={{ touchAction: 'none' }}
               className={`relative h-[360px] w-[270px] sm:h-[420px] sm:w-[320px] overflow-hidden rounded-sm bg-white shadow-[18px_24px_45px_rgba(0,0,0,0.22)] border-r-8 border-b-8 border-[#3A332C]/30 ${
                 isDragging ? 'cursor-grabbing ring-2 ring-amber-600' : 'cursor-grab'
               }`}
@@ -534,7 +545,8 @@ export default function ProductPreviewCanvas({
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
-              onPointerLeave={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              style={{ touchAction: 'none' }}
               className={`relative h-[310px] w-[310px] sm:h-[360px] sm:w-[360px] overflow-hidden rounded-[52px] bg-white shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)] border-4 border-stone-200 ${
                 isDragging ? 'cursor-grabbing ring-2 ring-amber-600' : 'cursor-grab'
               }`}

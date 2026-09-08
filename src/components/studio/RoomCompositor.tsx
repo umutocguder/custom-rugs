@@ -112,19 +112,28 @@ export default function RoomCompositor({
   };
 
   const handlePointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button, input, select, textarea, a')) {
+      return;
+    }
+    e.preventDefault();
     setIsDragging(true);
     setDragStart({ x: e.clientX, y: e.clientY });
     setInitialPos({ x: position.x, y: position.y });
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      // Ignored
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDragging) return;
+    e.preventDefault();
     const deltaX = e.clientX - dragStart.x;
     const deltaY = e.clientY - dragStart.y;
     setPosition({
-      x: initialPos.x + deltaX,
-      y: initialPos.y + deltaY,
+      x: Math.round(initialPos.x + deltaX),
+      y: Math.round(initialPos.y + deltaY),
     });
   };
 
@@ -132,7 +141,7 @@ export default function RoomCompositor({
     if (!isDragging) return;
     setIsDragging(false);
     try {
-      (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
+      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
     } catch {
       // Ignored
     }
@@ -520,10 +529,14 @@ export default function RoomCompositor({
       {/* 2. INTERACTIVE PHOTO COMPOSITOR VIEWPORT */}
       <div
         ref={containerRef}
-        className="relative h-[480px] w-full overflow-hidden rounded-3xl border-2 border-stone-300 shadow-inner select-none cursor-grab active:cursor-grabbing bg-stone-900"
+        style={{ touchAction: 'none' }}
+        className={`relative h-[480px] w-full overflow-hidden rounded-3xl border-2 border-stone-300 shadow-inner select-none bg-stone-900 ${
+          isDragging ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
       >
         {/* Background Room Photo */}
         <div
@@ -539,9 +552,10 @@ export default function RoomCompositor({
 
         {/* Floating Product Cutout Overlay with Transform */}
         <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-75"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none"
           style={{
             transform: `translate(${position.x}px, ${position.y}px) scale(${scale}) rotate(${rotation}deg)`,
+            transition: isDragging ? 'none' : 'transform 0.15s ease-out',
           }}
         >
           {renderProductCutout()}
@@ -550,11 +564,14 @@ export default function RoomCompositor({
         {/* Pointer Hint Badge */}
         <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
           <Move className="h-3.5 w-3.5 text-amber-400" />
-          <span>Eşyayı parmağınızla masaya/zemine sürükleyin</span>
+          <span>Eşyayı parmağınızla masaya/zemine serbestçe sürükleyin</span>
         </div>
 
         {/* Floating Mini Action Toolbar */}
-        <div className="absolute right-3 top-3 flex flex-col gap-1.5 rounded-2xl bg-white/90 p-1.5 shadow-lg backdrop-blur-md">
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          className="absolute right-3 top-3 flex flex-col gap-1.5 rounded-2xl bg-white/90 p-1.5 shadow-lg backdrop-blur-md z-10"
+        >
           <button
             type="button"
             title="Boyut Büyüt"
@@ -594,7 +611,10 @@ export default function RoomCompositor({
         </div>
 
         {/* Bottom Bar: Scale & Shadow Slider Controls */}
-        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-stone-900/85 px-4 py-2.5 text-white backdrop-blur-md">
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-stone-900/85 px-4 py-2.5 text-white backdrop-blur-md z-10"
+        >
           {/* Scale Control */}
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold text-stone-300">Boyut:</span>
