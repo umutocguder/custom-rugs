@@ -110,3 +110,31 @@
   - `src/app/admin/page.tsx`
   - `WORKLOG.md`
 - **Current Status**: All UI bugs resolved, verified, and ready for deployment.
+
+### [2026-09-08 10:55] ASANAT Replication, WhatsApp Ordering, Place-in-Photo (Mekânda Gör) & Dynamic Admin Panel
+- **Task & Goal**: Replicate asanat.net's layout and branding (`#001138`), replace cart & login with a direct WhatsApp order flow (`0532 363 80 01`), build an AR-style Place-in-Photo compositor for testing products on user room/desk photos, and create a dynamic Admin product management panel.
+- **Key Implementations**:
+  - **asanat.net Identity & Design**: Replicated header with phone contact badge (`0332 352 90 01 - 0532 363 80 01`), ASANAT logo, social links, Navy `#001138` navbar, multi-slide hero carousel, 3-step service process cards (Sipariş, Üretim, Teslimat), product catalog showcase, news updates, footer gallery, and fixed floating WhatsApp/phone/Instagram widgets.
+  - **WhatsApp Direct Ordering**: Removed cart drawer and auth login dependencies. Studio and product pages now feature **"WhatsApp ile Sipariş Ver"**, which compiles customer name, phone, delivery address, custom dimensions, material, custom text, and pricing into a clean pre-filled WhatsApp message.
+  - **Mekânda Gör (Place-in-Photo Compositor)**: `src/components/studio/RoomCompositor.tsx` lets users upload a photo of their desk, room, floor, or wall (or select presets), rendering the customized 3D product mockup as an overlay with pointer drag-to-position, scale slider (20%-220%), rotation slider (-45° to +45°), and ambient cast drop-shadows.
+  - **Dynamic Admin Product Management (`/admin`)**: Built complete CRUD operations for products with `src/lib/productStore.ts`, including Add Product modal, Edit Product modal, Delete confirmation, and default reset. Also added WhatsApp Orders archive with `src/lib/orderStore.ts`.
+  - **Testing & Build**: 8/8 unit tests passing (`npm test`), production build 15/15 routes static/dynamic with 0 errors (`next build`).
+- **Affected Files**:
+  - `src/types/index.ts`
+  - `src/lib/mockData.ts`
+  - `src/lib/productStore.ts`
+  - `src/lib/orderStore.ts`
+  - `src/components/studio/RoomCompositor.tsx`
+  - `src/components/studio/WhatsAppOrderModal.tsx`
+  - `src/components/studio/PriceSummaryBar.tsx`
+  - `src/components/layout/Navbar.tsx`
+  - `src/components/layout/Footer.tsx`
+  - `src/components/layout/FloatingContact.tsx`
+  - `src/components/layout/AppShell.tsx`
+  - `src/app/page.tsx`
+  - `src/app/products/page.tsx`
+  - `src/app/studio/page.tsx`
+  - `src/app/admin/page.tsx`
+  - `src/app/checkout/page.tsx`
+  - `src/app/account/page.tsx`
+- **Current Status**: Deployed and ready for production verification.

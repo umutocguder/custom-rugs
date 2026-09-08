@@ -12,338 +12,562 @@
 import React, { useState, useEffect } from 'react';
 import {
   Wrench,
-  Download,
-  CheckCircle,
-  Truck,
-  Printer,
+  Package,
+  Plus,
+  Edit2,
+  Trash2,
+  RotateCcw,
+  MessageCircle,
+  CheckCircle2,
+  Clock,
   Search,
   ExternalLink,
-  Shield,
   Layers,
   Sparkles,
   X,
-  Clock,
+  Phone,
+  User,
+  MapPin,
+  FileText,
 } from 'lucide-react';
-import { getLocalOrders, updateLocalOrderStatus } from '@/lib/supabase/mockStore';
-import type { Order, OrderStatus } from '@/types';
+import { useProducts, addProduct, updateProduct, deleteProduct, resetProductsToDefault } from '@/lib/productStore';
+import { useWhatsAppOrders, updateWhatsAppOrderStatus } from '@/lib/orderStore';
+import type { Product, ProductCategory, WhatsAppOrderRequest } from '@/types';
 import { logger } from '@/lib/logger';
 
-export default function AdminFulfillmentPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [mounted, setMounted] = useState(false);
+export default function AdminPage() {
+  const { products, reload: reloadProducts } = useProducts();
+  const { orders, reload: reloadOrders } = useWhatsAppOrders();
 
-  // Modal state for entering tracking information without ugly browser prompt()
-  const [trackingModalOrder, setTrackingModalOrder] = useState<Order | null>(null);
-  const [trackingCarrierInput, setTrackingCarrierInput] = useState('Yurtiçi Kargo');
-  const [trackingNumberInput, setTrackingNumberInput] = useState('');
+  const [activeTab, setActiveTab] = useState<'products' | 'orders'>('products');
+  const [productSearch, setProductSearch] = useState('');
+  const [orderSearch, setOrderSearch] = useState('');
 
-  useEffect(() => {
-    setMounted(true);
-    setOrders(getLocalOrders());
-  }, []);
+  // Product Modals
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
-  const handleStatusChange = (orderId: string, newStatus: OrderStatus) => {
-    const updated = updateLocalOrderStatus(orderId, newStatus);
-    if (updated) {
-      setOrders(getLocalOrders());
-    }
+  // Form State for Add / Edit
+  const [formName, setFormName] = useState('');
+  const [formCategory, setFormCategory] = useState<ProductCategory>('carpet_art');
+  const [formTagline, setFormTagline] = useState('');
+  const [formDescription, setFormDescription] = useState('');
+  const [formBasePrice, setFormBasePrice] = useState(650);
+  const [formMinDpi, setFormMinDpi] = useState(150);
+  const [formThumbnail, setFormThumbnail] = useState('');
+  const [formLifestyle, setFormLifestyle] = useState('');
+
+  const openAddModal = () => {
+    setFormName('');
+    setFormCategory('carpet_art');
+    setFormTagline('');
+    setFormDescription('');
+    setFormBasePrice(650);
+    setFormMinDpi(150);
+    setFormThumbnail('https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80');
+    setFormLifestyle('https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1200&q=85');
+    setIsAddModalOpen(true);
   };
 
-  const openTrackingModal = (order: Order) => {
-    setTrackingModalOrder(order);
-    setTrackingCarrierInput(order.shippingCarrier || 'Yurtiçi Kargo');
-    setTrackingNumberInput(order.trackingNumber || '');
+  const openEditModal = (p: Product) => {
+    setEditingProduct(p);
+    setFormName(p.name);
+    setFormCategory(p.category);
+    setFormTagline(p.tagline || '');
+    setFormDescription(p.description);
+    setFormBasePrice(p.basePrice);
+    setFormMinDpi(p.minDpi);
+    setFormThumbnail(p.thumbnailUrl);
+    setFormLifestyle(p.lifestyleImageUrl);
   };
 
-  const handleSaveTracking = (e: React.FormEvent) => {
+  const handleSaveAdd = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!trackingModalOrder || !trackingNumberInput.trim()) return;
+    if (!formName.trim()) return;
 
-    updateLocalOrderStatus(
-      trackingModalOrder.id,
-      'shipped',
-      trackingNumberInput.trim(),
-      trackingCarrierInput.trim()
-    );
-    setOrders(getLocalOrders());
-    setTrackingModalOrder(null);
+    addProduct({
+      name: formName.trim(),
+      slug: formName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      category: formCategory,
+      tagline: formTagline.trim(),
+      description: formDescription.trim(),
+      basePrice: Number(formBasePrice) || 500,
+      currency: 'TRY',
+      mockupTemplateUrl: '/mockups/canvas-template.svg',
+      thumbnailUrl: formThumbnail.trim() || 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80',
+      lifestyleImageUrl: formLifestyle.trim() || 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1200&q=85',
+      printWidthCm: 100,
+      printHeightCm: 150,
+      minDpi: Number(formMinDpi) || 150,
+      dimensions: [
+        { label: 'Standart Boyut', widthCm: 100, heightCm: 150, priceMultiplier: 1.0 },
+        { label: 'Geniş Boyut', widthCm: 150, heightCm: 220, priceMultiplier: 1.8 },
+      ],
+      materials: [
+        { id: 'mat-standard', name: 'Standart Dokuma Kumaş', description: 'Yüksek kaliteli dijital baskı.', extraCost: 0 },
+        { id: 'mat-lux', name: 'Lüks Kadife & İpek Tuşe', description: 'Ekstra parlak ve yumuşak doku.', extraCost: 120 },
+      ],
+      isFeatured: true,
+    });
+
+    logger.audit('ADMIN_PRODUCT_ADDED', `Admin created product: ${formName}`);
+    setIsAddModalOpen(false);
+    reloadProducts();
   };
 
-  const filteredOrders = orders.filter((o) => {
-    const matchesFilter = statusFilter === 'all' || o.status === statusFilter;
-    const matchesQuery =
-      o.orderNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      o.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      o.customerEmail.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesQuery;
-  });
+  const handleSaveEdit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingProduct) return;
 
-  const getStatusBadge = (status: OrderStatus) => {
-    switch (status) {
-      case 'paid':
-        return <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-800">Ödeme Alındı</span>;
-      case 'preparing_print':
-        return <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900">Baskı Hazırlığı</span>;
-      case 'in_production':
-        return <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">Baskıda / Üretimde</span>;
-      case 'shipped':
-        return <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">Kargolandı</span>;
-      case 'delivered':
-        return <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-bold text-stone-800">Teslim Edildi</span>;
-      default:
-        return <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-bold text-stone-600">{status}</span>;
+    updateProduct(editingProduct.id, {
+      name: formName.trim(),
+      category: formCategory,
+      tagline: formTagline.trim(),
+      description: formDescription.trim(),
+      basePrice: Number(formBasePrice) || editingProduct.basePrice,
+      minDpi: Number(formMinDpi) || editingProduct.minDpi,
+      thumbnailUrl: formThumbnail.trim() || editingProduct.thumbnailUrl,
+      lifestyleImageUrl: formLifestyle.trim() || editingProduct.lifestyleImageUrl,
+    });
+
+    logger.audit('ADMIN_PRODUCT_UPDATED', `Admin updated product: ${editingProduct.id}`);
+    setEditingProduct(null);
+    reloadProducts();
+  };
+
+  const handleDeleteProduct = (id: string, name: string) => {
+    if (window.confirm(`"${name}" ürününü katalogdan silmek istediğinize emin misiniz?`)) {
+      deleteProduct(id);
+      logger.audit('ADMIN_PRODUCT_DELETED', `Admin deleted product: ${id}`);
+      reloadProducts();
     }
   };
+
+  const handleResetDefaults = () => {
+    if (window.confirm('Kataloğu fabrika varsayılanlarına sıfırlamak istediğinize emin misiniz?')) {
+      resetProductsToDefault();
+      reloadProducts();
+    }
+  };
+
+  const handleOrderStatusUpdate = (id: string, status: WhatsAppOrderRequest['status']) => {
+    updateWhatsAppOrderStatus(id, status);
+    reloadOrders();
+  };
+
+  const filteredProducts = products.filter((p) =>
+    p.name.toLowerCase().includes(productSearch.toLowerCase()) ||
+    p.category.toLowerCase().includes(productSearch.toLowerCase())
+  );
+
+  const filteredOrders = orders.filter((o) =>
+    o.orderNumber.toLowerCase().includes(orderSearch.toLowerCase()) ||
+    o.customerName.toLowerCase().includes(orderSearch.toLowerCase()) ||
+    o.customerPhone.toLowerCase().includes(orderSearch.toLowerCase()) ||
+    o.productName.toLowerCase().includes(orderSearch.toLowerCase())
+  );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-stone-200/80 pb-6">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-stone-200 pb-6">
         <div>
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-stone-900 text-white shadow-sm">
-              <Wrench className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-stone-900 font-serif">
-                Atölye & Üretim Operatör Paneli
-              </h1>
-              <p className="text-xs text-stone-500">
-                Gelen siparişlerin orijinal baskı dosyalarını indirin, süblimasyon ve dijital tekstil baskı durumunu yönetin.
-              </p>
-            </div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 mb-2">
+            <Wrench className="h-3.5 w-3.5 text-amber-700" />
+            <span>ASANAT Yönetim & Operasyon Merkezi</span>
           </div>
+          <h1 className="text-3xl font-black tracking-tight text-stone-900 font-serif">
+            Yönetim Paneli
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm text-stone-500">
+            Kataloğunuzdaki ürünleri dinamik yönetin, fiyatları güncelleyin ve gelen WhatsApp siparişlerini takip edin.
+          </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="rounded-2xl border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 shadow-xs">
-            Toplam Sipariş: <strong>{orders.length}</strong>
-          </span>
-          <span className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-900 shadow-xs">
-            Baskı Bekleyen: <strong>{orders.filter((o) => o.status === 'preparing_print' || o.status === 'in_production').length}</strong>
-          </span>
-        </div>
-      </div>
+        {/* Tab Navigation */}
+        <div className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-xs">
+          <button
+            type="button"
+            onClick={() => setActiveTab('products')}
+            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === 'products'
+                ? 'bg-[#001138] text-white shadow-xs'
+                : 'text-stone-600 hover:bg-stone-100'
+            }`}
+          >
+            <Package className="h-4 w-4" />
+            <span>Ürün Kataloğu ({products.length})</span>
+          </button>
 
-      {/* Filters & Search */}
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          {[
-            { id: 'all', label: 'Tüm Siparişler' },
-            { id: 'preparing_print', label: 'Baskı Hazırlığı' },
-            { id: 'in_production', label: 'Baskıda' },
-            { id: 'shipped', label: 'Kargolandı' },
-            { id: 'delivered', label: 'Teslim Edildi' },
-          ].map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setStatusFilter(f.id)}
-              className={`rounded-2xl px-4 py-2 text-xs font-bold transition-all ${
-                statusFilter === f.id
-                  ? 'bg-stone-900 text-white shadow-md'
-                  : 'border border-stone-200 bg-white text-stone-600 hover:bg-stone-50'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3.5 top-3 h-4 w-4 text-stone-400" />
-          <input
-            type="text"
-            placeholder="Sipariş no veya müşteri ara..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-2xl border border-stone-300 py-2.5 pl-10 pr-4 text-xs font-medium focus:border-amber-800 focus:outline-none focus:ring-1 focus:ring-amber-800"
-          />
+          <button
+            type="button"
+            onClick={() => setActiveTab('orders')}
+            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === 'orders'
+                ? 'bg-[#001138] text-white shadow-xs'
+                : 'text-stone-600 hover:bg-stone-100'
+            }`}
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>WhatsApp Siparişleri ({orders.length})</span>
+          </button>
         </div>
       </div>
 
-      {/* Orders List */}
-      <div className="mt-8 space-y-6">
-        {mounted && filteredOrders.length > 0 ? (
-          filteredOrders.map((order) => (
-            <div
-              key={order.id}
-              className="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-sm transition hover:shadow-md"
-            >
-              <div className="flex flex-col gap-4 border-b border-stone-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-base font-extrabold text-stone-900">
-                      {order.orderNumber}
-                    </span>
-                    {getStatusBadge(order.status)}
-                    <span className="text-xs text-stone-400">
-                      • {new Date(order.createdAt).toLocaleString('tr-TR')}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-stone-700">
-                    Müşteri: <strong>{order.customerName}</strong> ({order.customerEmail} • {order.customerPhone})
-                  </p>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
-                    Adres: {order.shippingAddress.addressLine1}, {order.shippingAddress.district}/{order.shippingAddress.city}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <select
-                    value={order.status}
-                    onChange={(e) => handleStatusChange(order.id, e.target.value as OrderStatus)}
-                    className="rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-xs font-bold text-stone-800 focus:border-amber-800 focus:outline-none"
-                  >
-                    <option value="pending">Ödeme Bekliyor</option>
-                    <option value="paid">Ödeme Alındı</option>
-                    <option value="preparing_print">Baskı Hazırlığı</option>
-                    <option value="in_production">Baskıda / Üretimde</option>
-                    <option value="shipped">Kargolandı</option>
-                    <option value="delivered">Teslim Edildi</option>
-                    <option value="cancelled">İptal Edildi</option>
-                  </select>
-
-                  <button
-                    type="button"
-                    onClick={() => openTrackingModal(order)}
-                    className="flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 shadow-xs"
-                  >
-                    <Truck className="h-3.5 w-3.5 text-amber-700" />
-                    <span>{order.trackingNumber ? 'Takip No Düzenle' : 'Kargo No Gir'}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Order Items & High-Res Download Buttons */}
-              <div className="mt-5 space-y-3.5">
-                <div className="text-xs font-bold uppercase tracking-wider text-stone-600">
-                  Baskı Kalıpları & İndirme Dosyaları:
-                </div>
-
-                {order.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-stone-50/60 p-4 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className="relative h-20 w-20 overflow-hidden rounded-xl border border-stone-300 bg-white shadow-xs">
-                        <img
-                          src={item.design.imageUrl}
-                          alt={item.productName}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="text-xs space-y-1">
-                        <h4 className="font-bold text-stone-900 font-serif">{item.productName}</h4>
-                        <p className="text-stone-600">
-                          Ebat: <strong>{item.selectedDimension.label}</strong>
-                        </p>
-                        <p className="text-amber-900 font-medium">
-                          Malzeme: {item.selectedMaterial.name}
-                          {item.selectedEdgeFinish && ` • ${item.selectedEdgeFinish.name}`}
-                        </p>
-                        {item.design.customText && (
-                          <p className="text-[11px] italic text-stone-700">
-                            Basılacak Metin: &quot;{item.design.customText}&quot; ({item.design.textColor || 'Beyaz'})
-                          </p>
-                        )}
-                        <p className="text-[10px] text-stone-400">
-                          Zoom: %{Math.round(item.design.transform.zoom * 100)} | Açı: {item.design.transform.rotate}° | Filtre: {item.design.filterPreset || 'Doğal'}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={item.design.imageUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2 rounded-2xl bg-stone-900 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-stone-800 transition"
-                      >
-                        <Download className="h-4 w-4 text-amber-400" />
-                        <span>Baskı Dosyasını İndir (300 DPI)</span>
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
+      {/* TAB 1: PRODUCT CATALOG MANAGEMENT */}
+      {activeTab === 'products' && (
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            {/* Search Input */}
+            <div className="relative w-full sm:w-72">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
+              <input
+                type="text"
+                placeholder="Ürün adı veya kategori ara..."
+                value={productSearch}
+                onChange={(e) => setProductSearch(e.target.value)}
+                className="w-full rounded-2xl border border-stone-300 pl-10 pr-4 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+              />
             </div>
-          ))
-        ) : (
-          <div className="rounded-3xl border border-stone-200 bg-white p-16 text-center text-stone-500">
-            Kriterlere uygun sipariş bulunamadı.
-          </div>
-        )}
-      </div>
 
-      {/* Clean In-App Modal for Entering Shipping Tracking (replaces ugly browser prompt) */}
-      {trackingModalOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-stone-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-4">
-              <div className="flex items-center gap-2">
-                <Truck className="h-5 w-5 text-amber-800" />
-                <h3 className="text-base font-bold text-stone-900 font-serif">
-                  Kargo Takip Bilgisi Gir
-                </h3>
-              </div>
+            {/* Action Buttons */}
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
-                onClick={() => setTrackingModalOrder(null)}
-                className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-100"
+                onClick={handleResetDefaults}
+                className="flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition"
               >
-                <X className="h-4 w-4" />
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Varsayılanları Yükle</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={openAddModal}
+                className="flex flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-amber-700 transition"
+              >
+                <Plus className="h-4 w-4" />
+                <span>Yeni Ürün Ekle</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Product Table */}
+          <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-stone-600">
+                <thead className="bg-stone-50 text-[11px] font-bold uppercase tracking-wider text-stone-400 border-b border-stone-200">
+                  <tr>
+                    <th className="px-6 py-3.5">Görsel</th>
+                    <th className="px-6 py-3.5">Ürün Adı & Slogan</th>
+                    <th className="px-6 py-3.5">Kategori</th>
+                    <th className="px-6 py-3.5">Başlangıç Fiyatı</th>
+                    <th className="px-6 py-3.5">Ebatlar / Kumaşlar</th>
+                    <th className="px-6 py-3.5 text-right">İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100">
+                  {filteredProducts.map((p) => (
+                    <tr key={p.id} className="hover:bg-stone-50/70 transition">
+                      <td className="px-6 py-3.5">
+                        <div
+                          className="h-12 w-12 rounded-xl bg-cover bg-center border border-stone-200"
+                          style={{ backgroundImage: `url(${p.thumbnailUrl || p.lifestyleImageUrl})` }}
+                        />
+                      </td>
+                      <td className="px-6 py-3.5 font-medium text-stone-900">
+                        <div className="font-bold text-xs">{p.name}</div>
+                        <div className="text-[11px] text-stone-500 truncate max-w-xs">{p.tagline}</div>
+                      </td>
+                      <td className="px-6 py-3.5">
+                        <span className="rounded-full bg-[#001138]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#001138] uppercase">
+                          {p.category}
+                        </span>
+                      </td>
+                      <td className="px-6 py-3.5 font-black text-stone-900 font-serif text-sm">
+                        {new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(
+                          p.basePrice
+                        )}
+                      </td>
+                      <td className="px-6 py-3.5 text-[11px]">
+                        <div>{p.dimensions.length} Farklı Ebat</div>
+                        <div className="text-stone-400">{p.materials.length} Malzeme / Kumaş</div>
+                      </td>
+                      <td className="px-6 py-3.5 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(p)}
+                            className="rounded-lg p-1.5 text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition"
+                            title="Düzenle"
+                          >
+                            <Edit2 className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteProduct(p.id, p.name)}
+                            className="rounded-lg p-1.5 text-red-600 hover:bg-red-50 transition"
+                            title="Sil"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: WHATSAPP ORDERS ARCHIVE */}
+      {activeTab === 'orders' && (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="relative w-full sm:w-72">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
+              <input
+                type="text"
+                placeholder="Müşteri adı veya sipariş no ara..."
+                value={orderSearch}
+                onChange={(e) => setOrderSearch(e.target.value)}
+                className="w-full rounded-2xl border border-stone-300 pl-10 pr-4 py-2 text-xs focus:border-[#001138] focus:outline-none focus:ring-1 focus:ring-[#001138]"
+              />
+            </div>
+            <span className="text-xs font-semibold text-stone-500">
+              Toplam {filteredOrders.length} WhatsApp Talebi
+            </span>
+          </div>
+
+          {filteredOrders.length === 0 ? (
+            <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-12 text-center">
+              <MessageCircle className="mx-auto h-12 w-12 text-stone-300 mb-2" />
+              <h3 className="text-sm font-bold text-stone-800">Henüz Kayıtlı WhatsApp Siparişi Yok</h3>
+              <p className="text-xs text-stone-500 mt-1 max-w-sm mx-auto">
+                Müşteriler stüdyoda ürün tasarlayıp &quot;WhatsApp ile Sipariş Ver&quot; butonuna tıkladıklarında sipariş detayları burada otomatik listelenecektir.
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-stone-600">
+                  <thead className="bg-stone-50 text-[11px] font-bold uppercase tracking-wider text-stone-400 border-b border-stone-200">
+                    <tr>
+                      <th className="px-6 py-3.5">Sipariş No</th>
+                      <th className="px-6 py-3.5">Müşteri</th>
+                      <th className="px-6 py-3.5">Ürün & Detaylar</th>
+                      <th className="px-6 py-3.5">Tutar</th>
+                      <th className="px-6 py-3.5">Tarih</th>
+                      <th className="px-6 py-3.5">Durum</th>
+                      <th className="px-6 py-3.5 text-right">İletişim</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100">
+                    {filteredOrders.map((ord) => (
+                      <tr key={ord.id} className="hover:bg-stone-50/70 transition">
+                        <td className="px-6 py-3.5 font-mono font-bold text-stone-900">
+                          {ord.orderNumber}
+                        </td>
+                        <td className="px-6 py-3.5">
+                          <div className="font-bold text-stone-900">{ord.customerName}</div>
+                          <div className="text-[11px] text-stone-500">{ord.customerPhone}</div>
+                          {ord.deliveryAddress && (
+                            <div className="text-[10px] text-stone-400 truncate max-w-xs">
+                              {ord.deliveryAddress}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-6 py-3.5">
+                          <div className="font-bold text-stone-900">{ord.productName}</div>
+                          <div className="text-[11px] text-stone-500">
+                            {ord.selectedDimension} • {ord.selectedMaterial}
+                          </div>
+                          {ord.customText && (
+                            <div className="text-[10px] text-amber-900 italic">
+                              &quot;{ord.customText}&quot;
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-6 py-3.5 font-black text-stone-900 font-serif text-sm">
+                          {new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(
+                            ord.totalPrice
+                          )}
+                        </td>
+                        <td className="px-6 py-3.5 text-[11px] text-stone-500">
+                          {new Date(ord.createdAt).toLocaleDateString('tr-TR', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </td>
+                        <td className="px-6 py-3.5">
+                          <select
+                            value={ord.status}
+                            onChange={(e) =>
+                              handleOrderStatusUpdate(
+                                ord.id,
+                                e.target.value as WhatsAppOrderRequest['status']
+                              )
+                            }
+                            className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs font-semibold text-stone-800 focus:outline-none"
+                          >
+                            <option value="new">Yeni Talep</option>
+                            <option value="contacted">İletişime Geçildi</option>
+                            <option value="in_production">Üretimde</option>
+                            <option value="completed">Tamamlandı</option>
+                          </select>
+                        </td>
+                        <td className="px-6 py-3.5 text-right">
+                          <a
+                            href={`https://api.whatsapp.com/send?phone=${ord.customerPhone.replace(/[^0-9]/g, '')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5 fill-white" />
+                            <span>Yaz</span>
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* MODAL: ADD / EDIT PRODUCT */}
+      {(isAddModalOpen || editingProduct) && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+            <div className="bg-[#001138] px-6 py-4 text-white flex items-center justify-between">
+              <h3 className="text-base font-bold">
+                {editingProduct ? 'Ürünü Düzenle' : 'Yeni Ürün Ekle'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsAddModalOpen(false);
+                  setEditingProduct(null);
+                }}
+                className="rounded-full p-1.5 text-stone-400 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveTracking} className="mt-4 space-y-4">
-              <div className="text-xs text-stone-600">
-                Sipariş: <strong className="font-mono text-stone-900">{trackingModalOrder.orderNumber}</strong> ({trackingModalOrder.customerName})
-              </div>
-
+            <form
+              onSubmit={editingProduct ? handleSaveEdit : handleSaveAdd}
+              className="p-6 space-y-4 max-h-[80vh] overflow-y-auto"
+            >
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Kargo Firması</label>
-                <select
-                  value={trackingCarrierInput}
-                  onChange={(e) => setTrackingCarrierInput(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold text-stone-800 focus:border-amber-800 focus:outline-none"
-                >
-                  <option value="Yurtiçi Kargo">Yurtiçi Kargo</option>
-                  <option value="MNG Kargo">MNG Kargo</option>
-                  <option value="Aras Kargo">Aras Kargo</option>
-                  <option value="Sürat Kargo">Sürat Kargo</option>
-                  <option value="PTT Kargo">PTT Kargo</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-stone-700">Kargo Takip Numarası</label>
+                <label className="block text-xs font-bold text-stone-700 mb-1">Ürün Adı *</label>
                 <input
                   type="text"
                   required
-                  placeholder="Örn: YRT-94182941"
-                  value={trackingNumberInput}
-                  onChange={(e) => setTrackingNumberInput(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-xs font-mono focus:border-amber-800 focus:outline-none"
+                  value={formName}
+                  onChange={(e) => setFormName(e.target.value)}
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">Kategori *</label>
+                  <select
+                    value={formCategory}
+                    onChange={(e) => setFormCategory(e.target.value as ProductCategory)}
+                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                  >
+                    <option value="carpet_art">Halı Tablo</option>
+                    <option value="rug">Salon Halısı</option>
+                    <option value="car_mat">Araç Paspası</option>
+                    <option value="mug">Seramik Kupa</option>
+                    <option value="doormat">Kapı Paspası</option>
+                    <option value="canvas">Kanvas Tablo</option>
+                    <option value="pillow">Kırlent</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">
+                    Başlangıç Fiyatı (TL) *
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    value={formBasePrice}
+                    onChange={(e) => setFormBasePrice(Number(e.target.value))}
+                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">Kısa Slogan / Tagline</label>
+                <input
+                  type="text"
+                  value={formTagline}
+                  onChange={(e) => setFormTagline(e.target.value)}
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">Açıklama</label>
+                <textarea
+                  rows={3}
+                  value={formDescription}
+                  onChange={(e) => setFormDescription(e.target.value)}
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">Görsel URL (Küçük Resim)</label>
+                <input
+                  type="url"
+                  value={formThumbnail}
+                  onChange={(e) => setFormThumbnail(e.target.value)}
+                  placeholder="https://images.unsplash.com/..."
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">
+                  Yaşam Alanı Görseli URL (Büyük Fotoğraf)
+                </label>
+                <input
+                  type="url"
+                  value={formLifestyle}
+                  onChange={(e) => setFormLifestyle(e.target.value)}
+                  placeholder="https://images.unsplash.com/..."
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-[#001138] focus:outline-none"
+                />
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => setTrackingModalOrder(null)}
-                  className="rounded-xl border border-stone-300 px-4 py-2 text-xs font-medium text-stone-600 hover:bg-stone-50"
+                  onClick={() => {
+                    setIsAddModalOpen(false);
+                    setEditingProduct(null);
+                  }}
+                  className="rounded-xl bg-stone-100 px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-200"
                 >
-                  Vazgeç
+                  İptal
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-stone-900 px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-stone-800"
+                  className="rounded-xl bg-[#001138] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#091836]"
                 >
-                  Kaydet ve Kargolandı Yap
+                  {editingProduct ? 'Değişiklikleri Kaydet' : 'Ürünü Kataloğa Ekle'}
                 </button>
               </div>
             </form>

@@ -9,35 +9,27 @@
 
 'use client';
 
-import React, { useState } from 'react';
-import { ShoppingBag, Sparkles, Check, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
+import React from 'react';
+import { MessageCircle, Camera, Truck, Sparkles, ShieldCheck } from 'lucide-react';
 import { FREE_SHIPPING_THRESHOLD } from '@/lib/pricing';
 
 interface PriceSummaryBarProps {
   unitPrice: number;
   selectedDimensionLabel: string;
   selectedMaterialName: string;
-  onAddToCart: () => void;
-  onBuyNow?: () => void;
-  hasCustomImage: boolean;
+  onOpenWhatsAppOrder: () => void;
+  onToggleRoomView?: () => void;
+  isRoomViewActive?: boolean;
 }
 
 export default function PriceSummaryBar({
   unitPrice,
   selectedDimensionLabel,
   selectedMaterialName,
-  onAddToCart,
-  onBuyNow,
-  hasCustomImage,
+  onOpenWhatsAppOrder,
+  onToggleRoomView,
+  isRoomViewActive = false,
 }: PriceSummaryBarProps) {
-  const [justAdded, setJustAdded] = useState(false);
-
-  const handleAdd = () => {
-    onAddToCart();
-    setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 2000);
-  };
-
   const isFreeShipping = unitPrice >= FREE_SHIPPING_THRESHOLD;
 
   return (
@@ -46,7 +38,7 @@ export default function PriceSummaryBar({
         <div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black tracking-tight text-stone-900 font-serif">
-              {unitPrice} TL
+              {new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(unitPrice)}
             </span>
             <span className="text-xs text-stone-500 font-medium">KDV Dahil</span>
           </div>
@@ -59,44 +51,35 @@ export default function PriceSummaryBar({
             <span>•</span>
             <span className="flex items-center gap-1 text-emerald-700 font-semibold">
               <Truck className="h-3 w-3" />
-              {isFreeShipping ? 'Ücretsiz Kargo' : 'Standart Kargo'}
+              {isFreeShipping ? 'Ücretsiz Kargo' : 'Hızlı Kargo'}
             </span>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleAdd}
-            className={`flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-xs font-bold transition-all shadow-md ${
-              justAdded
-                ? 'bg-emerald-600 text-white shadow-emerald-600/30'
-                : 'bg-stone-900 text-white hover:bg-stone-800 hover:shadow-lg'
-            }`}
-          >
-            {justAdded ? (
-              <>
-                <Check className="h-4 w-4 stroke-[3]" />
-                <span>Sepete Eklendi!</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="h-4 w-4" />
-                <span>Sepete Ekle</span>
-              </>
-            )}
-          </button>
-
-          {onBuyNow && (
+          {onToggleRoomView && (
             <button
               type="button"
-              onClick={onBuyNow}
-              className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-2xl bg-amber-700 px-6 py-3.5 text-xs font-bold text-white shadow-md transition-all hover:bg-amber-800 hover:shadow-amber-800/30"
+              onClick={onToggleRoomView}
+              className={`flex items-center justify-center gap-1.5 rounded-2xl px-4 py-3.5 text-xs font-bold transition shadow-sm ${
+                isRoomViewActive
+                  ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                  : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+              }`}
             >
-              <span>Hemen Al</span>
-              <ArrowRight className="h-4 w-4" />
+              <Camera className="h-4 w-4 text-amber-700" />
+              <span>{isRoomViewActive ? 'Stüdyoya Dön' : '📸 Mekânda Gör'}</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={onOpenWhatsAppOrder}
+            className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-xs font-bold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg active:scale-95"
+          >
+            <MessageCircle className="h-4 w-4 fill-white" />
+            <span>WhatsApp ile Sipariş Ver</span>
+          </button>
         </div>
       </div>
     </div>

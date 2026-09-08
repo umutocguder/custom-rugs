@@ -7,7 +7,38 @@
  * Any unauthorized reproduction, transfer, or distribution is strictly prohibited.
  */
 
-export type ProductCategory = 'rug' | 'kilim' | 'mug' | 'doormat' | 'canvas' | 'pillow';
+export type ProductCategory =
+  | 'rug'
+  | 'kilim'
+  | 'mug'
+  | 'doormat'
+  | 'canvas'
+  | 'pillow'
+  | 'carpet_art'
+  | 'car_mat'
+  | 'promo';
+
+export interface WhatsAppOrderRequest {
+  id: string;
+  orderNumber: string;
+  customerName: string;
+  customerPhone: string;
+  deliveryAddress: string;
+  notes?: string;
+  productId: string;
+  productName: string;
+  productCategory: ProductCategory;
+  selectedDimension: string;
+  selectedMaterial: string;
+  selectedEdgeFinish?: string;
+  customText?: string;
+  totalPrice: number;
+  currency: string;
+  designPreviewUrl?: string;
+  roomMockupUrl?: string;
+  status: 'new' | 'contacted' | 'in_production' | 'completed';
+  createdAt: string;
+}
 
 export type OrderStatus =
   | 'pending'

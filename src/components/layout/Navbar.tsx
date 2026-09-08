@@ -9,240 +9,309 @@
 
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  ShoppingBag,
+  PhoneCall,
   Sparkles,
-  User,
-  PackageCheck,
-  Wrench,
   Menu,
   X,
-  Truck,
+  ChevronDown,
+  Wrench,
+  MessageCircle,
+  Palette,
 } from 'lucide-react';
-import { getLocalUser, saveLocalUser, type LocalUser } from '@/lib/supabase/mockStore';
 
-interface NavbarProps {
-  onOpenCart: () => void;
-  onOpenAuth: () => void;
-  cartCount?: number;
-}
-
-export default function Navbar({ onOpenCart, onOpenAuth, cartCount = 0 }: NavbarProps) {
-  const [user, setUser] = useState<LocalUser | null>(null);
+export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const pathname = usePathname();
 
-  useEffect(() => {
-    setMounted(true);
-    setUser(getLocalUser());
+  const kurumsalSubmenu = [
+    { href: '/legal/terms', label: 'Hakkımızda' },
+    { href: '/legal/terms', label: 'Misyon & Vizyon' },
+    { href: '/legal/sales-contract', label: 'Üretim Süreci' },
+    { href: '/tracking', label: 'Sipariş & Teslimat Süreci' },
+    { href: '/legal/kvkk', label: 'Kişisel Verilerin Korunması (KVKK)' },
+    { href: '/legal/privacy', label: 'Gizlilik ve Çerez Politikası' },
+    { href: '/legal/sales-contract', label: 'Mesafeli Satış Sözleşmesi' },
+  ];
 
-    const handleStorage = () => {
-      setUser(getLocalUser());
-    };
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
-  }, []);
-
-  const handleLogout = () => {
-    saveLocalUser(null);
-    setUser(null);
-  };
-
-  const navLinks = [
-    { href: '/products', label: 'Ürün Kataloğu' },
-    { href: '/studio', label: 'Canlı Tasarım Stüdyosu', highlight: true },
-    { href: '/tracking', label: 'Sipariş Takibi' },
-    { href: '/admin', label: 'Atölye Paneli' },
+  const urunGruplariSubmenu = [
+    { href: '/studio?product=carpet_art', label: 'Halı Tablo Modelleri' },
+    { href: '/studio?product=rug', label: 'Özel Tasarım Salon Halıları & Kilim' },
+    { href: '/studio?product=car_mat', label: 'Kişiye Özel Araç Paspasları' },
+    { href: '/studio?product=doormat', label: 'Kapı Giriş Paspasları' },
+    { href: '/studio?product=mug', label: 'Baskılı Seramik Kupalar' },
+    { href: '/studio?product=canvas', label: 'Müze Kalitesi Kanvas Tablolar' },
+    { href: '/studio?product=pillow', label: 'Özel Tasarım Kırlentler' },
+    { href: '/products', label: 'Tüm Ürün Kataloğu' },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
-      {/* Top Announcement Bar */}
-      <div className="bg-[#EFE7DE] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#5C4029] border-b border-[#E5DCD2]">
-        <div className="mx-auto flex items-center justify-center gap-2">
-          <Truck className="h-3.5 w-3.5 text-amber-800" />
-          <span>
-            <strong>1.000 TL üzeri tüm siparişlerde kargo ücretsiz</strong> • 300 DPI Ultra HD Baskı Garantisi
-          </span>
-        </div>
-      </div>
+    <header className="sticky top-0 z-40 bg-white shadow-xs">
+      {/* 1. ASANAT MIDDLE HEADER (Contact Phone, Logo, Socials) */}
+      <div className="border-b border-stone-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          {/* Left: Contact Badge */}
+          <div className="flex items-center">
+            <a
+              href="tel:03323529001"
+              className="flex items-center gap-3 transition-opacity hover:opacity-85"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#001138] text-white shadow-sm">
+                <PhoneCall className="h-5 w-5 text-amber-300" />
+              </div>
+              <div className="hidden sm:block text-left">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                  Bize Ulaşın
+                </span>
+                <span className="block text-xs font-black tracking-tight text-stone-900">
+                  0332 352 90 01 • 0532 363 80 01
+                </span>
+              </div>
+            </a>
+          </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-8">
-          {/* Luxury Brand Logo */}
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-800 via-stone-900 to-stone-950 text-amber-300 shadow-md transition group-hover:scale-105">
+          {/* Center: ASANAT Brand Logo */}
+          <Link href="/" className="flex items-center gap-2 text-center group">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#001138] via-[#091836] to-stone-900 text-amber-300 shadow-md transition group-hover:scale-105">
               <Sparkles className="h-5 w-5" />
             </div>
-            <div>
-              <span className="text-xl font-black tracking-tight text-stone-900 font-serif">ARTISAN</span>
-              <span className="ml-1.5 text-[10px] font-bold tracking-[0.25em] text-amber-900 uppercase">
-                STUDIO & RUG
+            <div className="text-left">
+              <span className="block text-2xl font-black tracking-tighter text-[#001138] font-serif leading-none">
+                ASANAT
               </span>
-              <div className="text-[9px] font-medium text-stone-400 leading-none tracking-wider">
-                BY 11HOPEM
-              </div>
+              <span className="block text-[9px] font-extrabold tracking-[0.2em] text-amber-900 uppercase">
+                A SANAT TABLO & HALI
+              </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden items-center gap-1.5 md:flex">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              if (link.highlight) {
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="flex items-center gap-1.5 rounded-full bg-amber-100/70 border border-amber-300/70 px-4 py-1.5 text-xs font-bold text-amber-950 shadow-xs transition hover:bg-amber-100"
-                  >
-                    <Sparkles className="h-3.5 w-3.5 text-amber-700" />
-                    <span>{link.label}</span>
-                  </Link>
-                );
-              }
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-                    isActive
-                      ? 'bg-stone-100 text-stone-900'
-                      : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-3">
-          {/* User Auth or Profile Button */}
-          {mounted && user ? (
-            <div className="hidden items-center gap-2 sm:flex">
-              <Link
-                href="/account"
-                className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-100"
-              >
-                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-800 text-[10px] text-white font-bold">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-                <span>{user.name.split(' ')[0]}</span>
-                {user.role !== 'customer' && (
-                  <span className="rounded bg-amber-200 px-1.5 py-0.5 text-[9px] font-bold text-amber-950 uppercase">
-                    {user.role}
-                  </span>
-                )}
-              </Link>
-              <button
-                onClick={handleLogout}
-                className="text-xs font-medium text-stone-500 hover:text-rose-600 transition"
-              >
-                Çıkış
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={onOpenAuth}
-              className="hidden items-center gap-1.5 rounded-2xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 hover:border-stone-400 sm:flex"
+          {/* Right: WhatsApp CTA & Social Links */}
+          <div className="flex items-center gap-2">
+            <a
+              href="https://api.whatsapp.com/send?phone=905323638001"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition"
             >
-              <User className="h-4 w-4" />
-              <span>Giriş Yap</span>
+              <MessageCircle className="h-4 w-4 fill-white" />
+              <span>WhatsApp Destek</span>
+            </a>
+
+            {/* Mobile Menu Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="rounded-xl border border-stone-200 p-2 text-stone-700 hover:bg-stone-100 md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
-          )}
-
-          {/* Cart Trigger Button */}
-          <button
-            onClick={onOpenCart}
-            className="relative flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-stone-800 hover:shadow-lg"
-            aria-label="Sepeti Aç"
-          >
-            <ShoppingBag className="h-4 w-4 text-amber-300" />
-            <span className="hidden sm:inline">Sepetim</span>
-            {cartCount > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-black text-stone-950 shadow-sm">
-                {cartCount}
-              </span>
-            )}
-          </button>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="rounded-xl p-2 text-stone-700 hover:bg-stone-100 md:hidden"
-            aria-label="Menü"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div className="border-t border-stone-200 bg-white px-5 py-4 md:hidden shadow-lg animate-in slide-in-from-top-2">
-          <nav className="flex flex-col gap-2">
+      {/* 2. ASANAT MAIN NAVIGATION BAR (Deep Navy #001138) */}
+      <div className="hidden bg-[#001138] md:block shadow-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <nav className="flex items-center gap-1 py-1">
+            <Link
+              href="/"
+              className={`rounded-lg px-3.5 py-2 text-xs font-bold transition uppercase tracking-wider ${
+                pathname === '/' ? 'bg-white/15 text-amber-300' : 'text-white/90 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              Ana Sayfa
+            </Link>
+
+            {/* Kurumsal Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown('kurumsal')}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button
+                type="button"
+                className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-bold text-white/90 uppercase tracking-wider transition hover:bg-white/10 hover:text-white"
+              >
+                <span>Kurumsal</span>
+                <ChevronDown className="h-3.5 w-3.5 text-stone-400" />
+              </button>
+
+              {activeDropdown === 'kurumsal' && (
+                <div className="absolute left-0 top-full z-50 w-64 rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-black/5 animate-in fade-in slide-in-from-top-1">
+                  {kurumsalSubmenu.map((item, idx) => (
+                    <Link
+                      key={idx}
+                      href={item.href}
+                      className="block rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Ürün Grupları Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setActiveDropdown('urunler')}
+              onMouseLeave={() => setActiveDropdown(null)}
+            >
+              <button
+                type="button"
+                className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-bold text-white/90 uppercase tracking-wider transition hover:bg-white/10 hover:text-white"
+              >
+                <span>Ürünler</span>
+                <ChevronDown className="h-3.5 w-3.5 text-stone-400" />
+              </button>
+
+              {activeDropdown === 'urunler' && (
+                <div className="absolute left-0 top-full z-50 w-72 rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-black/5 animate-in fade-in slide-in-from-top-1">
+                  {urunGruplariSubmenu.map((item, idx) => (
+                    <Link
+                      key={idx}
+                      href={item.href}
+                      className="block rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-900 transition"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* KENDİN TASARLA / ÖZEL TASARIM STÜDYOSU (HIGHLIGHTED) */}
+            <Link
+              href="/studio"
+              className="ml-2 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-stone-950 shadow-md transition hover:from-amber-400 hover:to-amber-500 hover:shadow-lg active:scale-95"
+            >
+              <Palette className="h-3.5 w-3.5" />
+              <span>Özel Tasarım Stüdyosu</span>
+            </Link>
+
             <Link
               href="/products"
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100"
+              className={`rounded-lg px-3.5 py-2 text-xs font-bold transition uppercase tracking-wider ${
+                pathname === '/products'
+                  ? 'bg-white/15 text-amber-300'
+                  : 'text-white/90 hover:bg-white/10 hover:text-white'
+              }`}
             >
-              Ürün Koleksiyonu
+              Katalog
             </Link>
+
+            <Link
+              href="/tracking"
+              className={`rounded-lg px-3.5 py-2 text-xs font-bold transition uppercase tracking-wider ${
+                pathname === '/tracking'
+                  ? 'bg-white/15 text-amber-300'
+                  : 'text-white/90 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              Sipariş Takibi
+            </Link>
+
+            <Link
+              href="/legal/terms"
+              className="rounded-lg px-3.5 py-2 text-xs font-bold text-white/90 uppercase tracking-wider transition hover:bg-white/10 hover:text-white"
+            >
+              İletişim
+            </Link>
+          </nav>
+
+          {/* Admin Management Panel Link */}
+          <div>
+            <Link
+              href="/admin"
+              className="flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-[11px] font-bold text-amber-300 hover:bg-white/20 transition"
+            >
+              <Wrench className="h-3.5 w-3.5" />
+              <span>Yönetim Paneli</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. MOBILE COLLAPSIBLE DRAWER */}
+      {mobileMenuOpen && (
+        <div className="border-b border-stone-200 bg-white px-4 py-4 md:hidden shadow-lg">
+          <nav className="flex flex-col gap-2">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl px-3 py-2 text-sm font-bold text-stone-900 hover:bg-stone-100"
+            >
+              Ana Sayfa
+            </Link>
+
             <Link
               href="/studio"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950 border border-amber-200"
+              className="flex items-center justify-between rounded-xl bg-amber-500 px-3 py-2.5 text-sm font-black text-stone-950 shadow-xs"
             >
-              <Sparkles className="h-4 w-4 text-amber-700" />
-              <span>Canlı Tasarım Stüdyosu</span>
+              <div className="flex items-center gap-2">
+                <Palette className="h-4 w-4" />
+                <span>Özel Tasarım Stüdyosu (Kendin Tasarla)</span>
+              </div>
+              <span className="text-xs bg-black/10 px-2 py-0.5 rounded">Yeni</span>
             </Link>
+
+            <Link
+              href="/products"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl px-3 py-2 text-sm font-bold text-stone-900 hover:bg-stone-100"
+            >
+              Ürün Kataloğu
+            </Link>
+
+            <div className="border-t border-stone-100 pt-2 pb-1">
+              <span className="px-3 text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                Ürün Grupları
+              </span>
+              <div className="mt-1 grid grid-cols-2 gap-1">
+                {urunGruplariSubmenu.map((item, idx) => (
+                  <Link
+                    key={idx}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-900"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             <Link
               href="/tracking"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100"
+              className="rounded-xl px-3 py-2 text-sm font-bold text-stone-900 hover:bg-stone-100"
             >
-              <PackageCheck className="h-4 w-4 text-stone-500" />
-              <span>Sipariş Takibi</span>
+              Sipariş Takibi
             </Link>
+
             <Link
               href="/admin"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100"
+              className="flex items-center gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm font-bold text-stone-800"
             >
-              <Wrench className="h-4 w-4 text-stone-500" />
-              <span>Atölye / Sipariş Paneli</span>
+              <Wrench className="h-4 w-4 text-amber-700" />
+              <span>Yönetim Paneli</span>
             </Link>
 
-            {user ? (
-              <div className="flex items-center justify-between border-t border-stone-200 pt-3 mt-2">
-                <span className="text-xs font-semibold text-stone-700">{user.name}</span>
-                <button
-                  onClick={() => {
-                    handleLogout();
-                    setMobileMenuOpen(false);
-                  }}
-                  className="text-xs font-bold text-rose-600"
-                >
-                  Çıkış Yap
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAuth();
-                }}
-                className="mt-3 w-full rounded-xl bg-stone-900 py-3 text-center text-xs font-bold text-white shadow-md"
-              >
-                Giriş Yap / Kayıt Ol
-              </button>
-            )}
+            <a
+              href="https://api.whatsapp.com/send?phone=905323638001"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-md"
+            >
+              <MessageCircle className="h-5 w-5 fill-white" />
+              <span>WhatsApp ile Bize Yazın</span>
+            </a>
           </nav>
         </div>
       )}
