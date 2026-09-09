@@ -1,0 +1,45 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="orderGrad" x1="16" y1="12" x2="64" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="redAccent" x1="28" y1="6" x2="52" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d91015"/>
+      <stop offset="1" stop-color="#b3120f"/>
+    </linearGradient>
+    <filter id="cardShadow" x="12" y="10" width="56" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Clipboard Board Base -->
+  <rect x="18" y="14" width="44" height="56" rx="8" fill="#1e293b" opacity="0.1"/>
+  <rect x="16" y="12" width="48" height="58" rx="8" fill="url(#orderGrad)" stroke="#cbd5e1" stroke-width="2" filter="url(#cardShadow)"/>
+
+  <!-- Top Red Fastener Clip -->
+  <rect x="28" y="7" width="24" height="12" rx="4" fill="url(#redAccent)"/>
+  <rect x="33" y="10" width="14" height="4" rx="2" fill="#ffffff" opacity="0.9"/>
+  <circle cx="40" cy="5" r="2.5" fill="#d91015"/>
+
+  <!-- Checklist Lines -->
+  <!-- Line 1: with green checkmark -->
+  <circle cx="26" cy="28" r="4.5" fill="#dcfce7"/>
+  <path d="M23.5 28L25.2 29.8L28.5 26.2" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="26" width="22" height="4" rx="2" fill="#334155"/>
+
+  <!-- Line 2: with red checkmark -->
+  <circle cx="26" cy="40" r="4.5" fill="#fee2e2"/>
+  <path d="M23.5 40L25.2 41.8L28.5 38.2" stroke="#d91015" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="38" width="20" height="4" rx="2" fill="#64748b"/>
+
+  <!-- Line 3: with blue checkmark -->
+  <circle cx="26" cy="52" r="4.5" fill="#dbeafe"/>
+  <path d="M23.5 52L25.2 53.8L28.5 50.2" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="50" width="16" height="4" rx="2" fill="#94a3b8"/>
+
+  <!-- Floating Order Verified Badge (Bottom Right) -->
+  <circle cx="56" cy="56" r="13" fill="#ffffff" filter="url(#cardShadow)"/>
+  <circle cx="56" cy="56" r="11" fill="#d91015"/>
+  <path d="M51.5 56L54.5 59L60.5 53" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

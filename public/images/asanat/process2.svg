@@ -1,0 +1,58 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="machineBody" x1="12" y1="14" x2="68" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="redLaser" x1="24" y1="36" x2="56" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d91015"/>
+      <stop offset="1" stop-color="#b3120f"/>
+    </linearGradient>
+    <linearGradient id="carpetPattern" x1="20" y1="38" x2="60" y2="68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fee2e2"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fecaca"/>
+    </linearGradient>
+    <filter id="loomShadow" x="10" y="12" width="60" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Machine Top Gantry & Rail -->
+  <rect x="14" y="14" width="52" height="18" rx="5" fill="url(#machineBody)" filter="url(#loomShadow)"/>
+  <rect x="18" y="18" width="44" height="4" rx="2" fill="#475569"/>
+
+  <!-- Status Indicator LEDs -->
+  <circle cx="22" cy="26" r="2" fill="#10b981"/>
+  <circle cx="28" cy="26" r="2" fill="#f59e0b"/>
+  <circle cx="34" cy="26" r="2" fill="#d91015"/>
+
+  <!-- High-Precision Digital Print Head / Shuttle -->
+  <rect x="42" y="16" width="16" height="14" rx="3" fill="url(#redLaser)"/>
+  <rect x="47" y="27" width="6" height="5" fill="#f8fafc"/>
+
+  <!-- Optical Laser Alignment Beams -->
+  <path d="M47 32L38 42" stroke="#d91015" stroke-width="1.5" stroke-dasharray="2 2" stroke-linecap="round"/>
+  <path d="M53 32L60 42" stroke="#d91015" stroke-width="1.5" stroke-dasharray="2 2" stroke-linecap="round"/>
+  <path d="M50 32L50 42" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Cylindrical Feed Rollers -->
+  <rect x="16" y="32" width="48" height="6" rx="3" fill="#64748b"/>
+  <circle cx="16" cy="35" r="4" fill="#475569"/>
+  <circle cx="64" cy="35" r="4" fill="#475569"/>
+
+  <!-- Woven Carpet / Jacquard Fabric Emerging -->
+  <path d="M20 37H60L58 64H22L20 37Z" fill="url(#carpetPattern)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Geometric Jacquard Rug Pattern Details -->
+  <path d="M40 43L48 50L40 57L32 50L40 43Z" fill="#d91015" opacity="0.85"/>
+  <circle cx="40" cy="50" r="3" fill="#fef08a"/>
+  <rect x="25" y="47" width="4" height="6" rx="1" fill="#1e293b" opacity="0.6"/>
+  <rect x="51" y="47" width="4" height="6" rx="1" fill="#1e293b" opacity="0.6"/>
+
+  <!-- Rug Fringe Threads (Saçaklar) at bottom -->
+  <path d="M23 64V69M27 64V69M31 64V69M35 64V69M39 64V69M43 64V69M47 64V69M51 64V69M55 64V69M57 64V69" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Quality Sparkle Badge -->
+  <path d="M64 22L65.5 26.5L70 28L65.5 29.5L64 34L62.5 29.5L58 28L62.5 26.5L64 22Z" fill="#f59e0b"/>
+</svg>

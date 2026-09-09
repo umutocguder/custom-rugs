@@ -1,0 +1,58 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="truckBody" x1="14" y1="22" x2="66" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d91015"/>
+      <stop offset="1" stop-color="#b3120f"/>
+    </linearGradient>
+    <linearGradient id="cabinBody" x1="48" y1="28" x2="72" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="truckShadow" x="8" y="18" width="66" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Speed Motion Trails -->
+  <path d="M6 34H14" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M4 42H12" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M7 50H13" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Cargo Van Main Cargo Container -->
+  <rect x="14" y="22" width="38" height="30" rx="5" fill="url(#truckBody)" filter="url(#truckShadow)"/>
+
+  <!-- Protective Tube / Roll Accent Graphic on Truck -->
+  <rect x="19" y="28" width="28" height="6" rx="3" fill="#ffffff" opacity="0.3"/>
+  <circle cx="21" cy="31" r="3" fill="#ffffff" opacity="0.5"/>
+  <circle cx="21" cy="31" r="1.5" fill="#d91015"/>
+  <path d="M21 38H44" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M21 44H36" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Truck Cabin -->
+  <path d="M52 28H61C64.5 28 67 31 68 34.5L71 42V52H52V28Z" fill="url(#cabinBody)"/>
+
+  <!-- Windshield Window -->
+  <path d="M55 31H61C63 31 64.5 32.5 65.2 34.8L66.5 39H55V31Z" fill="#93c5fd" opacity="0.9"/>
+
+  <!-- Headlight Beam -->
+  <rect x="69" y="44" width="3" height="4" rx="1.5" fill="#fef08a"/>
+  <path d="M73 45L78 43.5V48.5L73 47" fill="#fef08a" opacity="0.3"/>
+
+  <!-- Truck Wheels with Silver Rims -->
+  <!-- Rear Wheel -->
+  <circle cx="26" cy="53" r="8" fill="#0f172a"/>
+  <circle cx="26" cy="53" r="4.5" fill="#e2e8f0"/>
+  <circle cx="26" cy="53" r="2" fill="#d91015"/>
+
+  <!-- Front Wheel -->
+  <circle cx="61" cy="53" r="8" fill="#0f172a"/>
+  <circle cx="61" cy="53" r="4.5" fill="#e2e8f0"/>
+  <circle cx="61" cy="53" r="2" fill="#d91015"/>
+
+  <!-- Road Line -->
+  <path d="M10 61H76" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Floating Insured Shield Guarantee Badge (Top Right) -->
+  <path d="M46 8L55 12V18C55 23 51.5 27 46 29C40.5 27 37 23 37 18V12L46 8Z" fill="#10b981"/>
+  <path d="M42.5 18L45 20.5L49.5 15.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

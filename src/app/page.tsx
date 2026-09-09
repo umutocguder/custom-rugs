@@ -204,11 +204,11 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {/* Card 1: Sipariş Süreci */}
           <div className="group rounded-3xl border border-stone-200 bg-white p-7 shadow-lg transition hover:-translate-y-1 hover:shadow-xl text-center flex flex-col items-center">
-            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-red-50 border-2 border-[#d91015] p-4 shadow-sm transition group-hover:scale-105">
+            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-red-50/80 border border-red-100 shadow-xs transition group-hover:scale-105 group-hover:border-[#d91015] group-hover:bg-red-50 p-2.5">
               <img
-                src="/images/asanat/process1.png"
+                src="/images/asanat/process1.svg"
                 alt="Sipariş Süreci"
-                className="h-10 w-10 object-contain"
+                className="h-14 w-14 object-contain transition drop-shadow-xs"
               />
             </div>
             <h3 className="text-lg font-black text-stone-900 font-serif">Sipariş Süreci</h3>
@@ -219,11 +219,11 @@ export default function HomePage() {
 
           {/* Card 2: Üretim Süreci */}
           <div className="group rounded-3xl border border-stone-200 bg-white p-7 shadow-lg transition hover:-translate-y-1 hover:shadow-xl text-center flex flex-col items-center">
-            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-red-50 border-2 border-[#d91015] p-4 shadow-sm transition group-hover:scale-105">
+            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-red-50/80 border border-red-100 shadow-xs transition group-hover:scale-105 group-hover:border-[#d91015] group-hover:bg-red-50 p-2.5">
               <img
-                src="/images/asanat/process2.png"
+                src="/images/asanat/process2.svg"
                 alt="Üretim Süreci"
-                className="h-10 w-10 object-contain"
+                className="h-14 w-14 object-contain transition drop-shadow-xs"
               />
             </div>
             <h3 className="text-lg font-black text-stone-900 font-serif">Üretim Süreci</h3>
@@ -234,16 +234,16 @@ export default function HomePage() {
 
           {/* Card 3: Teslimat Süreci */}
           <div className="group rounded-3xl border border-stone-200 bg-white p-7 shadow-lg transition hover:-translate-y-1 hover:shadow-xl text-center flex flex-col items-center">
-            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-red-50 border-2 border-[#d91015] p-4 shadow-sm transition group-hover:scale-105">
+            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-red-50/80 border border-red-100 shadow-xs transition group-hover:scale-105 group-hover:border-[#d91015] group-hover:bg-red-50 p-2.5">
               <img
-                src="/images/asanat/process3.png"
+                src="/images/asanat/process3.svg"
                 alt="Teslimat Süreci"
-                className="h-10 w-10 object-contain"
+                className="h-14 w-14 object-contain transition drop-shadow-xs"
               />
             </div>
             <h3 className="text-lg font-black text-stone-900 font-serif">Teslimat Süreci</h3>
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
-              Ürünleriniz özel silindirik koruyucu rulo veya dayanıklı çift kat mukavva ambalajlarında sigortalı kargo ile Türkiye'nin her yerine hasarsız şekilde ulaştırılır.
+              Ürünleriniz özel silindirik koruyucu rulo veya dayanıklı çift kat mukavva ambalajlarında sigortalı kargo ile Türkiye&apos;nin her yerine hasarsız şekilde ulaştırılır.
             </p>
           </div>
         </div>
