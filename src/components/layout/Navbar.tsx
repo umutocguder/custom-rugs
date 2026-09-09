@@ -21,14 +21,18 @@ import {
   Wrench,
   MessageCircle,
   Palette,
+  Building2,
 } from 'lucide-react';
+import { useDealer } from '@/lib/dealerStore';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const pathname = usePathname();
+  const { dealer, isDealer } = useDealer();
 
   const kurumsalSubmenu = [
+    { href: '/bayi', label: 'Bayi Girişi & B2B Portalı' },
     { href: '/about', label: 'Hakkımızda' },
     { href: '/about#misyon', label: 'Misyon & Vizyon' },
     { href: '/production', label: 'Üretim ve Kalite Standartları' },
@@ -267,13 +271,17 @@ export default function Navbar() {
               <span>Özel Tasarım Stüdyosu</span>
             </Link>
 
-            {/* Admin Management Panel Link */}
+            {/* B2B Dealer Portal Link */}
             <Link
-              href="/admin"
-              className="flex items-center gap-1.5 rounded-lg bg-black/15 hover:bg-black/25 px-3 py-2 text-xs font-bold text-white transition"
+              href="/bayi"
+              className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition shadow-xs ${
+                isDealer
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  : 'bg-black/15 hover:bg-black/25 text-white'
+              }`}
             >
-              <Wrench className="h-3.5 w-3.5" />
-              <span>Yönetim</span>
+              <Building2 className="h-3.5 w-3.5" />
+              <span>{isDealer && dealer ? `${dealer.dealerCode}` : 'Bayi Girişi'}</span>
             </Link>
           </div>
         </div>
@@ -362,12 +370,19 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/admin"
+              href="/bayi"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm font-bold text-stone-800"
+              className="flex items-center justify-between rounded-xl bg-stone-100 px-3 py-2 text-sm font-bold text-stone-800"
             >
-              <Wrench className="h-4 w-4 text-[#d91015]" />
-              <span>Yönetim Paneli</span>
+              <div className="flex items-center gap-2">
+                <Building2 className="h-4 w-4 text-[#d91015]" />
+                <span>{isDealer && dealer ? `Bayi Portalı (${dealer.dealerCode})` : 'Bayi Girişi & B2B Sipariş'}</span>
+              </div>
+              {isDealer && (
+                <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
+                  Giriş Yapıldı
+                </span>
+              )}
             </Link>
 
             <a

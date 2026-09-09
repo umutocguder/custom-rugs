@@ -143,6 +143,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/bayi" className="text-[#d91015] font-bold hover:underline transition">
+                  Bayi Girişi & B2B Başvuru
+                </Link>
+              </li>
+              <li>
                 <Link href="/legal/kvkk" className="hover:text-[#d91015] transition">
                   Kişisel Verilerin Korunması (KVKK)
                 </Link>
@@ -243,8 +248,16 @@ export default function Footer() {
           <div className="font-medium">
             © 2026 - ASANAT - Her Hakkı Saklıdır
           </div>
-          <div className="text-white/80">
-            Created by 11hopem (11 Hopem Software Ltd. Şti.)
+          <div className="flex items-center gap-3 text-white/80">
+            <span>Created by 11hopem (11 Hopem Software Ltd. Şti.)</span>
+            <span className="text-white/40">•</span>
+            <Link
+              href="/admin"
+              className="text-white/50 hover:text-white transition text-[11px]"
+              title="ASANAT Yönetici Girişi"
+            >
+              Yönetici Girişi
+            </Link>
           </div>
         </div>
       </div>

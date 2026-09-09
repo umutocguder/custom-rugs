@@ -25,14 +25,17 @@ import {
   Layers,
   Scissors,
   CheckCircle2,
+  Building2,
 } from 'lucide-react';
 import { useProducts } from '@/lib/productStore';
+import { useDealer } from '@/lib/dealerStore';
 import type { Product, ProductCategory } from '@/types';
 
 function ProductsContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category') as ProductCategory | null;
   const { products } = useProducts();
+  const { dealer, isDealer } = useDealer();
 
   const [selectedCat, setSelectedCat] = useState<ProductCategory | 'all'>('all');
   const [detailProduct, setDetailProduct] = useState<Product | null>(null);
@@ -43,16 +46,32 @@ function ProductsContent() {
     }
   }, [categoryParam]);
 
+  const availableProducts = isDealer
+    ? products
+    : products.filter((p) => !p.isDealerOnly);
+
   const filteredProducts =
     selectedCat === 'all'
-      ? products
-      : products.filter((p) => p.category === selectedCat);
+      ? availableProducts
+      : availableProducts.filter((p) => p.category === selectedCat);
 
   return (
     <div className="min-h-screen bg-stone-50/60 pb-16">
       {/* 1. HERO & BREADCRUMB */}
       <div className="border-b border-stone-200 bg-white py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {isDealer && dealer && (
+            <div className="mb-4 inline-flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2 text-xs font-bold text-emerald-800">
+              <Building2 className="h-4 w-4 text-emerald-700" />
+              <span>
+                Yetkili Bayi Girişi: <strong>{dealer.companyName}</strong> ({dealer.dealerCode}) — Toptan İskonto: %{dealer.discountRate * 100}
+              </span>
+              <Link href="/bayi" className="ml-2 text-[#d91015] underline hover:text-[#b3120f]">
+                Bayi Portalı
+              </Link>
+            </div>
+          )}
+
           <nav className="flex items-center gap-2 text-xs font-semibold text-stone-500 mb-3">
             <Link href="/" className="hover:text-[#d91015] transition">
               Ana Sayfa
@@ -184,15 +203,26 @@ function ProductsContent() {
               </div>
 
               {/* Price & Action footer */}
-              <div className="border-t border-stone-100 bg-stone-50/70 p-6 flex flex-col gap-3">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <span className="text-[10px] text-stone-400 uppercase font-bold tracking-wider">
-                      Başlangıç Fiyatı
+              <div className="border-t border-stone-100 bg-stone-50/70 p-5 sm:p-6 flex flex-col gap-3 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 min-w-0">
+                  <div className="min-w-0 flex-1">
+                    <span className="text-[10px] text-stone-400 uppercase font-bold tracking-wider block">
+                      {isDealer ? 'Bayi Toptan Fiyatı' : 'Başlangıç Fiyatı'}
                     </span>
-                    <div className="text-xl font-black text-stone-900 font-serif">
-                      {new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(
-                        prod.basePrice
+                    <div className="flex items-baseline gap-2">
+                      <div className="text-lg sm:text-xl font-black text-stone-900 font-serif truncate">
+                        {new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(
+                          isDealer
+                            ? prod.dealerPrice || Math.round(prod.basePrice * (1 - (dealer?.discountRate || 0.3)))
+                            : prod.basePrice
+                        )}
+                      </div>
+                      {isDealer && (
+                        <div className="text-xs text-stone-400 line-through font-serif">
+                          {new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(
+                            prod.basePrice
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -203,29 +233,29 @@ function ProductsContent() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800"
+                    className="flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 shrink-0"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="h-4 w-4 shrink-0" />
                     <span>WhatsApp Sor</span>
                   </a>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 min-w-0">
                   <button
                     type="button"
                     onClick={() => setDetailProduct(prod)}
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white py-2.5 text-xs font-bold text-stone-700 hover:bg-stone-100 transition"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white py-2.5 text-xs font-bold text-stone-700 hover:bg-stone-100 transition whitespace-nowrap min-w-0 truncate"
                   >
-                    <Eye className="h-3.5 w-3.5 text-stone-500" />
-                    <span>Detay Gör</span>
+                    <Eye className="h-3.5 w-3.5 text-stone-500 shrink-0" />
+                    <span className="truncate">Detay Gör</span>
                   </button>
 
                   <Link
                     href={`/studio?id=${prod.id}&product=${prod.category}`}
-                    className="flex items-center justify-center gap-1.5 rounded-xl bg-[#d91015] py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-[#b3120f] active:scale-95"
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-[#d91015] py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-[#b3120f] active:scale-95 whitespace-nowrap min-w-0 truncate"
                   >
-                    <Palette className="h-3.5 w-3.5 text-white" />
-                    <span>Canlı Tasarla</span>
+                    <Palette className="h-3.5 w-3.5 text-white shrink-0" />
+                    <span className="truncate">Canlı Tasarla</span>
                   </Link>
                 </div>
               </div>
@@ -365,13 +395,13 @@ function ProductsContent() {
               </div>
 
               {/* Action Buttons */}
-              <div className="border-t border-stone-200 pt-6 flex flex-col sm:flex-row items-center gap-3">
+              <div className="border-t border-stone-200 pt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 min-w-0">
                 <Link
                   href={`/studio?id=${detailProduct.id}&product=${detailProduct.category}`}
                   onClick={() => setDetailProduct(null)}
-                  className="w-full sm:w-1/2 flex items-center justify-center gap-2 rounded-xl bg-[#d91015] py-3 text-xs font-bold text-white shadow-md hover:bg-[#b3120f] transition"
+                  className="w-full sm:w-1/2 flex items-center justify-center gap-2 rounded-xl bg-[#d91015] py-3 text-xs font-bold text-white shadow-md hover:bg-[#b3120f] transition text-center"
                 >
-                  <Palette className="h-4 w-4" />
+                  <Palette className="h-4 w-4 shrink-0" />
                   <span>Stüdyoda Canlı Tasarla</span>
                 </Link>
 
@@ -381,9 +411,9 @@ function ProductsContent() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-1/2 flex items-center justify-center gap-2 rounded-xl bg-[#4dc247] py-3 text-xs font-bold text-white shadow-md hover:bg-[#3cb036] transition"
+                  className="w-full sm:w-1/2 flex items-center justify-center gap-2 rounded-xl bg-[#4dc247] py-3 text-xs font-bold text-white shadow-md hover:bg-[#3cb036] transition text-center"
                 >
-                  <MessageCircle className="h-4 w-4 fill-white" />
+                  <MessageCircle className="h-4 w-4 fill-white shrink-0" />
                   <span>WhatsApp ile Sipariş Ver</span>
                 </a>
               </div>

@@ -222,9 +222,61 @@
     - Added breadcrumb navigation and workshop direct-manufacturing badge.
   - **Global Navigation Consistency (`Navbar.tsx` & `Footer.tsx`)**:
     - Connected all corporate dropdowns and footer links directly to `/about`, `/production`, `/contact`, and `/tracking`.
-- **Verification & Deployment**:
-  - Automated unit tests: 11/11 passing (`npm test`).
-  - Next.js 15 production build: 21/21 static routes compiled cleanly with 0 errors (`next build`).
 - **Current Status**: Verified and ready for Git commit and Vercel production deployment.
+
+### [2026-09-09 11:05] B2B Dealer Portal ("Bayi Girişi"), UI Overflow Bug Fixes & Secure Admin Access
+- **Task & Goal**:
+  1. Fix mobile and desktop card/button overflow bugs where "Sipariş Ver" buttons clipped or extended beyond card borders.
+  2. Implement full B2B Dealer System ("Bayi Girişi") modeled after `asanat.net` with dealer authentication, wholesale discounts, dealer-exclusive products, and application workflow.
+  3. Secure Admin Panel (`/admin`) with an authentication gate (`admin` / `asanat2026`), remove public exposure from the main navigation bar, and provide discrete footer access.
+- **Key Implementations**:
+  - **UI Bug Fixes (Card & Button Overflows)**:
+    - In `src/components/studio/PriceSummaryBar.tsx`, converted horizontal button/price container to responsive `flex-col sm:flex-row items-stretch sm:items-center` with `min-w-0` on labels and adaptive button padding (`px-4 sm:px-6`), completely eliminating button overflow on narrow (<420px) screens.
+    - In `src/components/studio/RoomCompositor.tsx`, adjusted bottom action card to `flex-col sm:flex-row items-stretch sm:items-center` with flex-wrap prevention and `min-w-0`.
+    - In `src/app/products/page.tsx` and `src/app/page.tsx`, wrapped action grids with `min-w-0` and responsive grid columns, ensuring buttons never overflow cards.
+  - **ASANAT B2B Dealer Portal (`/bayi` & `/dealer`)**:
+    - Built comprehensive B2B portal with dual-tab unauthenticated view:
+      - Tab 1: **Mevcut Bayi Girişi**: "Bayi Kodu" + "Şifre" login inputs, error handling, and pre-seeded quick-fill demo accounts:
+        - `BAYI-42001` / `asanat2026` (Konya Saray Halı & Mobilya A.Ş. - %35 Toptan İskonto)
+        - `BAYI-34015` / `asanat2026` (İstanbul Boğaziçi Mimarlık & Dekorasyon - %30 Toptan İskonto)
+        - `BAYI-06012` / `asanat2026` (Ankara Çankaya Prestij Tasarım - %25 Toptan İskonto)
+      - Tab 2: **Yeni Bayilik Başvurusu**: Application form for prospective dealers (Unvan, Yetkili, Telefon, E-posta, Şehir, Vergi No, Faaliyet Alanı, Mesaj) with automated storage and confirmation banner.
+    - Built **Authenticated Dealer Dashboard**:
+      - Displays active dealer metrics: Discount tier (e.g. %35), Dealer Code, Region, and Priority B2B phone support line (`0532 363 80 01`).
+      - Showcases dealer-exclusive packages: "ASANAT Bayi Teşhir Standı & 12 Parça Dokuma Numune Seti" and "Toptan Jakarlı Halı Tablo Koli Paketi (10 Adet)".
+      - Lists all catalog products with wholesale dealer pricing calculated from the dealer's discount rate, crossed-out retail price, profit margin indicator, and direct B2B WhatsApp order link pre-populating dealer code and company details.
+    - Created `src/lib/dealerStore.ts` with local session persistence, custom event synchronization, and `useDealer` React hook.
+  - **Secured Admin Panel (`/admin`)**:
+    - Added an authentication challenge guard. Unauthenticated visitors are presented with a clean corporate login form (`admin` / `asanat2026`).
+    - Added session persistence (`sessionStorage`) and secure Sign Out (`Güvenli Çıkış`) button.
+    - Added B2B dealer-exclusive controls to the Add/Edit Product modals: "Sadece Yetkili Bayilere Özel Ürün" toggle, "Bayi Toptan Fiyatı (TL)", and "Minimum Sipariş Adedi (MOQ)".
+    - Added catalog sub-filter pills (`Tümü`, `Perakende`, `Sadece Bayi`) and visual `🏢 SADECE BAYİ` badges.
+    - Added Tab 3: **Bayi Başvuruları & Bayiler**: View incoming dealer applications with applicant contact info, tax ID, and message, plus active dealer directory with discount tiers.
+  - **Navigation & Layout Refinement (`Navbar.tsx` & `Footer.tsx`)**:
+    - Removed the public "Yönetim" button from the main desktop navbar and mobile drawer.
+    - Added **"Bayi Girişi"** button to the main navbar (displaying active dealer code badge when authenticated) and mobile drawer.
+    - Added "Bayi Girişi & B2B Başvuru" to the Kurumsal menu.
+    - Added a discrete, subtle "Yönetici Girişi" link in the footer copyright sub-bar pointing to `/admin`.
+  - **Automated Testing & Build**:
+    - Added `tests/dealer_b2b.test.js` covering explicit dealer wholesale pricing, tiered discount rates, and case-insensitive dealer credential validation.
+    - All 14/14 unit tests passing cleanly (`npm test`).
+    - Next.js 15 production build: 23/23 static and dynamic routes compiled cleanly (`next build`).
+- **Affected Files**:
+  - `src/types/index.ts`
+  - `src/lib/mockData.ts`
+  - `src/lib/dealerStore.ts`
+  - `src/app/bayi/page.tsx`
+  - `src/app/dealer/page.tsx`
+  - `src/app/admin/page.tsx`
+  - `src/components/layout/Navbar.tsx`
+  - `src/components/layout/Footer.tsx`
+  - `src/components/studio/PriceSummaryBar.tsx`
+  - `src/components/studio/RoomCompositor.tsx`
+  - `src/app/products/page.tsx`
+  - `src/app/page.tsx`
+  - `tests/dealer_b2b.test.js`
+  - `WORKLOG.md`
+- **Current Status**: Verified, builds with 0 errors, and ready for deployment.
+
 
 

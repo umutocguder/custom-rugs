@@ -94,6 +94,38 @@ export interface Product {
   materials: MaterialOption[];
   edgeFinishes?: EdgeFinishOption[];
   isFeatured?: boolean;
+  isDealerOnly?: boolean;
+  dealerPrice?: number;
+  minOrderQuantity?: number;
+}
+
+export interface DealerAccount {
+  id: string;
+  dealerCode: string;
+  companyName: string;
+  contactPerson: string;
+  phone: string;
+  email: string;
+  city: string;
+  taxNumber?: string;
+  discountRate: number; // e.g., 0.30 for 30% discount
+  status: 'active' | 'pending' | 'suspended';
+  createdAt: string;
+}
+
+export interface DealerApplication {
+  id: string;
+  companyName: string;
+  contactPerson: string;
+  phone: string;
+  email: string;
+  city: string;
+  taxOffice?: string;
+  taxNumber?: string;
+  notes?: string;
+  message?: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string;
 }
 
 export interface TransformState {
