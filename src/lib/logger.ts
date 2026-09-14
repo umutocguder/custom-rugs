@@ -8,6 +8,7 @@
  */
 
 import type { LogLevel, StructuredLog } from '@/types';
+import { FIREBASE_ECOSYSTEM_CONFIG } from '../telemetry/firebaseConfig';
 
 const SENSITIVE_KEYS = new Set([
   'password',
@@ -89,6 +90,20 @@ export class StructuredLogger {
 
     if (level === 'ERROR' || level === 'SECURITY') {
       console.error(output);
+      if (typeof fetch !== 'undefined' && FIREBASE_ECOSYSTEM_CONFIG.errorReportingUrl) {
+        try {
+          fetch(FIREBASE_ECOSYSTEM_CONFIG.errorReportingUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              eventTime: entry.timestamp,
+              serviceContext: { service: this.serviceName, version: '1.0.0' },
+              message: `[${level}] ${action}: ${message}\nMetadata: ${JSON.stringify(entry.metadata || {})}`
+            }),
+            mode: 'no-cors'
+          }).catch(() => {});
+        } catch (_) {}
+      }
     } else if (level === 'WARN') {
       console.warn(output);
     } else {
