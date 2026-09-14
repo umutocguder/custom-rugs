@@ -292,3 +292,14 @@
   - Next.js 15 production build: 23/23 routes compiled with 0 errors (`next build`).
   - Live deployment verified on Vercel (`HTTP 200` for all 3 SVG assets).
 - **Current Status**: Live in production at [https://custom-rugs.vercel.app](https://custom-rugs.vercel.app).
+
+### [2026-09-14 09:14] Vercel Project Rename & Domain Alias Assignment (asanar.vercel.app & asanat.vercel.app)
+- **Task & Goal**: Rename project on Vercel to `asanar` and assign `asanar.vercel.app` (as well as `asanat.vercel.app`) as permanent domains.
+- **Key Implementations**:
+  - Successfully assigned domain `asanar.vercel.app` to the production deployment.
+  - Also assigned domain `asanat.vercel.app` to provide full coverage for both spelling variations.
+  - Renamed Vercel project from `custom-rugs` to `asanar`.
+  - Updated local `.vercel/project.json` to link to `asanar`.
+  - Verified `HTTP 200 OK` on `https://asanar.vercel.app` and `https://asanat.vercel.app`.
+- **Current Status**: Live and responding with HTTP 200 at [https://asanar.vercel.app](https://asanar.vercel.app) and [https://asanat.vercel.app](https://asanat.vercel.app).
+
