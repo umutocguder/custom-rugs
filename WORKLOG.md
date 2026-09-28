@@ -311,3 +311,11 @@
 - **Görev ve Amaç**: Custom Rugs atölye platformuna özgün lüks vektör logo (`public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`) eklenmesi ve marka kimliği standardının sağlanması.
 - **Doğrulama**: 14 adet otomatik test çalıştırıldı (npm test -> All Passed).
 - **Etkilenen Dosyalar**: `public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`, `WORKLOG.md`.
+
+
+---
+
+## 2026-09-28 11:02 - Tarayıcı Faviconu ve Kapsamlı SEO Yapılandırması
+- **Görev ve Amaç**: Chrome sekmesinde özgün Custom Rugs logosunun görüntülenmesi için `public/favicon.ico`, `public/og-image.png`, `public/robots.txt` ve `public/sitemap.xml` dosyaları oluşturuldu; `layout.tsx` içerisine metadata icons, Open Graph, Twitter Card ve Schema.org Store JSON-LD entegre edildi.
+- **Doğrulama**: 14 adet test çalıştırıldı (All Passed).
+- **Etkilenen Dosyalar**: `public/favicon.ico`, `public/og-image.png`, `public/robots.txt`, `public/sitemap.xml`, `src/app/layout.tsx`, `WORKLOG.md`.
