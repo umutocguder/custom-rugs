@@ -303,3 +303,11 @@
   - Verified `HTTP 200 OK` on `https://asanar.vercel.app` and `https://asanat.vercel.app`.
 - **Current Status**: Live and responding with HTTP 200 at [https://asanar.vercel.app](https://asanar.vercel.app) and [https://asanat.vercel.app](https://asanat.vercel.app).
 
+
+
+---
+
+## 2026-09-28 08:31 - Zorunlu Marka Kimliği ve Logo Standardı
+- **Görev ve Amaç**: Custom Rugs atölye platformuna özgün lüks vektör logo (`public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`) eklenmesi ve marka kimliği standardının sağlanması.
+- **Doğrulama**: 14 adet otomatik test çalıştırıldı (npm test -> All Passed).
+- **Etkilenen Dosyalar**: `public/logo.svg`, `public/favicon.svg`, `assets/logo.svg`, `WORKLOG.md`.
