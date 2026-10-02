@@ -11,3 +11,6 @@ build/
 .vercel
 *.tsbuildinfo
 .env*
+
+# Backups
+data/backups/*_backup_*.json

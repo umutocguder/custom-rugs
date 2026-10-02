@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-10-02T21:33:18.670Z",
+    "productsCount": 17,
+    "dealersCount": 3,
+    "sha256": "ba894b7a8337a0b1d826300739521299ff25719d5bfabb924cf235a238c5302d",
+    "fileSize": 29387,
+    "backupFile": "custom_rugs_backup_2026-10-02T21-33-18-669Z.json",
+    "latestBackupFile": "custom_rugs_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:33:18.327Z",
+    "productsCount": 17,
+    "dealersCount": 3,
+    "sha256": "7b13203943b2d62f0e0f2b4816a9cf5853355eb877122986f7ab663179cd5e8f",
+    "fileSize": 29387,
+    "backupFile": "custom_rugs_backup_2026-10-02T21-33-18-327Z.json",
+    "latestBackupFile": "custom_rugs_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:33:00.719Z",
+    "productsCount": 17,
+    "dealersCount": 3,
+    "sha256": "0b454418b00ae8fa8a124c564500d7034a064268893d1e250cad6ea78a3be2b6",
+    "fileSize": 29387,
+    "backupFile": "custom_rugs_backup_2026-10-02T21-33-00-718Z.json",
+    "latestBackupFile": "custom_rugs_latest_backup.json"
+  }
+]

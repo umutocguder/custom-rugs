@@ -1,0 +1,852 @@
+{
+  "version": "1.0.0",
+  "platform": "Custom Rugs & Artisan POD",
+  "timestamp": "2026-10-02T21:33:18.668Z",
+  "counts": {
+    "products": 17,
+    "dealers": 3
+  },
+  "catalog": [
+    {
+      "id": "prod-rug-01",
+      "name": "Artisan Kişiye Özel Salon Halısı & Kilim",
+      "slug": "artisan-custom-printed-rug",
+      "category": "rug",
+      "tagline": "Salon ve Yaşam Alanları İçin Yıkanabilir Dokuma Lüks",
+      "description": "Yüksek çözünürlüklü dijital baskı teknolojisiyle kadifemsi şönil yüzeye aktarılan, kaymaz silikon tabanlı, çamaşır makinesinde yıkanabilir birinci sınıf halı.",
+      "basePrice": 650,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/rug-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 120,
+      "printHeightCm": 180,
+      "minDpi": 150,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "80 x 150 cm (Yolluk / Koridor)",
+          "widthCm": 80,
+          "heightCm": 150,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "120 x 180 cm (Standart Salon / Oturma)",
+          "widthCm": 120,
+          "heightCm": 180,
+          "priceMultiplier": 1.8
+        },
+        {
+          "label": "160 x 230 cm (Geniş Salon / Yemek)",
+          "widthCm": 160,
+          "heightCm": 230,
+          "priceMultiplier": 3
+        },
+        {
+          "label": "200 x 290 cm (Büyük Süit)",
+          "widthCm": 200,
+          "heightCm": 290,
+          "priceMultiplier": 4.8
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-chenille",
+          "name": "Kadife Şönil Doku",
+          "description": "İpeksi yumuşaklık, üstün detay netliği, tüy dökmeyen yapı.",
+          "extraCost": 0
+        },
+        {
+          "id": "mat-cotton",
+          "name": "Organik Pamuk Düz Dokuma",
+          "description": "Nefes alan, hafif, doğal el işçiliği hissi veren dokuma.",
+          "extraCost": 120
+        },
+        {
+          "id": "mat-plush",
+          "name": "Mikrofiber Bulut Peluş",
+          "description": "12mm hav yüksekliği, ekstra dolgulu ve sıcak zemin konforu.",
+          "extraCost": 240
+        }
+      ],
+      "edgeFinishes": [
+        {
+          "id": "edge-fringe",
+          "name": "El Örmesi Ekru Saçaklı Kenar",
+          "extraCost": 60
+        },
+        {
+          "id": "edge-overlock",
+          "name": "Güçlendirilmiş Sık Dokuma Overlok",
+          "extraCost": 0
+        },
+        {
+          "id": "edge-folded",
+          "name": "Katlamalı Gizli Dikiş Kenar",
+          "extraCost": 40
+        }
+      ]
+    },
+    {
+      "id": "prod-mug-01",
+      "name": "Artisan Özel Baskılı Seramik Kupa",
+      "slug": "ceramic-artisan-coffee-mug",
+      "category": "mug",
+      "tagline": "360° Silindirik Baskı & Bulaşık Makinesinde Yıkanabilir",
+      "description": "AAA kalite parlak porselen sırı ile kaplı, canlı renklere sahip ergonomik kupa. Mikrodalga ve bulaşık makinesinde solmayan kalıcı baskı.",
+      "basePrice": 180,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/mug-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 20,
+      "printHeightCm": 9,
+      "minDpi": 300,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "Standart 330 ml (11 oz)",
+          "widthCm": 20,
+          "heightCm": 9,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "Jumbo Latte 450 ml (15 oz)",
+          "widthCm": 22,
+          "heightCm": 11,
+          "priceMultiplier": 1.35
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-glossy",
+          "name": "Parlak Beyaz Seramik Sır",
+          "description": "Işıltılı seramik parlaklığı ve canlı renk patlaması.",
+          "extraCost": 0
+        },
+        {
+          "id": "mat-matte",
+          "name": "Mat Saten Soft-Touch",
+          "description": "Işık yansıtmayan, ipeksi dokunuşlu lüks mat yüzey.",
+          "extraCost": 35
+        },
+        {
+          "id": "mat-magic",
+          "name": "Sihirli Isıya Duyarlı Yüzey",
+          "description": "Soğukken siyah, sıcak içecekle tasarımı ortaya çıkarır.",
+          "extraCost": 75
+        }
+      ]
+    },
+    {
+      "id": "prod-doormat-01",
+      "name": "Dayanıklı Kapı Önü Giriş Paspası",
+      "slug": "weatherproof-welcome-doormat",
+      "category": "doormat",
+      "tagline": "Doğal Hindistan Cevizi Lifi & Ağır Hizmet Kauçuk Taban",
+      "description": "Dış ve iç mekan girişleri için tozu, çamuru ve nemi hapseden doğal lifli doku. Ağır kauçuk çerçevesi sayesinde kaymaz ve rüzgardan uçmaz.",
+      "basePrice": 320,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/doormat-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 60,
+      "printHeightCm": 40,
+      "minDpi": 150,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "40 x 60 cm (Daire Kapısı Standart)",
+          "widthCm": 40,
+          "heightCm": 60,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "50 x 80 cm (Villa / Geniş Giriş)",
+          "widthCm": 50,
+          "heightCm": 80,
+          "priceMultiplier": 1.6
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-coir",
+          "name": "Doğal Hindistan Cevizi Lifi",
+          "description": "Pürüzlü rustik lif dokusu, üstün ayakkabı temizleme gücü.",
+          "extraCost": 45
+        },
+        {
+          "id": "mat-nylon",
+          "name": "Alçak Profilli Naylon Kadife",
+          "description": "Kapı altından rahatça geçer, fotoğraf baskısı çok nettir.",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": "prod-canvas-01",
+      "name": "Müze Kalitesinde Gergi Kanvas Tablo",
+      "slug": "museum-grade-stretched-canvas",
+      "category": "canvas",
+      "tagline": "Müze Kalitesinde Pamuklu Kanvas & Çam Ahşap Şasi",
+      "description": "380g fırınlanmış çam ağacına el ile gerilen %100 pamuklu kanvas kumaş. UV dayanımlı pigment mürekkepler ile 50 yılı aşkın solmama garantisi.",
+      "basePrice": 450,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 50,
+      "printHeightCm": 70,
+      "minDpi": 240,
+      "isFeatured": false,
+      "dimensions": [
+        {
+          "label": "30 x 40 cm (Masa / Küçük Duvar)",
+          "widthCm": 30,
+          "heightCm": 40,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "50 x 70 cm (Salon Odak Parçası)",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1.85
+        },
+        {
+          "label": "70 x 100 cm (Galeri Büyük Boyut)",
+          "widthCm": 70,
+          "heightCm": 100,
+          "priceMultiplier": 3.2
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-canvas-standard",
+          "name": "Pamuklu Mat Arşiv Kanvası",
+          "description": "Parlama yapmayan doğal müze standardı doku.",
+          "extraCost": 0
+        },
+        {
+          "id": "mat-canvas-gloss",
+          "name": "Vernikli Parlak Koruma Katmanı",
+          "description": "Derinlik katan sıvı vernik koruması ve parlaklık.",
+          "extraCost": 80
+        }
+      ]
+    },
+    {
+      "id": "prod-pillow-01",
+      "name": "Özel Tasarım Dekoratif Kırlent",
+      "slug": "custom-printed-throw-pillow",
+      "category": "pillow",
+      "tagline": "İpeksi Kadife Tuşe & Çift Taraflı Canlı Baskı",
+      "description": "Gizli fermuarlı, çift taraflı yüksek kaliteli dijital baskılı dekoratif yastık kılıfı. Antibakteriyel silikon elyaf iç dolgusu dahildir.",
+      "basePrice": 240,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/pillow-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 45,
+      "printHeightCm": 45,
+      "minDpi": 150,
+      "isFeatured": false,
+      "dimensions": [
+        {
+          "label": "45 x 45 cm (Standart Kanepe Yastığı)",
+          "widthCm": 45,
+          "heightCm": 45,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "50 x 50 cm (Geniş Berjer / Yatak)",
+          "widthCm": 50,
+          "heightCm": 50,
+          "priceMultiplier": 1.3
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-pillow-velvet",
+          "name": "Hollanda Soft Kadife",
+          "description": "Ekstra yumuşak, parlak ve lüks dokunma hissi.",
+          "extraCost": 40
+        },
+        {
+          "id": "mat-pillow-linen",
+          "name": "Doğal Dokuma Keten",
+          "description": "Skandinav boho stilinde rustik keten örgü.",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": "prod-carpet-art-01",
+      "name": "Lacivert Paspartulu ve Turkuaz Tezhip Bordürlü Hilye-i Şerif Hat Sanatı Tablosu",
+      "slug": "lacivert-paspartu-turkuaz-tezhip-hilye-i-serif",
+      "category": "carpet_art",
+      "tagline": "Geleneksel Sanat ile Jakarlı Dokuma & Altın Varak Çerçeveli Lüks",
+      "description": "ASANAT Konya tesislerimizde jakarlı halı dokuma tezgahlarında dokunan, 300 DPI ultra detay netliğinde lacivert ve turkuaz tezhip bordürlü Hilye-i Şerif hat sanatı tablosu. Masif ahşap çerçeveli.",
+      "basePrice": 850,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product1.png",
+      "lifestyleImageUrl": "/images/asanat/product1.png",
+      "printWidthCm": 60,
+      "printHeightCm": 90,
+      "minDpi": 300,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "50 x 70 cm (Standart Salon)",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "70 x 100 cm (Büyük Makam / Salon)",
+          "widthCm": 70,
+          "heightCm": 100,
+          "priceMultiplier": 1.6
+        },
+        {
+          "label": "90 x 130 cm (Anıtsal Galeri Boy)",
+          "widthCm": 90,
+          "heightCm": 130,
+          "priceMultiplier": 2.5
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-carpet-silk",
+          "name": "İpek Tuşeli Jakarlı Dokuma",
+          "description": "Işıkta renk değiştiren asil ve parlak yüzey.",
+          "extraCost": 150
+        },
+        {
+          "id": "mat-carpet-chenille",
+          "name": "Mat Kadife Şönil Dokuma",
+          "description": "Göz almayan, yüksek netlikte zemin.",
+          "extraCost": 0
+        }
+      ],
+      "edgeFinishes": [
+        {
+          "id": "frame-gold",
+          "name": "Altın Varaklı Klasik Çerçeve",
+          "extraCost": 180
+        },
+        {
+          "id": "frame-walnut",
+          "name": "Ceviz Ağacı Rustik Çerçeve",
+          "extraCost": 140
+        },
+        {
+          "id": "frame-minimal-black",
+          "name": "Minimalist Mat Siyah Çerçeve",
+          "extraCost": 100
+        }
+      ]
+    },
+    {
+      "id": "prod-carpet-art-02",
+      "name": "Turkuaz Paspartulu ve Tezhip Bordürlü Hilye-i Şerif Hat Sanatı Tablosu",
+      "slug": "turkuaz-paspartu-tezhip-hilye-i-serif",
+      "category": "carpet_art",
+      "tagline": "Özel Turkuaz Motifli İpek Dokuma Hat Sanatı",
+      "description": "Solmayan çevre dostu pigmentler ve jakarlı dokuma teknolojisiyle hazırlanan Hilye-i Şerif tablosu.",
+      "basePrice": 850,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product2.png",
+      "lifestyleImageUrl": "/images/asanat/product2.png",
+      "printWidthCm": 60,
+      "printHeightCm": 90,
+      "minDpi": 300,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "50 x 70 cm (Standart Salon)",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "70 x 100 cm (Büyük Makam / Salon)",
+          "widthCm": 70,
+          "heightCm": 100,
+          "priceMultiplier": 1.6
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-carpet-silk",
+          "name": "İpek Tuşeli Jakarlı Dokuma",
+          "description": "Işıkta renk değiştiren asil ve parlak yüzey.",
+          "extraCost": 150
+        },
+        {
+          "id": "mat-carpet-chenille",
+          "name": "Mat Kadife Şönil Dokuma",
+          "description": "Göz almayan zemin.",
+          "extraCost": 0
+        }
+      ],
+      "edgeFinishes": [
+        {
+          "id": "frame-gold",
+          "name": "Altın Varaklı Klasik Çerçeve",
+          "extraCost": 180
+        }
+      ]
+    },
+    {
+      "id": "prod-carpet-art-03",
+      "name": "Lacivert Paspartulu ve Altın Tezhip Bordürlü Fatiha Suresi Hat Sanatı Tablosu",
+      "slug": "lacivert-altin-tezhip-fatiha-suresi",
+      "category": "carpet_art",
+      "tagline": "Altın Yaldızlı Fatiha Suresi Dokuma Halı Tablo",
+      "description": "ASANAT özel koleksiyonu, altın ışıltılı tezhip desenleri ile Fatiha Suresi jakarlı dokuma tablo.",
+      "basePrice": 890,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product3.png",
+      "lifestyleImageUrl": "/images/asanat/product3.png",
+      "printWidthCm": 60,
+      "printHeightCm": 90,
+      "minDpi": 300,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "50 x 70 cm (Standart Salon)",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "70 x 100 cm (Büyük Makam)",
+          "widthCm": 70,
+          "heightCm": 100,
+          "priceMultiplier": 1.6
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-carpet-silk",
+          "name": "İpek Tuşeli Jakarlı Dokuma",
+          "description": "Lüks dokuma yüzeyi.",
+          "extraCost": 150
+        }
+      ],
+      "edgeFinishes": [
+        {
+          "id": "frame-gold",
+          "name": "Altın Varaklı Klasik Çerçeve",
+          "extraCost": 180
+        }
+      ]
+    },
+    {
+      "id": "prod-carpet-art-04",
+      "name": "Bordo Paspartulu ve Tezhip Bordürlü Hilye-i Şerif Hat Sanatı Tablosu",
+      "slug": "bordo-paspartu-tezhip-hilye-i-serif",
+      "category": "carpet_art",
+      "tagline": "Asil Bordo ve Zengin Tezhip Dokuması",
+      "description": "Derin bordo paspartulu, zengin altın tezhip desenli geleneksel Hilye-i Şerif tablosu.",
+      "basePrice": 850,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product4.png",
+      "lifestyleImageUrl": "/images/asanat/product4.png",
+      "printWidthCm": 60,
+      "printHeightCm": 90,
+      "minDpi": 300,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "50 x 70 cm (Standart)",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "70 x 100 cm (Büyük)",
+          "widthCm": 70,
+          "heightCm": 100,
+          "priceMultiplier": 1.6
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-carpet-silk",
+          "name": "İpek Tuşeli Jakarlı Dokuma",
+          "description": "Lüks ipeksi dokunuş.",
+          "extraCost": 150
+        }
+      ]
+    },
+    {
+      "id": "prod-carpet-art-05",
+      "name": "Yeşil Paspartulu ve Tezhip Bordürlü Hilye-i Şerif Hat Sanatı Tablosu",
+      "slug": "yesil-paspartu-tezhip-hilye-i-serif",
+      "category": "carpet_art",
+      "tagline": "Zümrüt Yeşil Paspartulu Klasik Dokuma Tablo",
+      "description": "Manevi huzur veren zümrüt yeşil zemin üzerine altın tezhip işlemeleri ve Hilye-i Şerif hat sanatı.",
+      "basePrice": 850,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product5.png",
+      "lifestyleImageUrl": "/images/asanat/product5.png",
+      "printWidthCm": 60,
+      "printHeightCm": 90,
+      "minDpi": 300,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "50 x 70 cm (Standart)",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "70 x 100 cm (Büyük)",
+          "widthCm": 70,
+          "heightCm": 100,
+          "priceMultiplier": 1.6
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-carpet-silk",
+          "name": "İpek Tuşeli Jakarlı Dokuma",
+          "description": "Lüks ipeksi dokunuş.",
+          "extraCost": 150
+        }
+      ]
+    },
+    {
+      "id": "prod-carpet-art-06",
+      "name": "Yeşil Paspartulu ve Altın Tezhip Bordürlü Fatiha Suresi Hat Sanatı Tablosu",
+      "slug": "yesil-altin-tezhip-fatiha-suresi",
+      "category": "carpet_art",
+      "tagline": "Huzur Veren Zümrüt Yeşili Fatiha Suresi Tablosu",
+      "description": "Özel halı dokuma kumaş üzerine yüksek çözünürlüklü Fatiha Suresi ve altın varak motifleri.",
+      "basePrice": 890,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product6.png",
+      "lifestyleImageUrl": "/images/asanat/product6.png",
+      "printWidthCm": 60,
+      "printHeightCm": 90,
+      "minDpi": 300,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "50 x 70 cm (Standart)",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "70 x 100 cm (Büyük)",
+          "widthCm": 70,
+          "heightCm": 100,
+          "priceMultiplier": 1.6
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-carpet-silk",
+          "name": "İpek Tuşeli Jakarlı Dokuma",
+          "description": "Lüks ipeksi dokunuş.",
+          "extraCost": 150
+        }
+      ]
+    },
+    {
+      "id": "prod-car-mat-01",
+      "name": "Kişiye Özel Nakışlı & Baskılı Araç Paspası",
+      "slug": "kisiye-ozel-arac-paspasi",
+      "category": "car_mat",
+      "tagline": "Aracınıza Özel Birebir Kalıp & Dayanıklı Deri / Halı",
+      "description": "Tüm marka ve model binek araçlar için birebir lazer kesim, topuk koruyuculu, su geçirmez kaymaz tabanlı, özel logo veya isim işlemeli 4 parça araç paspası seti.",
+      "basePrice": 590,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/doormat-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 70,
+      "printHeightCm": 50,
+      "minDpi": 150,
+      "isFeatured": true,
+      "dimensions": [
+        {
+          "label": "4 Parça Standart Binek Set (Ön + Arka)",
+          "widthCm": 70,
+          "heightCm": 50,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "5 Parça SUV & Crossover Set (Şaft Dahil)",
+          "widthCm": 75,
+          "heightCm": 55,
+          "priceMultiplier": 1.3
+        },
+        {
+          "label": "Bagaj Havuzu İlave Tam Set",
+          "widthCm": 100,
+          "heightCm": 80,
+          "priceMultiplier": 1.9
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-carmat-velour",
+          "name": "Premium Kadife Otomotiv Halısı (800g/m²)",
+          "description": "Orijinal OEM kalitesinde kalın ve tok halı.",
+          "extraCost": 80
+        },
+        {
+          "id": "mat-carmat-leather",
+          "name": "Elmas Dikişli Eko Deri",
+          "description": "Silinebilir, su geçirmez, lüks elmas dikiş dokusu.",
+          "extraCost": 140
+        }
+      ],
+      "edgeFinishes": [
+        {
+          "id": "edge-carmat-red",
+          "name": "Sportif Kırmızı Deri Biyeli Kenar",
+          "extraCost": 40
+        },
+        {
+          "id": "edge-carmat-black",
+          "name": "Klasik Siyah Nubuk Biyeli Kenar",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": "prod-school-01",
+      "name": "Eğitici Okul Oyun Halısı & Seksek Pisti",
+      "slug": "egitici-okul-oyun-halisi",
+      "category": "school_mat",
+      "tagline": "Anaokulu ve İlkokullar İçin Antibakteriyel & Kaymaz Taban",
+      "description": "Çocukların güvenle oynayabileceği, leke tutmayan, çamaşır makinesinde yıkanabilir, canlı renkli eğitici seksek ve trafik pisti okul zemin halısı.",
+      "basePrice": 490,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/rug-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 100,
+      "printHeightCm": 150,
+      "minDpi": 150,
+      "isFeatured": false,
+      "dimensions": [
+        {
+          "label": "100 x 150 cm (Sınıf / Aktivite Köşesi)",
+          "widthCm": 100,
+          "heightCm": 150,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "150 x 200 cm (Geniş Oyun Alanı)",
+          "widthCm": 150,
+          "heightCm": 200,
+          "priceMultiplier": 1.8
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-school-washable",
+          "name": "Antibakteriyel Şönil Dokuma",
+          "description": "Yumuşak ve toz tutmaz yüzey.",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": "prod-protocol-01",
+      "name": "Kurumsal Protokol, Fuar & Tören Kırmızı Halısı",
+      "slug": "protokol-fuar-toren-halisi",
+      "category": "protocol_rug",
+      "tagline": "Giriş Protokolleri, Fuarlar ve Davetler İçin Prestij Halısı",
+      "description": "Alev geciktirici ve leke tutmaz özel ipliklerden dokunan, rulo halinde serilen, tören ve prestij alanları için lüks kırmızı protokol yürüyüş halısı.",
+      "basePrice": 750,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/rug-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 100,
+      "printHeightCm": 300,
+      "minDpi": 150,
+      "isFeatured": false,
+      "dimensions": [
+        {
+          "label": "100 x 300 cm (Protokol Yolluk)",
+          "widthCm": 100,
+          "heightCm": 300,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "120 x 500 cm (Fuar Giriş Yolu)",
+          "widthCm": 120,
+          "heightCm": 500,
+          "priceMultiplier": 1.9
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-protocol-felt",
+          "name": "Jel Kaymaz Tabanlı Protokol Dokuma",
+          "description": "Kaymayan sağlam taban.",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": "prod-promo-01",
+      "name": "Özel Logo Baskılı Kanvas Bez Çanta & Masaüstü Sümen",
+      "slug": "baskili-bez-canta-sumen",
+      "category": "promo",
+      "tagline": "Kurumsal Tanıtım ve Etkinlikler İçin Dayanıklı Kanvas",
+      "description": "%100 doğal pamuk kumaştan imal edilen, yüksek çözünürlüklü dijital ve transfer logo baskılı, dayanıklı kurumsal promosyon bez çanta ve sümen takımı.",
+      "basePrice": 120,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
+      "lifestyleImageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85",
+      "printWidthCm": 35,
+      "printHeightCm": 40,
+      "minDpi": 200,
+      "isFeatured": false,
+      "dimensions": [
+        {
+          "label": "35 x 40 cm Standart Omuz Çantası",
+          "widthCm": 35,
+          "heightCm": 40,
+          "priceMultiplier": 1
+        },
+        {
+          "label": "45 x 70 cm Masaüstü Deri/Kumaş Sümen",
+          "widthCm": 45,
+          "heightCm": 70,
+          "priceMultiplier": 1.8
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-promo-cotton",
+          "name": "%100 Ham Pamuk Gabardin",
+          "description": "Doğal ekolojik kumaş.",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": "prod-dealer-01",
+      "name": "ASANAT Bayi Teşhir Standı & 12 Parça Dokuma Halı Numune Seti",
+      "slug": "bayi-teshir-standi-numune-seti",
+      "category": "carpet_art",
+      "tagline": "Sadece Yetkili ASANAT Bayilerine Özel Mağaza Teşhir Standı",
+      "description": "Mağaza içi müşteri sunumlarında kullanılmak üzere tasarlanan, altın varaklı ve masif ceviz çerçeveli 12 farklı jakarlı dokuma kumaş ve saçak numunesini içeren profesyonel ahşap döner stand.",
+      "basePrice": 4200,
+      "dealerPrice": 2450,
+      "isDealerOnly": true,
+      "minOrderQuantity": 1,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product1.png",
+      "lifestyleImageUrl": "/images/asanat/slider1.png",
+      "printWidthCm": 60,
+      "printHeightCm": 90,
+      "minDpi": 300,
+      "isFeatured": false,
+      "dimensions": [
+        {
+          "label": "Standart Döner Teşhir Standı (12 Numune Dahil)",
+          "widthCm": 60,
+          "heightCm": 180,
+          "priceMultiplier": 1
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-wood-stand",
+          "name": "Masif Kayın Ağacı Stand & İpek Numuneler",
+          "description": "Dayanıklı ahşap gövde.",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": "prod-dealer-02",
+      "name": "Toptan Jakarlı Halı Tablo Koli Paketi (10 Adet Karışık Koleksiyon)",
+      "slug": "toptan-jakarli-hali-tablo-10lu-koli",
+      "category": "carpet_art",
+      "tagline": "En Çok Satan Hilye-i Şerif ve Fatiha Modellerinde 10’lu Toptan Bayi Paketi",
+      "description": "Yetkili bayilerimiz için özel toptan iskonto ile sunulan, koruyucu mukavva kutularda hazır 10 adet 50x70 cm altın varak çerçeveli halı tablo toptan sevk kolisidir.",
+      "basePrice": 8500,
+      "dealerPrice": 4900,
+      "isDealerOnly": true,
+      "minOrderQuantity": 1,
+      "currency": "TRY",
+      "mockupTemplateUrl": "/mockups/canvas-template.svg",
+      "thumbnailUrl": "/images/asanat/product2.png",
+      "lifestyleImageUrl": "/images/asanat/product3.png",
+      "printWidthCm": 50,
+      "printHeightCm": 70,
+      "minDpi": 300,
+      "isFeatured": false,
+      "dimensions": [
+        {
+          "label": "10 Adet 50 x 70 cm Karışık Seri Koli",
+          "widthCm": 50,
+          "heightCm": 70,
+          "priceMultiplier": 1
+        }
+      ],
+      "materials": [
+        {
+          "id": "mat-dealer-silk-bulk",
+          "name": "İpek Tuşeli Jakarlı Dokuma & Varak Çerçeve",
+          "description": "Birinci sınıf hazır vitrin koleksiyonu.",
+          "extraCost": 0
+        }
+      ]
+    }
+  ],
+  "dealers": [
+    {
+      "id": "dlr-01",
+      "dealerCode": "BAYI-42001",
+      "companyName": "Konya Saray Halı & Mobilya A.Ş.",
+      "contactPerson": "Mehmet Çetinkaya",
+      "city": "Konya",
+      "discountRate": 0.35,
+      "status": "active"
+    },
+    {
+      "id": "dlr-02",
+      "dealerCode": "BAYI-34015",
+      "companyName": "İstanbul Boğaziçi Mimarlık & Dekorasyon",
+      "contactPerson": "Selin Aksoy",
+      "city": "İstanbul",
+      "discountRate": 0.3,
+      "status": "active"
+    },
+    {
+      "id": "dlr-03",
+      "dealerCode": "BAYI-06012",
+      "companyName": "Ankara Çankaya Prestij Tasarım",
+      "contactPerson": "Murat Güven",
+      "city": "Ankara",
+      "discountRate": 0.25,
+      "status": "active"
+    }
+  ],
+  "schema": {
+    "available": true,
+    "length": 6148,
+    "sha256": "53cac3e9de03b0027c07483761b3050d91dea23b5089ef99e23227b543694a9e"
+  }
+}

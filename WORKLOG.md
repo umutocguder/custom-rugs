@@ -1,5 +1,32 @@
 # Custom Rugs Worklog & AI Context Handoff
 
+### [2026-10-03 00:33] Zorunlu Otonom Backend ve Veri Yedekleme Standardı Uygulaması
+- **Görev ve Amaç**:
+  - Global kural standardı (Madde 17) uyarınca halı/merchandise ürün kataloğu, toptan bayi hesapları ve Supabase veritabanı şemasının otonom yedekleme altyapısının kurulması.
+  - Sistemin kullanıcı müdahalesi olmadan derleme öncesi (`prebuild`), test öncesi ve betik tetikleyicisiyle otomatik snapshot oluşturması.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Yedekleme Servisi (`src/lib/backupService.js`)**:
+     - `createRugBackup()`, `verifyRugBackupIntegrity()`, `restoreRugFromBackup()` fonksiyonları eklendi.
+     - SHA-256 bütünlük kontrolü ve `custom_rugs_checksums.json` denetim kaydı oluşturuldu (maks. 30 kayıt döngüsü).
+     - Zaman damgalı anlık görüntüler (`custom_rugs_backup_*.json`) ve `custom_rugs_latest_backup.json` üretimi sağlandı.
+  2. **Otomasyon Betiği ve Kanca (`scripts/backupRugData.mjs`)**:
+     - `npm run backup` ve `prebuild` hook'ları ile Next.js derlemesi öncesinde otomatik veri yedekleme sağlandı.
+  3. **Git ve Dizin Hijyeni (`.gitignore`)**:
+     - Zaman damgalı yedekler `.gitignore`'a eklendi; en güncel yedek ve denetim logu repoda güvenceye alındı.
+  4. **Otomatik Testler (`tests/backup.test.js`)**:
+     - Snapshot üretimi, SHA-256 doğrulama, bütünlük kontrolü ve yedekten geri yükleme testleri yazıldı.
+- **Etkilenen Dosyalar**:
+  - [src/lib/backupService.js](file:///Users/umut/mycodespaces/custom-rugs/src/lib/backupService.js)
+  - [scripts/backupRugData.mjs](file:///Users/umut/mycodespaces/custom-rugs/scripts/backupRugData.mjs)
+  - [tests/backup.test.js](file:///Users/umut/mycodespaces/custom-rugs/tests/backup.test.js)
+  - [package.json](file:///Users/umut/mycodespaces/custom-rugs/package.json)
+  - [.gitignore](file:///Users/umut/mycodespaces/custom-rugs/.gitignore)
+- **Mevcut Durum ve Doğrulama**:
+  - `npm test`: 17/17 birim testi %100 BAŞARILI.
+  - Yedekleme bütünlüğü ve SHA-256 hash doğrulaması teyit edildi.
+
+---
+
 ### [2026-09-05 12:47] Project Initialization & Blueprint Setup
 - **Task & Goal**: Initialize project blueprint following the mandatory 5-file standard, setup Git repository, configure 11hopem branding, and prepare testing infrastructure.
 - **Decisions**: Project established in `~/mycodespaces/custom-rugs` pending user technology stack specifications.
