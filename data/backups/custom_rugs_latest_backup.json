@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "platform": "Custom Rugs & Artisan POD",
-  "timestamp": "2026-10-12T10:33:01.638Z",
+  "timestamp": "2026-10-12T10:44:38.348Z",
   "counts": {
     "products": 17,
     "dealers": 3
@@ -846,7 +846,7 @@
   ],
   "schema": {
     "available": true,
-    "length": 6148,
-    "sha256": "53cac3e9de03b0027c07483761b3050d91dea23b5089ef99e23227b543694a9e"
+    "length": 6118,
+    "sha256": "0250c435f3bce147a9ccbad30277d672b4271b8aaeba7d02788774a40d763ea3"
   }
 }
