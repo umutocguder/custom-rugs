@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             <h1 className="text-2xl font-bold text-stone-900 font-serif">
               Gizlilik ve Güvenlik Politikası
             </h1>
-            <p className="text-xs text-stone-500">11 Hopem Software Ltd. Şti.</p>
+            <p className="text-xs text-stone-500">11Hopem</p>
           </div>
         </div>
 

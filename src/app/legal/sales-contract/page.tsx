@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -35,7 +35,7 @@ export default function SalesContractPage() {
           <section>
             <h2 className="font-bold text-stone-900 text-sm">Madde 1 - Taraflar</h2>
             <p className="mt-1">
-              <strong>Satıcı:</strong> 11 Hopem Software Ltd. Şti. (&quot;11hopem&quot;)<br />
+              <strong>Satıcı:</strong> 11Hopem (&quot;11hopem&quot;)<br />
               <strong>E-Posta:</strong> umutocgdr@gmail.com<br />
               <strong>Alıcı:</strong> Platform üzerinden kişiye özel baskılı ürün siparişi veren tüketici.
             </p>

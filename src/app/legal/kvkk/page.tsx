@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -35,7 +35,7 @@ export default function KvkkPage() {
           <section>
             <h2 className="font-bold text-stone-900 text-sm">1. Veri Sorumlusunun Kimliği</h2>
             <p className="mt-1">
-              İşbu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;) uyarınca, veri sorumlusu sıfatıyla hareket eden <strong>11 Hopem Software Ltd. Şti.</strong> (&quot;Şirket&quot;) tarafından işletilen <strong>Artisan Rugs & Custom Merch</strong> platformu için hazırlanmıştır.
+              İşbu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;) uyarınca, veri sorumlusu sıfatıyla hareket eden <strong>11Hopem</strong> (&quot;Şirket&quot;) tarafından işletilen <strong>Artisan Rugs & Custom Merch</strong> platformu için hazırlanmıştır.
             </p>
           </section>
 

@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   title: 'Custom Rugs | Kişiye Özel Baskılı Halı, Kilim ve Merch Atölyesi',
   description: 'Kendi fotoğrafınızı veya özel tasarımınızı yükleyin; halı, kilim, seramik kupa, kapı paspası ve kanvas tabloya 300 DPI kalitesinde basalım. 11hopem güvencesiyle.',
   keywords: ['custom rugs', 'özel tasarım halı', 'baskılı kilim', 'kişiye özel halı', 'print on demand', 'halı tasarım stüdyosu'],
-  authors: [{ name: '11hopem Software Ltd. Şti.', url: 'https://11hopem-software.vercel.app' }],
+  authors: [{ name: '11Hopem', url: 'https://11hopem-software.vercel.app' }],
   alternates: {
     canonical: '/',
   },

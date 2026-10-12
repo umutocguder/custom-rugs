@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -249,7 +249,7 @@ export default function Footer() {
             © 2026 - ASANAT - Her Hakkı Saklıdır
           </div>
           <div className="flex items-center gap-3 text-white/80">
-            <span>Created by 11hopem (11 Hopem Software Ltd. Şti.)</span>
+            <span>Created by 11Hopem</span>
             <span className="text-white/40">•</span>
             <Link
               href="/admin"

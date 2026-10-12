@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "description": "Custom printed rugs, mugs and merchandise print-on-demand e-commerce platform",
-  "author": "11hopem (11 Hopem Software Ltd. Şti.) <umutocgdr@gmail.com>",
+  "author": "11Hopem <umutocgdr@gmail.com>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

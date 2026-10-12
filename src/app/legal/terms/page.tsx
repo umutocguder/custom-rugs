@@ -1,5 +1,5 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
@@ -27,7 +27,7 @@ export default function TermsPage() {
             <h1 className="text-2xl font-bold text-stone-900 font-serif">
               Kullanım Koşulları & Yasal Künye
             </h1>
-            <p className="text-xs text-stone-500">11 Hopem Software Ltd. Şti.</p>
+            <p className="text-xs text-stone-500">11Hopem</p>
           </div>
         </div>
 
@@ -39,7 +39,7 @@ export default function TermsPage() {
 
           <h3 className="font-bold text-stone-900">Şirket Künyesi</h3>
           <p>
-            <strong>Ünvan:</strong> 11 Hopem Software Ltd. Şti.<br />
+            <strong>Ünvan:</strong> 11Hopem<br />
             <strong>Yetkili / İletişim:</strong> Umut Öçgüder &lt;umutocgdr@gmail.com&gt;<br />
             <strong>Hizmet:</strong> Web Yazılım, E-Ticaret ve Dijital Baskı Teknolojileri
           </p>

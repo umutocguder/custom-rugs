@@ -12,8 +12,8 @@ This document defines the architecture, standards, and rules for the **Custom Ru
 ## 2. Mandatory Rules & Standards
 1. **Code Language: 100% English**: Variable names, function names, classes, interfaces, types, database schemas, code comments, docstrings, and commit messages MUST ALWAYS BE IN ENGLISH. User interface text may be in Turkish or multilingual.
 2. **Created by 11hopem & Legal Compliance (Madde 9)**:
-   - All source code files must include the standard `Created by 11hopem (11 Hopem Software Ltd. Şti.)` copyright header.
-   - Package metadata must define author: `11hopem (11 Hopem Software Ltd. Şti.) <umutocgdr@gmail.com>`.
+   - All source code files must include the standard `Created by 11Hopem` copyright header.
+   - Package metadata must define author: `11Hopem <umutocgdr@gmail.com>`.
 3. **Automated Testing (Madde 8)**:
    - Zero untested code. Automated unit/integration tests must be maintained in `tests/` and pass 100% before commits.
 4. **Vercel & Git CI/CD (Madde 10)**:
