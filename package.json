@@ -12,7 +12,7 @@
     "lint": "next lint",
     "backup": "node scripts/backupRugData.mjs",
     "prebuild": "node scripts/backupRugData.mjs",
-    "test": "node --test 'tests/**/*.test.js'"
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
