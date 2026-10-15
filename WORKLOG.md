@@ -346,3 +346,10 @@
 - **Görev ve Amaç**: Chrome sekmesinde özgün Custom Rugs logosunun görüntülenmesi için `public/favicon.ico`, `public/og-image.png`, `public/robots.txt` ve `public/sitemap.xml` dosyaları oluşturuldu; `layout.tsx` içerisine metadata icons, Open Graph, Twitter Card ve Schema.org Store JSON-LD entegre edildi.
 - **Doğrulama**: 14 adet test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: `public/favicon.ico`, `public/og-image.png`, `public/robots.txt`, `public/sitemap.xml`, `src/app/layout.tsx`, `WORKLOG.md`.
+
+---
+
+## 2026-10-15 15:43 - Vercel Canlı Yayını Duraklatıldı (Ödeme Bekleniyor)
+- **Görev ve Amaç**: Müşteri ödeme yapmadığı için Vercel üzerinde `asanar` projesinin canlı trafiği duraklatıldı (`vercel project pause asanar`).
+- **Doğrulama**: `asanat.vercel.app`, `asanar.vercel.app` ve `custom-rugs.vercel.app` alan adları test edildi; hepsi HTTP 503 (`DEPLOYMENT_PAUSED`) döndürerek ziyaretçi erişimine tamamen kapatıldı.
+
