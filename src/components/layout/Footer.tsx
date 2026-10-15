@@ -249,7 +249,17 @@ export default function Footer() {
             © 2026 - ASANAT - Her Hakkı Saklıdır
           </div>
           <div className="flex items-center gap-3 text-white/80">
-            <span>Created by 11Hopem</span>
+            <span>
+              Created by{" "}
+              <a
+                href="https://11hopem.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white transition-colors"
+              >
+                11Hopem
+              </a>
+            </span>
             <span className="text-white/40">•</span>
             <Link
               href="/admin"
