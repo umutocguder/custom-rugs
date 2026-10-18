@@ -353,3 +353,9 @@
 - **Görev ve Amaç**: Müşteri ödeme yapmadığı için Vercel üzerinde `asanar` projesinin canlı trafiği duraklatıldı (`vercel project pause asanar`).
 - **Doğrulama**: `asanat.vercel.app`, `asanar.vercel.app` ve `custom-rugs.vercel.app` alan adları test edildi; hepsi HTTP 503 (`DEPLOYMENT_PAUSED`) döndürerek ziyaretçi erişimine tamamen kapatıldı.
 
+---
+
+## 2026-10-18 22:58 - Vercel Canlı Yayını Tekrar Aktif Edildi
+- **Görev ve Amaç**: Kullanıcı talebi üzerine Vercel üzerindeki `asanar` projesinin canlı trafiği tekrar açıldı (`vercel project resume asanar`).
+- **Doğrulama**: `asanat.vercel.app`, `asanar.vercel.app` ve `custom-rugs.vercel.app` alan adları test edildi; hepsi HTTP 200 OK ile sorunsuz erişilebilir durumda.
+
