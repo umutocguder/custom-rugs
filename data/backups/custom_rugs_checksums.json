@@ -1,5 +1,14 @@
 [
   {
+    "timestamp": "2026-10-28T17:59:25.444Z",
+    "productsCount": 17,
+    "dealersCount": 3,
+    "sha256": "6452f3dd2b08e30da8994b649d8d6c6df07600b01b6733d728e198487dc2ffce",
+    "fileSize": 29387,
+    "backupFile": "custom_rugs_backup_2026-10-28T17-59-25-443Z.json",
+    "latestBackupFile": "custom_rugs_latest_backup.json"
+  },
+  {
     "timestamp": "2026-10-19T01:51:57.139Z",
     "productsCount": 17,
     "dealersCount": 3,
