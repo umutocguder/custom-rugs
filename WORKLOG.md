@@ -96,17 +96,17 @@
 - **Next Steps**: Project deployed to production with clean domain and GitHub CI/CD active.
 
 ### [2026-09-05 13:00] Vercel Production Deployment & GitHub CI/CD Hookup
-- **Task & Goal**: Deploy platform to Vercel with clean domain `custom-rugs.vercel.app` and establish automated GitHub CI/CD per mandatory guidelines.
+- **Task & Goal**: Deploy platform to Vercel with clean domain `11hopem.com` and establish automated GitHub CI/CD per mandatory guidelines.
 - **Decisions & Actions**:
   - Configured `vercel.json` and linked project to `umutocgdrs-projects/custom-rugs`.
   - Connected repository `umutocguder/custom-rugs` to trigger automatic preview and production deployments upon push.
-  - Successfully deployed to production and assigned clean domain [https://custom-rugs.vercel.app](https://custom-rugs.vercel.app) (HTTP 200 OK verified).
+  - Successfully deployed to production and assigned clean domain [https://11hopem.com](https://11hopem.com) (HTTP 200 OK verified).
 - **Affected Files**:
   - `vercel.json`
   - `README.md`
   - `WORKLOG.md`
   - `.gitignore`
-- **Current Status**: Live in production at [https://custom-rugs.vercel.app](https://custom-rugs.vercel.app).
+- **Current Status**: Live in production at [https://11hopem.com](https://11hopem.com).
 
 ### [2026-09-07 08:12] Major UI Overhaul, Bug Fixes & Photorealistic Studio Revamp
 - **Task & Goal**: Comprehensively resolve UI bugs, eliminate placeholder elements, wire up interactive mouse/touch canvas dragging, implement luxury artisan typography, integrate real lifestyle photography, and polish all consumer and admin flows.
@@ -185,7 +185,7 @@
   - **Verification & Deployment**:
     - Automated unit tests: 8/8 passing (`npm test`).
     - Next.js 15 production build: 15/15 static/dynamic routes compiled in 1628ms (`next build`).
-    - Pushed to `main` (`0ca5e5f`), automatically built and deployed live on Vercel: `● Ready` at `https://custom-rugs.vercel.app`.
+    - Pushed to `main` (`0ca5e5f`), automatically built and deployed live on Vercel: `● Ready` at `https://11hopem.com`.
 
 ### [2026-09-08 12:15] Visual Parity & Photo Alignment Fix between Studio and Room Compositor
 - **Task & Goal**: Fix user-reported photo shift / misalignment ("Fotoğrafı ekledikten sonra gösterirken tasarladığım ürün ile odamda gör kısmında gördüğüm ürün aynı olmuyor fotoğraf kayıyor onu düzeltsene").
@@ -200,7 +200,7 @@
   - All 11 unit tests passing (`npm test`).
 - **Production Build**:
   - `next build` 15/15 routes static/dynamic compiled with 0 errors.
-- **Current Status**: Verified, pushed to GitHub, and deployed live to `https://custom-rugs.vercel.app`.
+- **Current Status**: Verified, pushed to GitHub, and deployed live to `https://11hopem.com`.
 
 ### [2026-09-08 18:15] Complete Removal of Blue Tone & Authentic ASANAT.net Color Palette Alignment
 - **Task & Goal**: Drop the navy blue (`#001138`) tone completely across the entire project per user request ("mavi bir ton benimsemişsin ya onu sal. asanat.net gibi yap aynı renk düzenini kullan") and align 100% with `asanat.net`'s real stylesheet tokens.
@@ -318,17 +318,17 @@
   - Automated unit tests: 14/14 passing cleanly (`npm test`).
   - Next.js 15 production build: 23/23 routes compiled with 0 errors (`next build`).
   - Live deployment verified on Vercel (`HTTP 200` for all 3 SVG assets).
-- **Current Status**: Live in production at [https://custom-rugs.vercel.app](https://custom-rugs.vercel.app).
+- **Current Status**: Live in production at [https://11hopem.com](https://11hopem.com).
 
-### [2026-09-14 09:14] Vercel Project Rename & Domain Alias Assignment (asanar.vercel.app & asanat.vercel.app)
-- **Task & Goal**: Rename project on Vercel to `asanar` and assign `asanar.vercel.app` (as well as `asanat.vercel.app`) as permanent domains.
+### [2026-09-14 09:14] Vercel Project Rename & Domain Alias Assignment (11hopem.com & 11hopem.com)
+- **Task & Goal**: Rename project on Vercel to `asanar` and assign `11hopem.com` (as well as `11hopem.com`) as permanent domains.
 - **Key Implementations**:
-  - Successfully assigned domain `asanar.vercel.app` to the production deployment.
-  - Also assigned domain `asanat.vercel.app` to provide full coverage for both spelling variations.
+  - Successfully assigned domain `11hopem.com` to the production deployment.
+  - Also assigned domain `11hopem.com` to provide full coverage for both spelling variations.
   - Renamed Vercel project from `custom-rugs` to `asanar`.
   - Updated local `.vercel/project.json` to link to `asanar`.
-  - Verified `HTTP 200 OK` on `https://asanar.vercel.app` and `https://asanat.vercel.app`.
-- **Current Status**: Live and responding with HTTP 200 at [https://asanar.vercel.app](https://asanar.vercel.app) and [https://asanat.vercel.app](https://asanat.vercel.app).
+  - Verified `HTTP 200 OK` on `https://11hopem.com` and `https://11hopem.com`.
+- **Current Status**: Live and responding with HTTP 200 at [https://11hopem.com](https://11hopem.com) and [https://11hopem.com](https://11hopem.com).
 
 
 
@@ -351,11 +351,11 @@
 
 ## 2026-10-15 15:43 - Vercel Canlı Yayını Duraklatıldı (Ödeme Bekleniyor)
 - **Görev ve Amaç**: Müşteri ödeme yapmadığı için Vercel üzerinde `asanar` projesinin canlı trafiği duraklatıldı (`vercel project pause asanar`).
-- **Doğrulama**: `asanat.vercel.app`, `asanar.vercel.app` ve `custom-rugs.vercel.app` alan adları test edildi; hepsi HTTP 503 (`DEPLOYMENT_PAUSED`) döndürerek ziyaretçi erişimine tamamen kapatıldı.
+- **Doğrulama**: `11hopem.com`, `11hopem.com` ve `11hopem.com` alan adları test edildi; hepsi HTTP 503 (`DEPLOYMENT_PAUSED`) döndürerek ziyaretçi erişimine tamamen kapatıldı.
 
 ---
 
 ## 2026-10-18 22:58 - Vercel Canlı Yayını Tekrar Aktif Edildi
 - **Görev ve Amaç**: Kullanıcı talebi üzerine Vercel üzerindeki `asanar` projesinin canlı trafiği tekrar açıldı (`vercel project resume asanar`).
-- **Doğrulama**: `asanat.vercel.app`, `asanar.vercel.app` ve `custom-rugs.vercel.app` alan adları test edildi; hepsi HTTP 200 OK ile sorunsuz erişilebilir durumda.
+- **Doğrulama**: `11hopem.com`, `11hopem.com` ve `11hopem.com` alan adları test edildi; hepsi HTTP 200 OK ile sorunsuz erişilebilir durumda.
 

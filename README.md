@@ -2,7 +2,7 @@
 
 A modern, serverless Print-on-Demand (POD) e-commerce web application specializing in custom-printed area rugs, runner kilims, ceramic mugs, entrance doormats, canvas art, and throw pillows.
 
-🌐 **Live Production:** [https://custom-rugs.vercel.app](https://custom-rugs.vercel.app)
+🌐 **Live Production:** [https://11hopem.com](https://11hopem.com)
 
 ## 🌟 Key Features
 - **Interactive Live Mockup Studio:**

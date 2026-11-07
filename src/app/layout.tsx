@@ -26,7 +26,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://custom-rugs.vercel.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://11hopem.com'),
   title: 'Custom Rugs | Kişiye Özel Baskılı Halı, Kilim ve Merch Atölyesi',
   description: 'Kendi fotoğrafınızı veya özel tasarımınızı yükleyin; halı, kilim, seramik kupa, kapı paspası ve kanvas tabloya 300 DPI kalitesinde basalım. 11hopem güvencesiyle.',
   keywords: ['custom rugs', 'özel tasarım halı', 'baskılı kilim', 'kişiye özel halı', 'print on demand', 'halı tasarım stüdyosu'],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: 'Custom Rugs Atelier',
     title: 'Custom Rugs | Kişiye Özel Baskılı Halı & Tasarım Atölyesi',
     description: 'Kişiselleştirilebilir halı, kilim, kupa ve özel tasarım print-on-demand ürünler.',
-    url: 'https://custom-rugs.vercel.app',
+    url: 'https://11hopem.com',
     images: [{ url: '/og-image.png', width: 512, height: 512, alt: 'Custom Rugs Logo' }],
     locale: 'tr_TR',
   },
@@ -73,9 +73,9 @@ export default function RootLayout({
     '@type': 'Store',
     'name': 'Custom Rugs Atelier',
     'description': 'Kişiye özel baskılı halı, kilim ve tasarım ürünleri atölyesi.',
-    'url': 'https://custom-rugs.vercel.app',
-    'logo': 'https://custom-rugs.vercel.app/favicon.svg',
-    'image': 'https://custom-rugs.vercel.app/og-image.png',
+    'url': 'https://11hopem.com',
+    'logo': 'https://11hopem.com/favicon.svg',
+    'image': 'https://11hopem.com/og-image.png',
     'priceRange': '₺₺',
   };
 
