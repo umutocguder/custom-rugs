@@ -12,7 +12,7 @@ A modern, serverless Print-on-Demand (POD) e-commerce web application specializi
   - Interactive transform tools (zoom, 360° rotation, pan, custom inscription text, filter presets).
 - **Serverless "Pay-As-You-Grow" Architecture:**
   - ₺0 fixed server cost at idle; scales on demand.
-  - Next.js 15 (App Router, Server Actions) on Vercel Edge.
+  - Next.js 15 (App Router, Server Actions).
   - Supabase backend (PostgreSQL with RLS, Auth, and Storage).
 - **Enterprise Structured Logging:**
   - JSON-formatted logs with correlation IDs, timestamps, log levels (`INFO`, `WARN`, `ERROR`, `SECURITY`, `AUDIT`), execution durations, and automatic masking of sensitive credentials.
@@ -21,7 +21,7 @@ A modern, serverless Print-on-Demand (POD) e-commerce web application specializi
   - Slide-over cart drawer and streamlined checkout.
   - Live order tracking with visual progress milestones (`Order Received` -> `Print Prep` -> `In Production` -> `Shipped` -> `Delivered`).
   - **Workshop Fulfillment Hub (Atölye Paneli):** One-click download of 300 DPI print-ready artwork, order status progression, and tracking carrier management.
-- **Legal & Security Suite (Madde 11):**
+- **Legal & Security Suite:**
   - KVKK Clarification Text, Privacy Policy, Distance Sales Agreement (Mesafeli Satış Sözleşmesi), and Terms of Service.
   - Cookie consent banner and strict security headers (`X-Frame-Options`, `nosniff`, `CSP`).
 
